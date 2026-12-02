@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>सेवा बाज़ार (हिन्दी) — भारत बिज़नेस</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#A04100',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE7119',
+        'light-on-secondary-container': '#351000',
+        'light-tertiary': '#230F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#402100',
+        'light-on-tertiary-container': '#FFDCC0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FAF9FC',
+        'light-surface-dim': '#DBD9DD',
+        'light-surface-bright': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#FFB693',
+        'dark-on-secondary': '#561F00',
+        'dark-secondary-container': '#F0670A',
+        'dark-on-secondary-container': '#2A2A2A',
+        'dark-tertiary': '#F2BC8B',
+        'dark-on-tertiary': '#492904',
+        'dark-tertiary-container': '#402100',
+        'dark-on-tertiary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Mulish"', 'sans-serif'],
+        'label': ['"Mulish"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Mulish:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@500;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-gutter-lg pt-gutter-md pb-gutter-md flex flex-col gap-gutter-md shadow-sm">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">उत्पाद और सेवा बाज़ार</h1>
+        <a href="../services-marketplace/ServicesMarketplace.html" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary font-label text-label-sm border border-light-on-primary-container/25" data-design-text-token="label-sm">
+          EN / हिं
+        </a>
+      </div>
+
+      <!-- Products / Services Switcher Tabs -->
+      <div class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-primary-container">
+        <a href="../product-marketplace-hindi/ProductMarketplaceHindi.html" class="text-center py-gutter-xs rounded-full text-light-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+          उत्पाद (Products)
+        </a>
+        <a href="../services-marketplace-hindi/ServicesMarketplaceHindi.html" aria-current="page" class="text-center py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+          सेवाएं (Services)
+        </a>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-light-outline" aria-hidden="true">search</span>
+        <input type="search" placeholder="GST सलाहकार, टेम्पो, इलेक्ट्रीशियन खोजें..." class="w-full rounded-full border-0 bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-2 focus:ring-light-secondary">
+      </div>
+    </header>
+
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Service Category Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">सभी सेवाएं</button>
+        <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">ट्रांसपोर्ट व टेम्पो</button>
+        <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">GST व कानूनी</button>
+        <button type="button" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">दुकान रिपेयर</button>
+      </div>
+
+      <!-- Service Provider Cards -->
+      <section class="flex flex-col gap-gutter-md">
+        <!-- Service 1 -->
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm">
+          <div class="flex gap-gutter-md p-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2u2dJhNY6PPS1L67PcU8H4gF07ROzcD2s2AVGcIGI0TeTqjd-xMCwZDsaJbvfyTgv69rmFezDlskffXMWMLANQCsFOphT0hAfULRFE0hvthAVEn6qnYcimOhQ_X1qRVslgVQF0P4o5mbxqOdjlTtLI0ptifLkRx4KE8NylWh8OBkrnW5oXDRn10bZmW4GrMSBupjHIVfQhuatZ1iLA6Urtp-L-koHWQk8Bc6sISUS5B1sTxW3YnUdVImO" alt="भारत कार्गो और टेम्पो लॉजिस्टिक्स" class="w-24 h-24 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">सत्यापित बेड़ा</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">★ 4.9</span>
+                </div>
+                <h2 class="font-title text-title-md text-light-on-surface pt-gutter-xs" data-design-text-token="title-md">भारत कार्गो व टेम्पो सेवा</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">दिल्ली NCR • मुंबई • अहमदाबाद</p>
+              </div>
+              <p class="font-headline text-label-lg text-light-primary tabular-nums pt-gutter-xs" data-design-text-token="label-lg">₹1,200 / ट्रिप से शुरू</p>
+            </div>
+          </div>
+          <div class="px-gutter-md pb-gutter-md flex items-center gap-gutter-sm">
+            <a href="../business-profile/BusinessProfile.html" class="flex-1 text-center py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary" data-design-text-token="label-md">प्रोफ़ाइल देखें</a>
+            <a href="../chat-thread/ChatThread.html" class="flex-1 text-center py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">टेम्पो बुक करें</a>
+          </div>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm">
+          <div class="flex gap-gutter-md p-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArEKlhkRjbDZY3yKSrB8HAzu39iYCGPWkZsnUMCUNmaQK_ByS7xp9_EMDWg77bWx7uYMmzUZg2ATJmHR8kShpox1itMmSK77XQDYEhJFJ_7b7qhFRxz_fySRPFxHSCtHimPvJv3lRD9jh9yMXyIj_nyT2BduTqUGoJnZMGiGYtLApB6cjjoTy7V6zxD2jUnfmlqdYC23Z1xF41NVPYbqXMNplcvZ7oF_W6BkmM0REkYlIHz8e3W3xUZSR5-to" alt="शक्ति कमर्शियल इलेक्ट्रिकल" class="w-24 h-24 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">उसी दिन विज़िट</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">★ 4.7</span>
+                </div>
+                <h2 class="font-title text-title-md text-light-on-surface pt-gutter-xs" data-design-text-token="title-md">शक्ति कमर्शियल इलेक्ट्रिकल्स</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">3-फेज़ वायरिंग व दुकान सेटअप • पुणे</p>
+              </div>
+              <p class="font-headline text-label-lg text-light-primary tabular-nums pt-gutter-xs" data-design-text-token="label-lg">₹499 / विज़िट</p>
+            </div>
+          </div>
+          <div class="px-gutter-md pb-gutter-md flex items-center gap-gutter-sm">
+            <a href="../business-profile/BusinessProfile.html" class="flex-1 text-center py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary" data-design-text-token="label-md">प्रोफ़ाइल देखें</a>
+            <a href="../chat-thread/ChatThread.html" class="flex-1 text-center py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">कॉल करें</a>
+          </div>
+        </article>
+
+        <!-- Service 3 (CA & GST) -->
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">receipt_long</span>
+              </div>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">शर्मा एंड एसोसिएट्स GST सलाहकार</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">GST फाइलिंग, उद्यम MSME व FSSAI • ऑनलाइन</p>
+              </div>
+            </div>
+            <span class="font-headline text-label-lg text-light-primary tabular-nums shrink-0" data-design-text-token="label-lg">₹999</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="../business-profile/BusinessProfile.html" class="flex-1 text-center py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-primary" data-design-text-token="label-md">विवरण</a>
+            <a href="../chat-thread/ChatThread.html" class="flex-1 text-center py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">सलाह लें</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="मुख्य नेविगेशन" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center shadow-lg">
+      <a href="../home-hindi/HomeHindi.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">होम</span>
+      </a>
+      <a href="../product-marketplace-hindi/ProductMarketplaceHindi.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">खोजें</span>
+      </a>
+      <a href="../add-business/AddFreeBusinessListing.html" class="flex flex-col items-center justify-center gap-0.5 -mt-4">
+        <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shadow-md border-2 border-light-surface-container-lowest">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+        </span>
+        <span class="font-label text-label-sm text-light-secondary font-bold" data-design-text-token="label-sm">व्यापार जोड़ें</span>
+      </a>
+      <a href="../notifications/Notifications.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chat_bubble</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">संदेश</span>
+      </a>
+      <a href="../user-profile/UserProfile.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">प्रोफ़ाइल</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
