@@ -1,1 +1,198 @@
 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bharat Business - Business Registration</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f5fa;
+      color: #182238;
+    }
+    header {
+      background: #123b75;
+      color: white;
+      padding: 18px;
+      text-align: center;
+    }
+    header h2 { margin: 0 0 8px; }
+    .container {
+      max-width: 600px;
+      margin: 24px auto;
+      padding: 22px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #00000012;
+    }
+    h3 { color: #123b75; margin-top: 0; }
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 15px 0 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd4e0;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      background: #123b75;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .note { color: #64748b; font-size: 13px; }
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #14753b;
+    }
+    .language {
+      background: white;
+      color: #123b75;
+      border: 0;
+      border-radius: 6px;
+      padding: 7px 12px;
+      width: auto;
+      margin: 10px 0 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Bharat Business</h2>
+  <div id="tagline">भारत का अपना बिजनेस प्लेटफॉर्म</div>
+  <button class="language" type="button" onclick="changeLanguage()">
+    English / हिंदी
+  </button>
+</header>
+
+<div class="container">
+  <h3 id="formTitle">बिजनेस रजिस्ट्रेशन</h3>
+  <p class="note" id="subtitle">अपने बिजनेस को Bharat Business पर जोड़ें।</p>
+
+  <form id="businessForm">
+    <label id="ownerLabel" for="owner">मालिक का नाम *</label>
+    <input id="owner" name="owner" type="text" required
+      placeholder="अपना पूरा नाम लिखें">
+
+    <label id="mobileLabel" for="mobile">मोबाइल नंबर *</label>
+    <input id="mobile" name="mobile" type="tel"
+      inputmode="numeric" pattern="[6-9][0-9]{9}"
+      maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर">
+
+    <label id="businessLabel" for="business">बिजनेस का नाम *</label>
+    <input id="business" name="business" type="text" required
+      placeholder="अपने बिजनेस का नाम लिखें">
+
+    <label id="categoryLabel" for="category">बिजनेस कैटेगरी *</label>
+    <select id="category" name="category" required>
+      <option value="">कैटेगरी चुनें</option>
+      <option value="shop">दुकान / Shop</option>
+      <option value="manufacturer">निर्माता / Manufacturer</option>
+      <option value="wholesaler">थोक विक्रेता / Wholesaler</option>
+      <option value="service">सर्विस / Service Provider</option>
+      <option value="farmer">किसान / Farmer</option>
+      <option value="other">अन्य / Other</option>
+    </select>
+
+    <label id="typeLabel" for="type">आप क्या लिस्ट करना चाहते हैं? *</label>
+    <select id="type" name="type" required>
+      <option value="">चुनें</option>
+      <option value="products">प्रोडक्ट / Products</option>
+      <option value="services">सर्विस / Services</option>
+      <option value="both">दोनों / Both</option>
+    </select>
+
+    <label id="addressLabel" for="address">पूरा पता *</label>
+    <textarea id="address" name="address" required
+      placeholder="गाँव, शहर, जिला, राज्य और पिन कोड"></textarea>
+
+    <label id="descriptionLabel" for="description">बिजनेस की जानकारी</label>
+    <textarea id="description" name="description"
+      placeholder="अपने बिजनेस के बारे में बताएं"></textarea>
+
+    <button type="submit" id="submitBtn">रजिस्ट्रेशन करें</button>
+    <p class="note" id="privacyNote">
+      आपकी जानकारी अभी केवल इस फॉर्म में दर्ज होगी।
+    </p>
+    <div id="message" role="status"></div>
+  </form>
+</div>
+
+<script>
+  let english = false;
+
+  function changeLanguage() {
+    english = !english;
+
+    const hindi = {
+      tagline: "भारत का अपना बिजनेस प्लेटफॉर्म",
+      formTitle: "बिजनेस रजिस्ट्रेशन",
+      subtitle: "अपने बिजनेस को Bharat Business पर जोड़ें।",
+      ownerLabel: "मालिक का नाम *",
+      mobileLabel: "मोबाइल नंबर *",
+      businessLabel: "बिजनेस का नाम *",
+      categoryLabel: "बिजनेस कैटेगरी *",
+      typeLabel: "आप क्या लिस्ट करना चाहते हैं? *",
+      addressLabel: "पूरा पता *",
+      descriptionLabel: "बिजनेस की जानकारी",
+      submitBtn: "रजिस्ट्रेशन करें",
+      privacyNote: "आपकी जानकारी अभी केवल इस फॉर्म में दर्ज होगी।"
+    };
+
+    const englishText = {
+      tagline: "India's Own Business Platform",
+      formTitle: "Business Registration",
+      subtitle: "Add your business to Bharat Business.",
+      ownerLabel: "Owner Name *",
+      mobileLabel: "Mobile Number *",
+      businessLabel: "Business Name *",
+      categoryLabel: "Business Category *",
+      typeLabel: "What do you want to list? *",
+      addressLabel: "Full Address *",
+      descriptionLabel: "Business Description",
+      submitBtn: "Register Business",
+      privacyNote: "Your information is currently entered only in this form."
+    };
+
+    const text = english ? englishText : hindi;
+    Object.keys(text).forEach(id => {
+      document.getElementById(id).textContent = text[id];
+    });
+
+    document.documentElement.lang = english ? "en" : "hi";
+  }
+
+  document.getElementById("businessForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(this).entries());
+
+    // Demo only: no server or database is connected.
+    document.getElementById("message").textContent = english
+      ? "Form checked successfully! Database connection is still required to save your registration."
+      : "फॉर्म सही है! रजिस्ट्रेशन सेव करने के लिए अभी डेटाबेस जोड़ना बाकी है।";
+
+    console.log("Business registration demo:", data);
+  });
+</script>
+
+</body>
+</html>
