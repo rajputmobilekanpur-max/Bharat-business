@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Contextual Header -->
     <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between shadow-sm">
       <div class="flex items-center gap-gutter-sm">
-        <a href="../chat-thread/ChatThread.html" aria-label="Back to Chat" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary">
+        <a href="buyer_supplier_chat.html" aria-label="Back to Chat" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
         </a>
         <div>
@@ -316,7 +316,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const btn = document.getElementById('pay-btn');
       btn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-success text-on-success font-label text-label-lg shadow-sm';
       document.getElementById('pay-btn-label').textContent = 'Paid • Opening Tracking...';
-      setTimeout(() => { window.location.href = '../order-tracking/OrderTracking.html'; }, 400);
+      setTimeout(() => { window.location.href = 'order_tracking_lr_receipt.html'; }, 400);
     }
   </script>
 
