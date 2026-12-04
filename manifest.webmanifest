@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Bharat Business",
+  "short_name": "Bharat Biz",
+  "description": "भारत का Products और Services Marketplace",
+  "lang": "hi-IN",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf9fc",
+  "theme_color": "#00142f",
+  "categories": ["business", "shopping"],
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
