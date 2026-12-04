@@ -1,5 +1,94 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#00142f"><link rel="manifest" href="manifest.webmanifest"><title>Bharat Business</title><style>// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {;
+
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#00142f">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bharat Business</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9fc;color:#1b1b1e;font-family:Arial,sans-serif}
+header{background:#00142f;color:white;padding:25px 18px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#d5e3ff}
+main{max-width:900px;margin:auto;padding:18px}
+.notice{background:#fff4e8;border:1px solid #ffd2ad;padding:13px;border-radius:13px;line-height:1.5;margin-bottom:18px}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.card{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;background:white;border:1px solid #e5e3e8;border-radius:14px;padding:15px;min-height:120px;box-shadow:0 2px 8px #00142f0d}
+.card span{font-size:25px}
+.card b{font-size:14px}
+.card small{color:#65656b;margin-top:auto}
+footer{text-align:center;color:#666;font-size:12px;padding:25px}
+#firebaseStatus{font-size:13px;margin-top:10px;color:#d5e3ff}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇮🇳 Bharat Business</h1>
+<p>भारत का Products & Services Marketplace</p>
+<div id="firebaseStatus">Firebase कनेक्शन जाँचा जा रहा है...</div>
+</header>
+
+<main>
+<div class="notice">
+<b>भारत का Business Marketplace</b><br>
+यहाँ Products, Services और अपने Business की जानकारी देखें।
+</div>
+
+<h2>सभी स्क्रीन / All Screens</h2>
+
+<section class="grid">
+
+<a class="card" href="home.html"><span>🏠</span><b>होम / Home</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="language_selection.html"><span>🌐</span><b>भाषा चुनें / Language</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="login.html"><span>🔐</span><b>लॉगिन / Login</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="add_free_business_listing.html"><span>🏪</span><b>मुफ़्त बिज़नेस लिस्टिंग</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="business_dashboard.html"><span>📊</span><b>बिज़नेस डैशबोर्ड</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="notifications.html"><span>🔔</span><b>नोटिफिकेशन</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="gst_invoice_upi_payment.html"><span>🧾</span><b>GST Invoice और UPI Payment</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="services_marketplace.html"><span>🛠️</span><b>Services Marketplace</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="order_tracking_lr_receipt.html"><span>📦</span><b>Order Tracking</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="user_profile.html"><span>👤</span><b>User Profile</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="product_marketplace.html"><span>🛍️</span><b>Product Marketplace</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="business_profile.html"><span>🏢</span><b>Business Profile</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="product_details.html"><span>📱</span><b>Product Details</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="buyer_supplier_chat.html"><span>💬</span><b>Buyer / Supplier Chat</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="my_orders.html"><span>📋</span><b>My Orders</b><small>स्क्रीन खोलें →</small></a>
+
+<a class="card" href="splash.html"><span>🚀</span><b>Splash Screen</b><small>स्क्रीन खोलें →</small></a>
+
+</section>
+</main>
+
+<footer>
+Bharat Business · Hindi + English · Mobile-first
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
   apiKey: "AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
   authDomain: "bharat-business-all.firebaseapp.com",
   projectId: "bharat-business-all",
@@ -8,4 +97,33 @@ const firebaseConfig = {;
   appId: "1:862534057872:web:ecee4956e564be4ed3fd15",
   measurementId: "G-Y4S2P5QH3Z"
 };
-*{box-sizing:border-box}body{margin:0;background:#faf9fc;color:#1b1b1e;font-family:Arial,sans-serif}header{background:#00142f;color:white;padding:25px 18px}header h1{margin:0;font-size:27px}header p{margin:8px 0 0;color:#d5e3ff}main{max-width:900px;margin:auto;padding:18px}.notice{background:#fff4e8;border:1px solid #ffd2ad;padding:13px;border-radius:13px;line-height:1.5;margin-bottom:18px}h2{font-size:19px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}.card{display:flex;flex-direction:column;gap:9px;text-decoration:none;color:inherit;background:white;border:1px solid #e5e3e8;border-radius:14px;padding:15px;min-height:120px;box-shadow:0 2px 8px #00142f0d}.card span{font-size:25px}.card b{font-size:14px}.card small{color:#65656b;margin-top:auto}footer{text-align:center;color:#666;font-size:12px;padding:25px}</style></head><body><header><h1>🇮🇳 Bharat Business</h1><p>भारत का Products & Services Marketplace</p></header><main><div class="notice"><b>Prototype Preview / प्रोटोटाइप</b><br>यह आपकी Google Stitch डिज़ाइन स्क्रीन का मोबाइल-फ्रेंडली लॉन्च पेज है। नीचे किसी भी स्क्रीन को खोलकर देखें। अभी लॉगिन, ऑर्डर, चैट और पेमेंट डेमो डिज़ाइन हैं—वास्तविक बैकएंड जुड़ना बाकी है।</div><h2>सभी स्क्रीन / All Screens</h2><section class="grid"><a class="card" href="home.html"><span>🏠</span><b>होम / Home</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="language_selection.html"><span>🌐</span><b>भाषा चुनें / Language</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="login.html"><span>🔐</span><b>लॉगिन / Login</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="add_free_business_listing.html"><span>🏪</span><b>मुफ़्त बिज़नेस लिस्टिंग</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="business_dashboard.html"><span>📊</span><b>बिज़नेस डैशबोर्ड</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="notifications.html"><span>🔔</span><b>नोटिफिकेशन</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="gst_invoice_upi_payment.html"><span>🧾</span><b>GST Invoice और UPI Payment</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="services_marketplace.html"><span>🛠️</span><b>Services Marketplace</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="order_tracking_lr_receipt.html"><span>📦</span><b>Order Tracking</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="user_profile.html"><span>👤</span><b>User Profile</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="product_marketplace.html"><span>🛍️</span><b>Product Marketplace</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="business_profile.html"><span>🏢</span><b>Business Profile</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="product_details.html"><span>📱</span><b>Product Details</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="buyer_supplier_chat.html"><span>💬</span><b>Buyer / Supplier Chat</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="my_orders.html"><span>📋</span><b>My Orders</b><small>स्क्रीन खोलें / Open screen →</small></a><a class="card" href="splash.html"><span>🚀</span><b>Splash Screen</b><small>स्क्रीन खोलें / Open screen →</small></a></section></main><footer>Bharat Business · Hindi + English · Mobile-first</footer><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.bharatBusinessDB = db;
+
+  document.getElementById("firebaseStatus").textContent =
+    "Firebase Connected Successfully ✓";
+
+  console.log("Bharat Business Firebase Connected");
+
+} catch (error) {
+  document.getElementById("firebaseStatus").textContent =
+    "Firebase Connection Error";
+
+  console.error("Firebase Error:", error);
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
