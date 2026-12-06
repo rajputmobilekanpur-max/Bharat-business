@@ -19,7 +19,6 @@
 <div class="nameLine"><h2 id="userName">प्रोफाइल लोड हो रही है…</h2></div>
 <p id="bioDisplay" class="muted bioDisplay" hidden></p>
 <p id="userContact" class="muted" hidden></p>
-<div id="authActions"></div>
 </section>
 <section id="profileEditor" class="profileEdit hidden"><h3>प्रोफाइल अपडेट करें</h3><label>उपयोगकर्ता का नाम<input id="profileName" type="text" maxlength="60" autocomplete="name" placeholder="अपना नाम लिखें"></label><label>प्रोफाइल फोटो चुनें<input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="muted">JPG, PNG या WebP फोटो चुनें। फोटो अपने-आप छोटी की जाएगी।</p><label>मेरे बारे में (Bio)<textarea id="profileBio" maxlength="300" placeholder="अपने बारे में कुछ लिखें..."></textarea></label><p id="bioCount" class="muted">0/300</p><button id="saveProfileBtn" type="button">प्रोफाइल सेव करें</button><p id="profileSaveStatus" class="muted" aria-live="polite"></p></section>
 <section class="section">
@@ -31,6 +30,7 @@
 <a class="link" href="business_profile.html">🌐 पब्लिक बिजनेस प्रोफाइल</a>
 <a class="link" href="language_selection.html">🌍 भाषा बदलें</a>
 </section>
+<section class="section"><div id="authActions" class="center"></div></section>
 <div id="message" class="center muted"></div>
 </main>
 <script>
