@@ -156,61 +156,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Header -->
     <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between shadow-sm">
       <h1 class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">Messages &amp; Alerts</h1>
-      <button type="button" class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Mark all read</button>
+      
     </header>
 
     <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
-      <!-- Notification 1: Buyer Lead -->
-      <article class="rounded-lg bg-light-surface-container-lowest border-2 border-light-secondary/40 p-gutter-md flex items-start gap-gutter-md shadow-sm">
-        <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
+        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl" aria-hidden="true">notifications_off</span>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-gutter-xs">
-            <h2 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">New Quote Request • Indore</h2>
-            <span class="font-body text-body-sm text-light-on-surface-variant shrink-0" data-design-text-token="body-sm">5m ago</span>
-          </div>
-          <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="body-md">
-            Mahavir Cloth Store asked for bulk rate on 50 pcs Jaipur Cotton Sarees.
-          </p>
-          <div class="pt-gutter-sm flex items-center gap-gutter-sm">
-            <a href="buyer_supplier_chat.html" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Chat &amp; Negotiate</a>
-            <a href="tel:+919825012345" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">Call Buyer</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Notification 2: GST Verification -->
-      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md shadow-sm">
-        <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-gutter-xs">
-            <h2 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">GST Badge Activated</h2>
-            <span class="font-body text-body-sm text-light-on-surface-variant shrink-0" data-design-text-token="body-sm">2h ago</span>
-          </div>
-          <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="body-md">
-            Your business profile Shree Ganesh Textiles is now GST Verified across Bharat Business.
-          </p>
-        </div>
-      </article>
-
-      <!-- Notification 3: Service Booking -->
-      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start gap-gutter-md shadow-sm">
-        <div class="w-10 h-10 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between gap-gutter-xs">
-            <h2 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Bharat Cargo Logistics</h2>
-            <span class="font-body text-body-sm text-light-on-surface-variant shrink-0" data-design-text-token="body-sm">Yesterday</span>
-          </div>
-          <p class="font-body text-body-md text-light-on-surface-variant pt-gutter-xs" data-design-text-token="body-md">
-            Tempo pickup quote ₹1,250 shared for Surat to Ahmedabad route.
-          </p>
-        </div>
-      </article>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">अभी कोई संदेश नहीं है</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-2">Bharat Business का वास्तविक मैसेज और नोटिफिकेशन सिस्टम अभी चालू नहीं है। जब यह सुविधा शुरू होगी, आपके असली संदेश यहाँ दिखाई देंगे।</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-3">यहाँ कोई डेमो या नकली संदेश नहीं दिखाए जाते।</p>
+      </section>
     </main>
 
     <!-- Bottom Navigation Bar -->
