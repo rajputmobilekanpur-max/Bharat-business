@@ -8,15 +8,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}.head{background:#123b70;color:white;padding:22px 18px}.wrap{max-width:560px;margin:auto;padding:16px}.profile{background:white;border-radius:16px;padding:22px 16px;text-align:center;margin-top:-8px;box-shadow:0 3px 16px #0000000c}.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#e8f1ff;color:#123b70;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;margin:0 auto 12px}.muted{color:#68758a;font-size:14px;overflow-wrap:anywhere}.section{background:white;border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 2px 12px #00000008}.link{display:block;padding:16px;color:#172033;text-decoration:none;border-bottom:1px solid #edf0f4;font-weight:600}.link:last-child{border:0}.btn{display:inline-block;background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;text-decoration:none;font-weight:bold;margin-top:10px}.danger{background:#fff;color:#b42318;border:1px solid #f0c7c7}.center{text-align:center;padding:24px}.hidden{display:none}.profileEdit{background:white;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 12px #00000008}.profileEdit input,.profileEdit textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:9px;margin:7px 0;font:inherit}.profileEdit textarea{min-height:90px;resize:vertical}.profileEdit button{background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.nameLine{display:flex;align-items:center;justify-content:center;gap:9px}.nameLine h2{margin:8px 0;font-size:21px}.iconEdit{width:34px;height:34px;border:0;border-radius:50%;background:#eaf2ff;color:#1465bd;font-size:21px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.iconEdit.hidden{display:none}.profileEdit{ text-align:left }.profileEdit h3{margin:0 0 12px}.profileEdit label{display:block;font-weight:600;font-size:14px;margin-top:10px}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}.head{background:#123b70;color:white;padding:22px 18px}.wrap{max-width:560px;margin:auto;padding:16px}.profile{background:white;border-radius:16px;padding:22px 16px;text-align:center;margin-top:-8px;box-shadow:0 3px 16px #0000000c}.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#e8f1ff;color:#123b70;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;margin:0 auto 12px}.muted{color:#68758a;font-size:14px;overflow-wrap:anywhere}.section{background:white;border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 2px 12px #00000008}.link{display:block;padding:16px;color:#172033;text-decoration:none;border-bottom:1px solid #edf0f4;font-weight:600}.link:last-child{border:0}.btn{display:inline-block;background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;text-decoration:none;font-weight:bold;margin-top:10px}.danger{background:#fff;color:#b42318;border:1px solid #f0c7c7}.center{text-align:center;padding:24px}.hidden{display:none}.profileEdit{background:white;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 12px #00000008}.profileEdit input,.profileEdit textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:9px;margin:7px 0;font:inherit}.profileEdit textarea{min-height:90px;resize:vertical}.profileEdit button{background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}.avatarWrap{position:relative;width:82px;height:82px;margin:0 auto 12px}.avatarWrap .avatar{margin:0;width:82px;height:82px}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.photoEditBtn{position:absolute;right:-3px;bottom:0;width:29px;height:29px;border:2px solid white;border-radius:50%;background:#1465bd;color:white;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center}.nameLine{display:flex;align-items:center;justify-content:center}.nameLine h2{margin:8px 0;font-size:21px}.bioDisplay{margin:5px auto 12px;max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.profileEdit{ text-align:left }.profileEdit h3{margin:0 0 12px}.profileEdit label{display:block;font-weight:600;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
 <header class="head"><a href="home.html" style="color:white;text-decoration:none">← होम</a><h2 style="margin:14px 0 0">मेरी प्रोफाइल</h2></header>
 <main class="wrap">
 <section class="profile">
-<div id="avatar" class="avatar">यू</div>
-<div class="nameLine"><h2 id="userName">प्रोफाइल लोड हो रही है…</h2><button id="editProfileBtn" class="iconEdit hidden" type="button" aria-label="प्रोफाइल एडिट करें" title="प्रोफाइल एडिट करें">✎</button></div>
+<div class="avatarWrap"><div id="avatar" class="avatar">यू</div><button id="editProfileBtn" class="photoEditBtn hidden" type="button" aria-label="फोटो और प्रोफाइल एडिट करें" title="फोटो और प्रोफाइल एडिट करें">✎</button></div>
+<div class="nameLine"><h2 id="userName">प्रोफाइल लोड हो रही है…</h2></div>
+<p id="bioDisplay" class="muted bioDisplay" hidden></p>
 <p id="userContact" class="muted" hidden></p>
 <div id="authActions"></div>
 </section>
@@ -40,6 +41,7 @@ const db=firebase.firestore();
 const avatar=document.getElementById("avatar");
 const userName=document.getElementById("userName");
 const userContact=document.getElementById("userContact");
+const bioDisplay=document.getElementById("bioDisplay");
 const nameInput=document.getElementById("profileName");
 const authActions=document.getElementById("authActions");
 const message=document.getElementById("message");
@@ -83,9 +85,10 @@ auth.onAuthStateChanged(async user=>{
    const data=snap.data();
    name=data.displayName||name;
    bioInput.value=data.bio||"";
+   bioDisplay.textContent=data.bio||"";bioDisplay.hidden=!data.bio;
    if(data.photoData){selectedPhotoData=data.photoData;showAvatar(selectedPhotoData,name);}
    else selectedPhotoData="";
-  }else{bioInput.value="";selectedPhotoData="";}
+  }else{bioInput.value="";bioDisplay.textContent="";bioDisplay.hidden=true;selectedPhotoData="";}
   nameInput.value=name;
   userName.textContent=name;
   document.getElementById("bioCount").textContent=bioInput.value.length+"/300";
@@ -123,6 +126,7 @@ saveProfileBtn.addEventListener("click",async()=>{
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true});
   userName.textContent=newName;
+  bioDisplay.textContent=bioInput.value.trim();bioDisplay.hidden=!bioInput.value.trim();
   showAvatar(selectedPhotoData||signedInUser.photoURL||"",newName);
   saveStatus.textContent="प्रोफाइल सफलतापूर्वक सेव हो गई।";
   profileEditor.classList.add("hidden");
