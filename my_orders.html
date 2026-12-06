@@ -165,74 +165,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
-      <!-- Status Filter Chips -->
-      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
-        <button type="button" id="filter-all" onclick="filterOrders(&#39;all&#39;)" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">All (3)</button>
-        <button type="button" id="filter-transit" onclick="filterOrders(&#39;transit&#39;)" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">In Transit (1)</button>
-        <button type="button" id="filter-delivered" onclick="filterOrders(&#39;delivered&#39;)" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Delivered (2)</button>
-      </div>
-
-      <!-- Orders List -->
-      <section class="flex flex-col gap-gutter-md">
-        <!-- Order 1 (In Transit) -->
-        <article data-status="transit" class="order-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">#BB-8492</span>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">In Transit</span>
-          </div>
-          <div class="flex items-center gap-gutter-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_4psjda5I_DSFlejlWshov0EJBXuZHMS-Nr0OIeSkrJ--RYeMvO9TVNAu0imrNCO-NLQae53ZYlegQXHKklxhwiFhJV1XkfEJero5jSGJPzLRqgAvFDZiLfb8j0ki7gAyaOEdFcd9B4PCK3npVHtTMR2Z-J57P7Wa054ErtPTi64Q6fINnNZOAosilu-JIEh_oQPjFwA5fKdtilaiedwmpe5ceVK_YW3Hq924Q6WcLo4HwwSOZL13WYac" alt="Jaipur Handblock Cotton Sarees" class="w-16 h-16 rounded-md object-cover shrink-0">
-            <div class="flex-1 min-w-0">
-              <h2 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Jaipur Handblock Cotton Sarees</h2>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">50 pcs • Shree Ganesh Textiles</p>
-              <p class="font-headline text-label-lg text-light-primary tabular-nums pt-0.5" data-design-text-token="label-lg">₹22,838</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-            <a href="buyer_supplier_chat.html" class="text-center py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Chat Seller</a>
-            <a href="order_tracking_lr_receipt.html" class="text-center py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">Track LR</a>
-          </div>
-        </article>
-
-        <!-- Order 2 (Delivered) -->
-        <article data-status="delivered" class="order-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">#BB-8104</span>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Delivered</span>
-          </div>
-          <div class="flex items-center gap-gutter-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTHLLGm14qgijaOPi-sVBJSvhCTlEpXESE0zlFPOA2otb1KSfSLKjsyohyG7EFsHQ_ZRB0JkRMHaW8Y1k-1K2FUXUMdX6XaIZXiqIQdfKAk3xuwybdcFzAwuHdegymSuK3_gY0IKLJJGS7wGlsEAcPrViFPyhbDCI4Sr_HtUb_aM_yqBEUlXuMUdh-B8R37P3S21yODtq5z5wJ9LGbHx9Vaoz2R856C4MB5gg2WTkE0ONrivKn7_aeXA" alt="24W Commercial LED Panel Pack" class="w-16 h-16 rounded-md object-cover shrink-0">
-            <div class="flex-1 min-w-0">
-              <h2 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">24W Commercial LED Panel Pack</h2>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">40 pcs • Bhiwadi Electricals</p>
-              <p class="font-headline text-label-lg text-light-primary tabular-nums pt-0.5" data-design-text-token="label-lg">₹7,800</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-            <a href="gst_invoice_upi_payment.html" class="text-center py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">GST Invoice</a>
-            <a href="product_details.html" class="text-center py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Reorder</a>
-          </div>
-        </article>
-
-        <!-- Order 3 (Delivered) -->
-        <article data-status="delivered" class="order-card rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">#BB-7955</span>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Delivered</span>
-          </div>
-          <div class="flex items-center gap-gutter-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANHon3N4ys0Fxoh7GzFGJ27qefVvtwrjaDiLNhyXr0en2zyyRp-jg7EI3ZSZ6DjS2cMI5xxHEKaS-1r2mMhKEGlaH81EdBtnvY-ps-FugfmO2WJw9BzrLPUg_ezaQuNa79jSfSMuaMexApX_fkpSAXYXhtdZL1Z1LgnGpEQ6uNKwqc7ofJSUu3UJ4fo-V0WuabZrsgo8GYVITzL0avv4HPEM5tUFkVP-VjRmCYhU1cQVk7rvM" alt="Erode Whole Turmeric &amp; Spices" class="w-16 h-16 rounded-md object-cover shrink-0">
-            <div class="flex-1 min-w-0">
-              <h2 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Erode Whole Turmeric &amp; Spices</h2>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">50 kg • Kaveri Agro Traders</p>
-              <p class="font-headline text-label-lg text-light-primary tabular-nums pt-0.5" data-design-text-token="label-lg">₹10,500</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-            <a href="gst_invoice_upi_payment.html" class="text-center py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">GST Invoice</a>
-            <a href="product_marketplace.html" class="text-center py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Reorder</a>
-          </div>
-        </article>
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
+        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl" aria-hidden="true">info</span>
+        </div>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">अभी कोई ऑर्डर उपलब्ध नहीं है</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-2">ऑर्डर बुकिंग और ऑर्डर हिस्ट्री का वास्तविक सिस्टम अभी चालू नहीं है। भुगतान या डिलीवरी की कोई नकली जानकारी नहीं दिखाई जाएगी।</p>
+        <a href="home.html" class="inline-flex mt-5 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label">होम पर जाएँ</a>
       </section>
     </main>
 
@@ -263,27 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </nav>
   </div>
 
-  <script>
-    function filterOrders(status) {
-      const chips = ['all', 'transit', 'delivered'];
-      chips.forEach(c => {
-        const el = document.getElementById('filter-' + c);
-        if (c === status) {
-          el.className = 'shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
-        } else {
-          el.className = 'shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md';
-        }
-      });
-
-      document.querySelectorAll('.order-card').forEach(card => {
-        if (status === 'all' || card.dataset.status === status) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    }
-  </script>
+  
 
 
 </body></html>
