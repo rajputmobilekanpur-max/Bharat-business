@@ -44,10 +44,10 @@ provider.setCustomParameters({prompt:"select_account"});
 const btn=document.getElementById("googleBtn");
 const message=document.getElementById("message");
 auth.getRedirectResult().then(result=>{
- if(result.user){message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";location.replace("user_profile.html");}
+ if(result.user){location.replace("user_profile.html");}
 }).catch(error=>{message.textContent="लॉगिन नहीं हुआ: "+(error.code||error.message);});
 auth.onAuthStateChanged(user=>{
- if(user){message.textContent="आप पहले से लॉगिन हैं। प्रोफाइल खोली जा रही है…";location.replace("user_profile.html");}
+ if(user){location.replace("user_profile.html");}
 });
 btn.addEventListener("click",async()=>{
  btn.disabled=true;message.textContent="Google अकाउंट खोला जा रहा है…";
