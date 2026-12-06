@@ -265,29 +265,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- YouTube Channel: Bharat Business creator section -->
+      <!-- YouTube Channel: embedded video player -->
       <section class="flex flex-col gap-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md shadow-sm">
-        <div class="flex items-center gap-gutter-sm">
-          <div class="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_display</span>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">हमारा YouTube वीडियो</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">@Youtubecreater5M • वीडियो ऐप के अंदर देखें</p>
           </div>
-          <div class="min-w-0 flex-1">
-            <h2 class="font-headline text-headline-sm text-light-on-surface">हमारा YouTube चैनल</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant">@Youtubecreater5M</p>
-          </div>
-          <span class="text-red-600 font-label text-label-sm">YouTube</span>
+          <span class="text-red-600 font-label text-label-sm shrink-0">YouTube</span>
         </div>
-        <p class="font-body text-body-sm text-light-on-surface-variant">नए वीडियो, टेक जानकारी और Shorts देखने के लिए हमारे चैनल से जुड़ें।</p>
-        <div class="flex flex-wrap gap-gutter-sm">
-          <a href="https://www.youtube.com/@Youtubecreater5M" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 rounded-full bg-red-600 px-gutter-md py-gutter-sm font-label text-label-md text-white">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
-            चैनल देखें
-          </a>
-          <a href="https://www.youtube.com/@Youtubecreater5M?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 rounded-full border border-red-600 px-gutter-md py-gutter-sm font-label text-label-md text-red-600">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications</span>
-            Subscribe करें
-          </a>
+        <div class="w-full overflow-hidden rounded-lg bg-black" style="aspect-ratio:16/9;">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/x89H_v6Z_PU"
+            title="Bharat Business पर YouTube वीडियो"
+            class="w-full h-full"
+            style="width:100%;height:100%;border:0;"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
         </div>
+        <a href="https://www.youtube.com/@Youtubecreater5M?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="inline-flex self-start items-center justify-center gap-1 rounded-full border border-red-600 px-gutter-md py-gutter-sm font-label text-label-md text-red-600">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">notifications</span>
+          चैनल Subscribe करें
+        </a>
       </section>
 
       <!-- Real products and services only -->
