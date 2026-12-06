@@ -48,7 +48,7 @@ button:disabled{opacity:.6}
 <textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें" required></textarea>
 <label for="businessPhoto"><b>बिजनेस की फोटो (JPG/PNG)</b></label>
 <input id="businessPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-<p class="note">एक साफ फोटो चुनें। अधिकतम 8 MB। फोटो अपने आप छोटा करके अपलोड होगी।</p>
+<p class="note">एक साफ फोटो चुनें। मूल फोटो अधिकतम 8 MB। फोटो छोटी करके Firestore में सेव होगी; Storage/Billing की जरूरत नहीं।</p>
 <img id="photoPreview" alt="फोटो प्रीव्यू">
 <button type="submit" id="submitBtn">मुफ्त बिजनेस लिस्टिंग सबमिट करें</button>
 </form>
@@ -59,7 +59,6 @@ button:disabled{opacity:.6}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
@@ -73,7 +72,6 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const storage=getStorage(app);
 const provider=new GoogleAuthProvider();
 provider.addScope("email");
 provider.setCustomParameters({prompt:"select_account"});
@@ -97,38 +95,42 @@ async function getUserEmail(user,credentialEmail=""){
  return user.email||googleData?.email||credentialEmail||tokenResult.claims.email||"";
 }
 
-// चुनी गई फोटो को JPEG में छोटा करना; खराब/असमर्थित फोटो पर स्पष्ट संदेश।
+// फोटो को compress करके सीधे Firestore document में data URL के रूप में सेव करें।
+ // Firebase Storage/Blaze billing की जरूरत नहीं है। Firestore की 1 MiB सीमा से
+ // नीचे रहने के लिए फोटो data URL को 650 KB से छोटा रखा जाता है।
 async function preparePhoto(file){
- if(!file) return null;
+ if(!file) return "";
  if(!file.type || !["image/jpeg","image/png","image/webp"].includes(file.type)){
   throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें। HEIC फोटो समर्थित नहीं है।");
  }
- if(file.size>8*1024*1024) throw new Error("फोटो 8 MB से छोटी होनी चाहिए।");
- // Android Chrome में FileReader कभी-कभी Gallery की फोटो नहीं पढ़ पाता;
- // चुनी हुई फाइल का Object URL सीधे Image में खोलें (प्रीव्यू भी इसी तरीके से चलता है)।
+ if(file.size>8*1024*1024) throw new Error("मूल फोटो 8 MB से छोटी होनी चाहिए।");
  const objectUrl=URL.createObjectURL(file);
  let img;
  try{
   img=await new Promise((resolve,reject)=>{
    const image=new Image();
    image.onload=()=>resolve(image);
-   image.onerror=()=>reject(new Error("फोटो खुल नहीं सकी। कृपया Gallery से दूसरी JPG/PNG फोटो चुनें।"));
+   image.onerror=()=>reject(new Error("फोटो पढ़ी नहीं जा सकी। कृपया Gallery से दूसरी JPG/PNG फोटो चुनें।"));
    image.src=objectUrl;
   });
- }finally{
-  // Image load होने के बाद URL revoke करना सुरक्षित है।
-  URL.revokeObjectURL(objectUrl);
- }
- const scale=Math.min(1,1600/Math.max(img.width,img.height));
+ }finally{URL.revokeObjectURL(objectUrl);}
  const canvas=document.createElement("canvas");
- canvas.width=Math.max(1,Math.round(img.width*scale));
- canvas.height=Math.max(1,Math.round(img.height*scale));
  const ctx=canvas.getContext("2d");
  if(!ctx) throw new Error("इस मोबाइल में फोटो प्रोसेस नहीं हो पाई।");
- ctx.drawImage(img,0,0,canvas.width,canvas.height);
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
- if(!blob) throw new Error("फोटो तैयार नहीं हो सकी। दूसरी फोटो चुनें।");
- return blob;
+ let maxSide=1100;
+ for(let attempt=0;attempt<8;attempt++){
+  const scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+  canvas.width=Math.max(1,Math.round(img.width*scale));
+  canvas.height=Math.max(1,Math.round(img.height*scale));
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  for(const quality of [0.76,0.64,0.52,0.42]){
+   const dataUrl=canvas.toDataURL("image/jpeg",quality);
+   if(dataUrl.length<=650000) return dataUrl;
+  }
+  maxSide=Math.round(maxSide*0.78);
+ }
+ throw new Error("फोटो बहुत बड़ी है। कृपया कम आकार वाली दूसरी फोटो चुनें।");
 }
 
 $("businessPhoto").addEventListener("change",()=>{
@@ -199,19 +201,13 @@ $("businessForm").addEventListener("submit",async event=>{
   if(!/^[0-9]{10}$/.test(phone)) throw new Error("मोबाइल नंबर 10 अंकों का होना चाहिए।");
 
   let imageUrl="";
-  let imagePath="";
   const selectedFile=$("businessPhoto").files?.[0];
   if(selectedFile){
-   message("फोटो पढ़ी और तैयार की जा रही है...");
-   const photoBlob=await preparePhoto(selectedFile);
-   imagePath="businessPhotos/"+user.uid+"/"+Date.now()+".jpg";
-   message("फोटो अपलोड हो रही है...");
-   const photoRef=storageRef(storage,imagePath);
-   await uploadBytes(photoRef,photoBlob,{contentType:"image/jpeg"});
-   imageUrl=await getDownloadURL(photoRef);
+   message("फोटो पढ़ी और छोटी की जा रही है...");
+   imageUrl=await preparePhoto(selectedFile);
   }
 
-  message("बिजनेस की जानकारी सेव हो रही है...");
+  message("बिजनेस की जानकारी और फोटो Firestore में सेव हो रही है...");
   await addDoc(collection(db,"businesses"),{
    businessName:$("businessName").value.trim(),
    ownerName:$("ownerName").value.trim(),
@@ -221,7 +217,7 @@ $("businessForm").addEventListener("submit",async event=>{
    district:$("district").value.trim(),
    address:$("address").value.trim(),
    description:$("description").value.trim(),
-   imageUrl:imageUrl,imagePath:imagePath,
+   imageUrl:imageUrl,
    status:"approved",createdAt:serverTimestamp()
   });
   message("बधाई हो! आपका बिजनेस सफलतापूर्वक जुड़ गया।");
