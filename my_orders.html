@@ -165,15 +165,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
-        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
-          <span class="material-symbols-outlined text-3xl" aria-hidden="true">info</span>
-        </div>
-        <h2 class="font-headline text-headline-sm text-light-on-surface">अभी कोई ऑर्डर उपलब्ध नहीं है</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant mt-2">ऑर्डर बुकिंग और ऑर्डर हिस्ट्री का वास्तविक सिस्टम अभी चालू नहीं है। भुगतान या डिलीवरी की कोई नकली जानकारी नहीं दिखाई जाएगी।</p>
-        <a href="home.html" class="inline-flex mt-5 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label">होम पर जाएँ</a>
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4">
+        <div id="orderStatus" class="text-sm text-gray-600">ऑर्डर देखने के लिए Google से लॉगिन करें।</div>
+        <button id="orderLogin" class="mt-3 px-4 py-2 rounded-full bg-blue-700 text-white">Google से लॉगिन करें</button>
       </section>
+      <section id="orderList" class="flex flex-col gap-3" aria-live="polite"></section>
     </main>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+    const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
+    if(!firebase.apps.length)firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    $("orderLogin").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){$("orderStatus").textContent="लॉगिन नहीं हुआ: "+(e.code||e.message);}};
+    function renderOrder(d){const date=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString("hi-IN"):"अभी";const isSeller=d.sellerUid===auth.currentUser.uid;return '<article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"><h3 class="font-bold">'+esc(d.productTitle||"प्रोडक्ट")+'</h3><p class="text-sm text-gray-600">ऑर्डर: '+esc(d.id)+'</p><p class="text-sm">भूमिका: '+(isSeller?"विक्रेता":"ग्राहक")+'</p><p class="text-sm">ग्राहक: '+esc(d.buyerName||"")+' · '+esc(d.buyerPhone||"")+'</p><p class="text-sm">मात्रा: '+esc(d.quantity||1)+'</p><p class="text-sm">कुल: '+(d.totalAmount===null||d.totalAmount===undefined?"कीमत की पुष्टि बाकी":"₹"+esc(d.totalAmount))+'</p><p class="text-sm">ऑर्डर स्थिति: <b>'+esc(d.orderStatus||"placed")+'</b></p><p class="text-sm">भुगतान: <b>'+esc(d.paymentStatus||"pending")+'</b> ('+esc(d.paymentMethod||"") +')</p><p class="text-xs text-gray-500">'+esc(date)+'</p>'+(isSeller?'<label class="block mt-2 text-sm">ऑर्डर अपडेट<select data-order="'+esc(d.id)+'" class="block w-full border rounded-lg p-2 mt-1"><option value="placed" '+(d.orderStatus==="placed"?"selected":"")+'>नया</option><option value="accepted" '+(d.orderStatus==="accepted"?"selected":"")+'>स्वीकार</option><option value="rejected" '+(d.orderStatus==="rejected"?"selected":"")+'>अस्वीकार</option><option value="completed" '+(d.orderStatus==="completed"?"selected":"")+'>पूरा</option></select></label>':'')+'</article>';}
+    let stops=[];auth.onAuthStateChanged(user=>{stops.forEach(s=>s());stops=[];if(!user){$("orderLogin").style.display="inline-block";$("orderStatus").textContent="अपने ग्राहक या विक्रेता ऑर्डर देखने के लिए लॉगिन करें।";$("orderList").innerHTML="";return;}$("orderLogin").style.display="none";$("orderStatus").textContent="आपके ऑर्डर लोड हो रहे हैं…";for(const field of ["buyerUid","sellerUid"]){const stop=db.collection("orders").where(field,"==",user.uid).onSnapshot(s=>{const all=new Map();for(const node of $("orderList").querySelectorAll("[data-order-card]")){};window.__bbOrders=window.__bbOrders||{};window.__bbOrders[field]=s.docs.map(x=>({id:x.id,...x.data()}));const merged=[...(window.__bbOrders.buyerUid||[]),...(window.__bbOrders.sellerUid||[])].filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));$("orderStatus").textContent="कुल "+merged.length+" ऑर्डर";$("orderList").innerHTML=merged.length?merged.map(d=>renderOrder(d)).join(""):'<div class="rounded-xl border bg-white p-5 text-gray-600">अभी कोई ऑर्डर नहीं है।</div>';},e=>{$("orderStatus").textContent="ऑर्डर लोड नहीं हुए: "+(e.code||e.message);});stops.push(stop);}});
+    $("orderList").addEventListener("change",async e=>{const id=e.target.dataset.order;if(!id)return;try{await db.collection("orders").doc(id).update({orderStatus:e.target.value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});$("orderStatus").textContent="ऑर्डर स्थिति अपडेट हो गई।";}catch(err){$("orderStatus").textContent="अपडेट नहीं हुआ: "+(err.code||err.message);}});
+    </script>
 
     <!-- Bottom Navigation Bar -->
     <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center shadow-lg">
