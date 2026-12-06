@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -18,275 +17,223 @@ button:disabled{opacity:.6}
 .note{background:#eef6ff;padding:12px;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
 #businessSection{display:none}
 #message{margin-top:12px;padding:10px;font-size:14px;overflow-wrap:anywhere}
+#photoPreview{display:none;width:100%;max-height:240px;object-fit:contain;border-radius:10px;margin:8px 0;background:#f3f5f8}
 </style>
 </head>
 <body>
 <div class="container">
-
 <h2>🇮🇳 Bharat Business</h2>
 <p style="text-align:center">पूरे भारत में अपना बिजनेस मुफ्त जोड़ें</p>
-
-<div id="loadingSection">
-<p class="note">कृपया प्रतीक्षा करें...</p>
-</div>
-
+<div id="loadingSection"><p class="note">कृपया प्रतीक्षा करें...</p></div>
 <div id="registerSection" style="display:none">
 <h3>Google से Login करें</h3>
 <p class="note">अपने Gmail अकाउंट से Login करें।</p>
 <button class="google" id="googleBtn">🌐 Continue with Google</button>
 </div>
-
 <div id="businessSection">
 <h3>बिजनेस रजिस्ट्रेशन फॉर्म</h3>
 <p class="note" id="accountInfo"></p>
 <button class="logout" id="logoutBtn">Logout</button>
-
 <form id="businessForm">
 <input id="businessName" placeholder="बिजनेस का नाम" required>
 <input id="ownerName" placeholder="मालिक का नाम" required>
 <input id="businessPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" required>
-
 <select id="category" required>
 <option value="">बिजनेस कैटेगरी चुनें</option>
-<option>Electronics</option>
-<option>Electrician</option>
-<option>Mobile Shop</option>
-<option>Clothing</option>
-<option>Grocery</option>
-<option>Restaurant</option>
-<option>Education</option>
-<option>Health</option>
-<option>Automobile</option>
-<option>Other</option>
+<option>Electronics</option><option>Electrician</option><option>Mobile Shop</option><option>Clothing</option><option>Grocery</option><option>Restaurant</option><option>Education</option><option>Health</option><option>Automobile</option><option>Other</option>
 </select>
-
 <input id="state" placeholder="राज्य" required>
 <input id="district" placeholder="जिला" required>
 <textarea id="address" placeholder="पूरा पता / गाँव / शहर" required></textarea>
 <textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें" required></textarea>
+<label for="businessPhoto"><b>बिजनेस की फोटो (JPG/PNG)</b></label>
+<input id="businessPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="note">एक साफ फोटो चुनें। अधिकतम 8 MB। फोटो अपने आप छोटा करके अपलोड होगी।</p>
+<img id="photoPreview" alt="फोटो प्रीव्यू">
 <button type="submit" id="submitBtn">मुफ्त बिजनेस लिस्टिंग सबमिट करें</button>
 </form>
 </div>
-
 <div id="message" role="status"></div>
 </div>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
 
-import {
- getAuth,
- GoogleAuthProvider,
- signInWithPopup,
- onAuthStateChanged,
- signOut,
- getIdTokenResult
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- addDoc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
- authDomain: "bharat-business-all.firebaseapp.com",
- projectId: "bharat-business-all",
- storageBucket: "bharat-business-all.firebasestorage.app",
- messagingSenderId: "862534057872",
- appId: "1:862534057872:web:ecee4956e564be4ed3fd15",
- measurementId: "G-Y4S2P5QH3Z"
+const firebaseConfig={
+ apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
+ authDomain:"bharat-business-all.firebaseapp.com",
+ projectId:"bharat-business-all",
+ storageBucket:"bharat-business-all.firebasestorage.app",
+ messagingSenderId:"862534057872",
+ appId:"1:862534057872:web:ecee4956e564be4ed3fd15",
+ measurementId:"G-Y4S2P5QH3Z"
 };
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const provider = new GoogleAuthProvider();
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const storage=getStorage(app);
+const provider=new GoogleAuthProvider();
 provider.addScope("email");
 provider.setCustomParameters({prompt:"select_account"});
-
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function message(text,error=false){
  $("message").textContent=text;
- $("message").style.color=error?"red":"green";
+ $("message").style.color=error?"#c62828":"#16803c";
 }
-
 function showForm(user,email){
  $("loadingSection").style.display="none";
  $("registerSection").style.display="none";
  $("businessSection").style.display="block";
-
- $("accountInfo").textContent =
- "नाम: "+(user.displayName||"Google User")+
- " | Email: "+email;
-
+ $("accountInfo").textContent="नाम: "+(user.displayName||"Google User")+" | Email: "+email;
  $("ownerName").value=user.displayName||"";
 }
-
 async function getUserEmail(user,credentialEmail=""){
  await user.reload();
-
  const tokenResult=await getIdTokenResult(user,true);
-
- const providerData=user.providerData||[];
- const googleData=providerData.find(
-  item=>item.providerId==="google.com"
- );
-
- return user.email ||
-  googleData?.email ||
-  credentialEmail ||
-  tokenResult.claims.email ||
-  "";
+ const googleData=(user.providerData||[]).find(item=>item.providerId==="google.com");
+ return user.email||googleData?.email||credentialEmail||tokenResult.claims.email||"";
 }
 
-// LOGIN STATUS
+// चुनी गई फोटो को JPEG में छोटा करना; खराब/असमर्थित फोटो पर स्पष्ट संदेश।
+async function preparePhoto(file){
+ if(!file) return null;
+ if(!file.type || !["image/jpeg","image/png","image/webp"].includes(file.type)){
+  throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें। HEIC फोटो समर्थित नहीं है।");
+ }
+ if(file.size>8*1024*1024) throw new Error("फोटो 8 MB से छोटी होनी चाहिए।");
+ const dataUrl=await new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("फोटो पढ़ी नहीं जा सकी। दूसरी JPG/PNG फोटो चुनें।"));
+  reader.readAsDataURL(file);
+ });
+ const img=await new Promise((resolve,reject)=>{
+  const image=new Image();
+  image.onload=()=>resolve(image);
+  image.onerror=()=>reject(new Error("फोटो खुल नहीं सकी। कृपया दूसरी JPG/PNG फोटो चुनें।"));
+  image.src=dataUrl;
+ });
+ const scale=Math.min(1,1600/Math.max(img.width,img.height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(img.width*scale));
+ canvas.height=Math.max(1,Math.round(img.height*scale));
+ const ctx=canvas.getContext("2d");
+ if(!ctx) throw new Error("इस मोबाइल में फोटो प्रोसेस नहीं हो पाई।");
+ ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
+ if(!blob) throw new Error("फोटो तैयार नहीं हो सकी। दूसरी फोटो चुनें।");
+ return blob;
+}
+
+$("businessPhoto").addEventListener("change",()=>{
+ const file=$("businessPhoto").files?.[0];
+ const preview=$("photoPreview");
+ if(!file){preview.style.display="none";preview.removeAttribute("src");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  message("कृपया JPG, PNG या WEBP फोटो चुनें।",true);
+  $("businessPhoto").value="";
+  preview.style.display="none";
+  return;
+ }
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+ message("फोटो चुनी गई है। अब लिस्टिंग सबमिट करें।");
+});
 
 onAuthStateChanged(auth,async user=>{
  $("loadingSection").style.display="none";
-
  if(!user){
   $("registerSection").style.display="block";
   $("businessSection").style.display="none";
   return;
  }
-
  try{
   const email=await getUserEmail(user);
-
-  if(email){
-   showForm(user,email);
-   message("आप Login हैं। अब बिजनेस फॉर्म भरें।");
-  }else{
+  if(email){showForm(user,email);message("आप Login हैं। अब बिजनेस फॉर्म भरें।");}
+  else{
    $("registerSection").style.display="block";
    $("businessSection").style.display="none";
-
-   const providers=(user.providerData||[])
-    .map(p=>p.providerId+" ("+(p.email||"Email नहीं")+")")
-    .join(", ");
-
-   message(
-    "Email नहीं मिला। UID: "+user.uid+
-    " | Providers: "+(providers||"कोई Provider नहीं")+
-    " | Token Email: "+(user.email||"NULL"),
-    true
-   );
+   message("Google अकाउंट का Email नहीं मिला। कृपया दोबारा Login करें।",true);
   }
- }catch(error){
-  message("Account Check Error: "+error.message,true);
- }
+ }catch(error){message("Account Check Error: "+error.message,true);}
 });
-
-// GOOGLE LOGIN
 
 $("googleBtn").addEventListener("click",async()=>{
  $("googleBtn").disabled=true;
  message("Google Login शुरू हो रहा है...");
-
  try{
   const result=await signInWithPopup(auth,provider);
   const user=result.user;
-
   const credential=GoogleAuthProvider.credentialFromResult(result);
   let credentialEmail="";
-
   if(credential?.idToken){
-   try{
-    const payload=JSON.parse(
-     atob(credential.idToken.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))
-    );
-    credentialEmail=payload.email||"";
-   }catch(e){}
+   try{const payload=JSON.parse(atob(credential.idToken.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));credentialEmail=payload.email||"";}catch(e){}
   }
-
   const email=await getUserEmail(user,credentialEmail);
-
-  if(email){
-   showForm(user,email);
-   message("Google Login सफल हुआ! अब फॉर्म भरें।");
-  }else{
-   message(
-    "Google Login हुआ, लेकिन Email नहीं मिला। कृपया Error का स्क्रीनशॉट भेजें।",
-    true
-   );
-  }
-
- }catch(error){
-  console.error(error);
-  message("Google Login Error: "+error.code+" - "+error.message,true);
- }finally{
-  $("googleBtn").disabled=false;
- }
+  if(email){showForm(user,email);message("Google Login सफल हुआ! अब फॉर्म भरें।");}
+  else message("Google Login हुआ, लेकिन Email नहीं मिला।",true);
+ }catch(error){console.error(error);message("Google Login Error: "+error.code+" - "+error.message,true);}
+ finally{$("googleBtn").disabled=false;}
 });
-
-// LOGOUT
 
 $("logoutBtn").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  message("आप Logout हो गए हैं।");
- }catch(error){
-  message("Logout Error: "+error.message,true);
- }
+ try{await signOut(auth);message("आप Logout हो गए हैं।");}
+ catch(error){message("Logout Error: "+error.message,true);}
 });
-
-// BUSINESS SUBMISSION
 
 $("businessForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
  const user=auth.currentUser;
-
- if(!user){
-  message("पहले Google Login करें।",true);
-  return;
- }
-
+ if(!user){message("पहले Google Login करें।",true);return;}
  $("submitBtn").disabled=true;
- message("बिजनेस सेव हो रहा है...");
-
  try{
   const email=await getUserEmail(user);
-
-  if(!email){
-   throw new Error("Google Email उपलब्ध नहीं है।");
-  }
-
+  if(!email) throw new Error("Google Email उपलब्ध नहीं है।");
   const phone=$("businessPhone").value.trim();
+  if(!/^[0-9]{10}$/.test(phone)) throw new Error("मोबाइल नंबर 10 अंकों का होना चाहिए।");
 
-  if(!/^[0-9]{10}$/.test(phone)){
-   throw new Error("मोबाइल नंबर 10 अंकों का होना चाहिए।");
+  let imageUrl="";
+  let imagePath="";
+  const selectedFile=$("businessPhoto").files?.[0];
+  if(selectedFile){
+   message("फोटो पढ़ी और तैयार की जा रही है...");
+   const photoBlob=await preparePhoto(selectedFile);
+   imagePath="businessPhotos/"+user.uid+"/"+Date.now()+".jpg";
+   message("फोटो अपलोड हो रही है...");
+   const photoRef=storageRef(storage,imagePath);
+   await uploadBytes(photoRef,photoBlob,{contentType:"image/jpeg"});
+   imageUrl=await getDownloadURL(photoRef);
   }
 
+  message("बिजनेस की जानकारी सेव हो रही है...");
   await addDoc(collection(db,"businesses"),{
    businessName:$("businessName").value.trim(),
    ownerName:$("ownerName").value.trim(),
-   phone:phone,
-   email:email,
-   ownerUid:user.uid,
+   phone:phone,email:email,ownerUid:user.uid,
    category:$("category").value,
    state:$("state").value.trim(),
    district:$("district").value.trim(),
    address:$("address").value.trim(),
    description:$("description").value.trim(),
-   status:"approved",
-   createdAt:serverTimestamp()
+   imageUrl:imageUrl,imagePath:imagePath,
+   status:"approved",createdAt:serverTimestamp()
   });
-
   message("बधाई हो! आपका बिजनेस सफलतापूर्वक जुड़ गया।");
   $("businessForm").reset();
   $("ownerName").value=user.displayName||"";
-
+  $("photoPreview").style.display="none";
+  $("photoPreview").removeAttribute("src");
  }catch(error){
   console.error(error);
-  message("बिजनेस सेव नहीं हुआ: "+error.message,true);
- }finally{
-  $("submitBtn").disabled=false;
- }
+  let detail=error.message||"अज्ञात त्रुटि";
+  if(error.code==="storage/unauthorized") detail="Firebase Storage Rules ने फोटो अपलोड रोक दिया। Firebase Storage Rules सेट करना जरूरी है।";
+  else if(error.code==="storage/bucket-not-found") detail="Firebase Storage bucket उपलब्ध नहीं है। Firebase Console में Storage चालू करें।";
+  else if(error.code==="permission-denied") detail="Firestore Rules ने लिस्टिंग सेव करने की अनुमति नहीं दी।";
+  message("लिस्टिंग सेव नहीं हुई: "+detail,true);
+ }finally{$("submitBtn").disabled=false;}
 });
 </script>
 </body>
