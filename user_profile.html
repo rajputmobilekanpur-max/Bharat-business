@@ -17,11 +17,10 @@
 <section class="profile">
 <div id="avatar" class="avatar">यू</div>
 <h2 id="userName">प्रोफाइल लोड हो रही है…</h2>
-<p id="userContact" class="muted">कृपया प्रतीक्षा करें</p>
-<p id="userStatus" class="muted"></p>
+<p id="userContact" class="muted" hidden></p>
 <div id="authActions"></div>
 </section>
-<section id="profileEditor" class="profileEdit hidden"><h3>प्रोफाइल अपडेट करें</h3><label>प्रोफाइल फोटो चुनें<input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="muted">JPG, PNG या WebP फोटो चुनें। फोटो अपने-आप छोटी की जाएगी।</p><label>मेरे बारे में (Bio)<textarea id="profileBio" maxlength="300" placeholder="अपने बारे में कुछ लिखें..."></textarea></label><p id="bioCount" class="muted">0/300</p><button id="saveProfileBtn" type="button">प्रोफाइल सेव करें</button><p id="profileSaveStatus" class="muted" aria-live="polite"></p></section>
+<section id="profileEditor" class="profileEdit hidden"><h3>प्रोफाइल अपडेट करें</h3><label>उपयोगकर्ता का नाम<input id="profileName" type="text" maxlength="60" autocomplete="name" placeholder="अपना नाम लिखें"></label><label>प्रोफाइल फोटो चुनें<input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="muted">JPG, PNG या WebP फोटो चुनें। फोटो अपने-आप छोटी की जाएगी।</p><label>मेरे बारे में (Bio)<textarea id="profileBio" maxlength="300" placeholder="अपने बारे में कुछ लिखें..."></textarea></label><p id="bioCount" class="muted">0/300</p><button id="saveProfileBtn" type="button">प्रोफाइल सेव करें</button><p id="profileSaveStatus" class="muted" aria-live="polite"></p></section>
 <section class="section">
 <a class="link" href="business_dashboard.html">🏪 मेरा बिजनेस डैशबोर्ड</a>
 <a class="link" href="add_free_business_listing.html">➕ मुफ़्त बिजनेस लिस्टिंग जोड़ें</a>
@@ -41,7 +40,7 @@ const db=firebase.firestore();
 const avatar=document.getElementById("avatar");
 const userName=document.getElementById("userName");
 const userContact=document.getElementById("userContact");
-const userStatus=document.getElementById("userStatus");
+const nameInput=document.getElementById("profileName");
 const authActions=document.getElementById("authActions");
 const message=document.getElementById("message");
 const profileEditor=document.getElementById("profileEditor");
@@ -60,17 +59,16 @@ auth.onAuthStateChanged(async user=>{
   profileEditor.classList.add("hidden");
   userName.textContent="लॉगिन नहीं है";
   userContact.textContent="अपनी प्रोफाइल देखने के लिए लॉगिन करें";
-  userStatus.textContent="यहाँ कोई डेमो यूज़र जानकारी नहीं दिखाई जाएगी।";
+
   avatar.textContent="यू";
   authActions.innerHTML='<a class="btn" href="login.html">लॉगिन करें</a>';
-  message.textContent="लॉगिन के बाद आपका असली नाम, ईमेल या मोबाइल नंबर यहाँ दिखेगा।";
+  message.textContent="";
   return;
  }
- const name=user.displayName||"Bharat Business यूज़र";
- const contact=user.email||user.phoneNumber||"संपर्क जानकारी उपलब्ध नहीं";
- userName.textContent=name;
+ let name=user.displayName||"उपयोगकर्ता";
+ const contact=user.email||user.phoneNumber||"";
  userContact.textContent=contact;
- userStatus.textContent=user.emailVerified?"ईमेल सत्यापित":"लॉगिन सफल";
+ userContact.hidden=!contact;
  showAvatar(user.photoURL||"",name);
  profileEditor.classList.remove("hidden");
  authActions.innerHTML='<button class="btn danger" id="logoutBtn">लॉगआउट</button>';
@@ -81,10 +79,13 @@ auth.onAuthStateChanged(async user=>{
   const snap=await db.collection("userProfiles").doc(user.uid).get();
   if(snap.exists){
    const data=snap.data();
+   name=data.displayName||name;
    bioInput.value=data.bio||"";
    if(data.photoData){selectedPhotoData=data.photoData;showAvatar(selectedPhotoData,name);}
    else selectedPhotoData="";
   }else{bioInput.value="";selectedPhotoData="";}
+  nameInput.value=name;
+  userName.textContent=name;
   document.getElementById("bioCount").textContent=bioInput.value.length+"/300";
  }catch(e){saveStatus.textContent="प्रोफाइल जानकारी लोड नहीं हुई: "+(e.code||e.message);}
 });
@@ -106,12 +107,18 @@ saveProfileBtn.addEventListener("click",async()=>{
  if(!signedInUser){saveStatus.textContent="पहले लॉगिन करें।";return;}
  saveProfileBtn.disabled=true;saveStatus.textContent="सेव हो रहा है…";
  try{
+  const newName=nameInput.value.trim();
+  if(!newName){saveStatus.textContent="कृपया अपना नाम लिखें।";saveProfileBtn.disabled=false;return;}
+  await signedInUser.updateProfile({displayName:newName});
   await db.collection("userProfiles").doc(signedInUser.uid).set({
+   displayName:newName,
    bio:bioInput.value.trim().slice(0,300),
    photoData:selectedPhotoData||"",
    displayName:signedInUser.displayName||"",
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true});
+  userName.textContent=newName;
+  showAvatar(selectedPhotoData||signedInUser.photoURL||"",newName);
   saveStatus.textContent="प्रोफाइल सफलतापूर्वक सेव हो गई।";
  }catch(e){saveStatus.textContent="सेव नहीं हुई: "+(e.code||e.message);}
  finally{saveProfileBtn.disabled=false;}
