@@ -1,246 +1,95 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Business Dashboard — Bharat Business</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#78350F',
-        'light-primary': '#00142F',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#0F294A',
-        'light-on-primary-container': '#D5E3FF',
-        'light-secondary': '#A04100',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FE7119',
-        'light-on-secondary-container': '#351000',
-        'light-tertiary': '#230F00',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#402100',
-        'light-on-tertiary-container': '#FFDCC0',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF9FC',
-        'light-on-background': '#1B1B1E',
-        'light-surface': '#FAF9FC',
-        'light-surface-dim': '#DBD9DD',
-        'light-surface-bright': '#FAF9FC',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F3F6',
-        'light-surface-container': '#EFEDF1',
-        'light-surface-container-high': '#E9E7EB',
-        'light-surface-container-highest': '#E3E2E5',
-        'light-on-surface': '#1B1B1E',
-        'light-surface-variant': '#E0E2EB',
-        'light-on-surface-variant': '#44474E',
-        'light-outline': '#74777F',
-        'light-outline-variant': '#C4C6CF',
-        'light-inverse-surface': '#2F3033',
-        'light-inverse-on-surface': '#F2F0F3',
-        'light-inverse-primary': '#B0C8F1',
-        'dark-primary': '#B0C8F1',
-        'dark-on-primary': '#183152',
-        'dark-primary-container': '#0F294A',
-        'dark-on-primary-container': '#D5E3FF',
-        'dark-secondary': '#FFB693',
-        'dark-on-secondary': '#561F00',
-        'dark-secondary-container': '#F0670A',
-        'dark-on-secondary-container': '#2A2A2A',
-        'dark-tertiary': '#F2BC8B',
-        'dark-on-tertiary': '#492904',
-        'dark-tertiary-container': '#402100',
-        'dark-on-tertiary-container': '#FFDCC0',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#121316',
-        'dark-on-background': '#E3E2E5',
-        'dark-surface': '#121316',
-        'dark-surface-dim': '#121316',
-        'dark-surface-bright': '#38393C',
-        'dark-surface-container-lowest': '#0D0E11',
-        'dark-surface-container-low': '#1B1B1E',
-        'dark-surface-container': '#1F2022',
-        'dark-surface-container-high': '#292A2D',
-        'dark-surface-container-highest': '#343537',
-        'dark-on-surface': '#E3E2E5',
-        'dark-surface-variant': '#44474E',
-        'dark-on-surface-variant': '#C4C6CF',
-        'dark-outline': '#8E9199',
-        'dark-outline-variant': '#44474E',
-        'dark-inverse-surface': '#E3E2E5',
-        'dark-inverse-on-surface': '#2F3033',
-        'dark-inverse-primary': '#485F83',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section': '24px',
-        'page-margin': '16px',
-      },
-      fontFamily: {
-        'display': ['"Instrument Sans"', 'sans-serif'],
-        'headline': ['"Instrument Sans"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Mulish"', 'sans-serif'],
-        'label': ['"Mulish"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '100ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Mulish:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@500;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>बिजनेस डैशबोर्ड - Bharat Business</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}.top{background:#123b70;color:white;padding:17px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.top a{color:white;text-decoration:none}.top h2{font-size:19px;margin:0}.top p{font-size:13px;margin:5px 0 0;color:#dce9ff}.add{background:#ff8a28;color:#251300!important;padding:10px 13px;border-radius:9px;font-weight:bold;font-size:13px;white-space:nowrap}.wrap{max-width:650px;margin:auto;padding:16px 14px 90px}.welcome{background:white;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #00000008}.welcome h3{margin:0 0 5px;font-size:18px}.muted{color:#68758a;font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:17px}.stat{background:white;padding:15px;border:1px solid #e5eaf1;border-radius:12px}.stat span{display:block;color:#68758a;font-size:13px}.stat strong{display:block;font-size:25px;color:#123b70;margin-top:7px}.section{background:white;border-radius:14px;padding:15px;margin:14px 0;box-shadow:0 2px 10px #00000008}.section h3{font-size:17px;margin:0 0 12px}.item{border:1px solid #e8edf4;border-radius:10px;padding:12px;margin:9px 0}.item h4{margin:0 0 6px;font-size:15px}.item p{margin:4px 0;color:#68758a;font-size:13px;overflow-wrap:anywhere}.tag{display:inline-block;padding:4px 8px;background:#e8f3ff;color:#14559a;border-radius:20px;font-size:11px;margin-top:6px}.empty{background:#f7f9fc;border-radius:10px;padding:15px;color:#68758a;font-size:13px;text-align:center}.btn{display:inline-block;background:#123b70;color:white;text-decoration:none;padding:11px 14px;border-radius:9px;font-weight:bold;font-size:13px;margin:4px 5px 0 0}.btn.orange{background:#ff8a28;color:#251300}.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;padding:11px 4px;z-index:5}.nav a{font-size:12px;color:#536174;text-decoration:none;text-align:center}.status{padding:12px;border-radius:10px;background:#fff5df;color:#805400;font-size:13px;margin:10px 0}.error{background:#fff0f0;color:#a32222}.hidden{display:none}
+</style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- Header -->
-    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between shadow-sm">
-      <div class="flex items-center gap-gutter-sm">
-        <a href="user_profile.html" aria-label="Back to Profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-        </a>
-        <div>
-          <h1 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Business Dashboard</h1>
-          <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Shree Ganesh Textiles</p>
-        </div>
-      </div>
-      <a href="add_free_business_listing.html" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
-        + Add Item
-      </a>
-    </header>
-
-    <main class="px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-lg">
-      <!-- Glanceable Metrics Grid -->
-      <section class="grid grid-cols-2 gap-gutter-md">
-        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">New Buyer Leads</span>
-          <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">28</span>
-          <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">+14% this week</span>
-        </div>
-        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Est. Inquiry Value</span>
-          <span class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">₹1.8L</span>
-          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Across 6 cities</span>
-        </div>
-        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Profile Views</span>
-          <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">1,420</span>
-        </div>
-        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs shadow-sm">
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Active Listings</span>
-          <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">24</span>
-        </div>
-      </section>
-
-      <!-- Recent Buyer Inquiries -->
-      <section class="flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Buyer Inquiries</h2>
-          <a href="notifications.html" class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">View All</a>
-        </div>
-
-        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-          <div class="flex items-start justify-between">
-            <div>
-              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mahavir Cloth Store</h3>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Indore, MP • Wants 50 Cotton Sarees</p>
-            </div>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Hot Lead</span>
-          </div>
-          <div class="flex items-center justify-between pt-gutter-xs">
-            <span class="font-headline text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">Est. ₹24,000</span>
-            <a href="notifications.html" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">Reply Now</a>
-          </div>
-        </article>
-      </section>
-    </main>
-
-    <!-- Bottom Navigation Bar -->
-    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 items-center shadow-lg">
-      <a href="home.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
-      </a>
-      <a href="product_marketplace.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">explore</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
-      </a>
-      <a href="add_free_business_listing.html" class="flex flex-col items-center justify-center gap-0.5 -mt-4">
-        <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shadow-md border-2 border-light-surface-container-lowest">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
-        </span>
-        <span class="font-label text-label-sm text-light-secondary font-bold" data-design-text-token="label-sm">Add Biz</span>
-      </a>
-      <a href="notifications.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chat_bubble</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Messages</span>
-      </a>
-      <a href="user_profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-primary">
-        <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
-      </a>
-    </nav>
-  </div>
-
-
-</body></html>
+<body>
+<header class="top">
+ <div><a href="user_profile.html">← प्रोफाइल</a><h2 style="margin-top:7px">मेरा बिजनेस डैशबोर्ड</h2><p id="subtitle">आपकी असली लिस्टिंग</p></div>
+ <a class="add" href="add_free_business_listing.html">+ बिजनेस जोड़ें</a>
+</header>
+<main class="wrap">
+ <section class="welcome">
+  <h3 id="hello">डैशबोर्ड लोड हो रहा है…</h3>
+  <div class="muted" id="emailLine">आपकी लिस्टिंग की जानकारी लाई जा रही है।</div>
+  <div id="authMessage"></div>
+ </section>
+ <section class="stats">
+  <div class="stat"><span>मेरे बिजनेस</span><strong id="businessCount">—</strong></div>
+  <div class="stat"><span>मेरे प्रोडक्ट</span><strong id="productCount">—</strong></div>
+  <div class="stat"><span>मेरी सर्विस</span><strong id="serviceCount">—</strong></div>
+  <div class="stat"><span>कुल सक्रिय लिस्टिंग</span><strong id="totalCount">—</strong></div>
+ </section>
+ <section class="section">
+  <h3>मेरी बिजनेस लिस्टिंग</h3>
+  <div id="businessList" class="muted">लोड हो रहा है…</div>
+  <a class="btn" href="add_free_business_listing.html">+ बिजनेस लिस्टिंग जोड़ें</a>
+ </section>
+ <section class="section">
+  <h3>मेरे प्रोडक्ट और सर्विस</h3>
+  <div id="catalogList" class="muted">लोड हो रहा है…</div>
+  <a class="btn orange" href="add_catalog_item.html">+ प्रोडक्ट / सर्विस जोड़ें</a>
+ </section>
+ <section class="section">
+  <h3>Buyer Leads और Profile Views</h3>
+  <div class="empty">यह सुविधा अभी Firebase में सक्रिय नहीं है। वास्तविक डेटा उपलब्ध होने पर ही यहाँ दिखेगा। कोई डेमो आँकड़ा नहीं दिखाया जाएगा।</div>
+ </section>
+</main>
+<nav class="nav">
+ <a href="home.html">⌂<br>होम</a>
+ <a href="product_marketplace.html">▦<br>प्रोडक्ट</a>
+ <a href="services_marketplace.html">⚙<br>सर्विस</a>
+ <a href="user_profile.html">♙<br>प्रोफाइल</a>
+</nav>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const $=id=>document.getElementById(id);
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function empty(msg){return '<div class="empty">'+esc(msg)+'</div>';}
+function showError(msg){$("authMessage").innerHTML='<div class="status error">'+esc(msg)+'</div>';}
+auth.onAuthStateChanged(async user=>{
+ if(!user){
+  $("hello").textContent="लॉगिन आवश्यक है";
+  $("emailLine").textContent="अपना बिजनेस डैशबोर्ड देखने के लिए पहले लॉगिन करें।";
+  $("authMessage").innerHTML='<a class="btn" href="login.html">लॉगिन करें</a>';
+  $("businessList").innerHTML=empty("लॉगिन के बाद आपकी बिजनेस लिस्टिंग यहाँ दिखेगी।");
+  $("catalogList").innerHTML=empty("लॉगिन के बाद आपकी प्रोडक्ट और सर्विस लिस्टिंग यहाँ दिखेगी।");
+  $("businessCount").textContent=$("productCount").textContent=$("serviceCount").textContent=$("totalCount").textContent="0";
+  return;
+ }
+ $("hello").textContent="नमस्ते, "+(user.displayName||"Bharat Business यूज़र");
+ $("emailLine").textContent=user.email||user.phoneNumber||"लॉगिन सफल";
+ try{
+  const results=await Promise.all([
+   db.collection("businesses").where("ownerUid","==",user.uid).where("status","==","approved").get(),
+   db.collection("catalogItems").where("ownerUid","==",user.uid).where("status","==","approved").get()
+  ]);
+  const businesses=results[0].docs.map(d=>({id:d.id,...d.data()}));
+  const catalog=results[1].docs.map(d=>({id:d.id,...d.data()}));
+  const products=catalog.filter(x=>x.itemType==="product");
+  const services=catalog.filter(x=>x.itemType==="service");
+  $("businessCount").textContent=businesses.length;
+  $("productCount").textContent=products.length;
+  $("serviceCount").textContent=services.length;
+  $("totalCount").textContent=businesses.length+catalog.length;
+  $("businessList").innerHTML=businesses.length?businesses.map(b=>'<article class="item"><h4>'+esc(b.businessName||"बिजनेस")+'</h4><p>'+esc([b.category,b.district,b.state].filter(Boolean).join(" • "))+'</p><p>'+esc(b.phone||"")+'</p><span class="tag">Approved</span><p><a href="business_profile.html?id='+encodeURIComponent(b.id)+'">बिजनेस प्रोफाइल देखें</a></p></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved बिजनेस लिस्टिंग नहीं मिली।");
+  $("catalogList").innerHTML=catalog.length?catalog.map(x=>'<article class="item"><h4>'+esc(x.title||"लिस्टिंग")+'</h4><p>'+esc(x.itemType==="product"?"प्रोडक्ट":"सर्विस")+' • '+esc(x.category||"")+'</p><p>'+esc([x.city,x.district,x.state].filter(Boolean).join(" • "))+'</p><p>'+esc(x.price?("कीमत: ₹"+x.price+(x.unit?" / "+x.unit:"")):"")+'</p><span class="tag">Approved</span></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved प्रोडक्ट या सर्विस नहीं मिली।");
+ }catch(e){
+  showError("डैशबोर्ड डेटा लोड नहीं हुआ: "+(e.message||e));
+  $("businessList").innerHTML=empty("डेटा लोड नहीं हो सका।");
+  $("catalogList").innerHTML=empty("डेटा लोड नहीं हो सका।");
+ }
+});
+</script>
+</body>
+</html>
