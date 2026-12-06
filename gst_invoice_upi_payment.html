@@ -167,103 +167,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">GST Ready</span>
     </header>
 
-    <main class="px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-lg">
-      <!-- Seller & Buyer GSTIN Details -->
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md grid grid-cols-2 gap-gutter-md shadow-sm">
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SUPPLIER</span>
-          <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Shree Ganesh Textiles</span>
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Surat, Gujarat</span>
-          <span class="font-mono text-body-sm text-light-primary tabular-nums" data-design-text-token="body-sm">24AABCS1429B1Z</span>
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
+        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl" aria-hidden="true">info</span>
         </div>
-        <div class="flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md">
-          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BUYER</span>
-          <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mahavir Cloth Store</span>
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Indore, MP</span>
-          <span class="font-mono text-body-sm text-light-primary tabular-nums" data-design-text-token="body-sm">23AABCM8812K1Z</span>
-        </div>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">ऑनलाइन भुगतान अभी उपलब्ध नहीं है</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-2">यह पेज अभी असली भुगतान, UPI कलेक्शन या GST इनवॉइस जारी नहीं करता। कृपया यहाँ कोई भुगतान न करें।</p>
+        <a href="home.html" class="inline-flex mt-5 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label">होम पर जाएँ</a>
       </section>
-
-      <!-- Tax & Line Item Breakdown -->
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Order Summary</h2>
-        <div class="flex items-start justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant">
-          <div>
-            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Jaipur Handblock Cotton Sarees</p>
-            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">50 pcs × ₹435 / pc • HSN 5208</p>
-          </div>
-          <span class="font-headline text-label-lg text-light-on-surface tabular-nums shrink-0" data-design-text-token="label-lg">₹21,750</span>
-        </div>
-
-        <div class="flex items-center justify-between">
-          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Transport (VRL Logistics)</span>
-          <span class="font-label text-label-md text-success" data-design-text-token="label-md">FREE</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">IGST (5%)</span>
-          <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">₹1,088</span>
-        </div>
-
-        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
-          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Total Payable</span>
-          <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹22,838</span>
-        </div>
-      </section>
-
-      <!-- UPI & Payment Options -->
-      <section class="flex flex-col gap-gutter-sm">
-        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Select Payment Method</h2>
-
-        <!-- UPI Option -->
-        <button type="button" id="pay-upi" onclick="selectPay(&#39;upi&#39;)" class="w-full text-left rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-center justify-between shadow-sm">
-          <div class="flex items-center gap-gutter-md">
-            <div class="w-10 h-10 rounded-md bg-light-secondary-container/20 text-light-secondary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
-            </div>
-            <div>
-              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Instant UPI (GPay / PhonePe / Paytm)</p>
-              <p class="font-mono text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">shreeganesh@okicici • Zero Fee</p>
-            </div>
-          </div>
-          <span id="icon-upi" class="material-symbols-outlined text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-        </button>
-
-        <!-- Token Advance Option -->
-        <button type="button" id="pay-token" onclick="selectPay(&#39;token&#39;)" class="w-full text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between shadow-sm">
-          <div class="flex items-center gap-gutter-md">
-            <div class="w-10 h-10 rounded-md bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
-            </div>
-            <div>
-              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">20% Token Advance + Balance on Delivery</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Pay ₹4,568 now • ₹18,270 on dispatch</p>
-            </div>
-          </div>
-          <span id="icon-token" class="material-symbols-outlined text-light-outline-variant" aria-hidden="true">radio_button_unchecked</span>
-        </button>
-
-        <!-- Bank NEFT Option -->
-        <button type="button" id="pay-neft" onclick="selectPay(&#39;neft&#39;)" class="w-full text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between shadow-sm">
-          <div class="flex items-center gap-gutter-md">
-            <div class="w-10 h-10 rounded-md bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
-            </div>
-            <div>
-              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">NEFT / RTGS Bank Transfer</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">For GST input credit &amp; corporate orders</p>
-            </div>
-          </div>
-          <span id="icon-neft" class="material-symbols-outlined text-light-outline-variant" aria-hidden="true">radio_button_unchecked</span>
-        </button>
-      </section>
-
-      <!-- Buyer Protection Note -->
-      <div class="rounded-md bg-light-surface-container-low p-gutter-md flex items-center gap-gutter-sm">
-        <span class="material-symbols-outlined text-success text-title-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
-        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
-          Bharat Business Buyer Protection: Funds are released only after transport LR receipt upload.
-        </p>
-      </div>
     </main>
 
     <!-- Sticky Bottom Pay Dock -->
@@ -279,46 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <script>
-    function selectPay(mode) {
-      const modes = ['upi', 'token', 'neft'];
-      modes.forEach(m => {
-        const card = document.getElementById('pay-' + m);
-        const icon = document.getElementById('icon-' + m);
-        if (m === mode) {
-          card.className = 'w-full text-left rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md flex items-center justify-between shadow-sm';
-          icon.textContent = 'check_circle';
-          icon.className = 'material-symbols-outlined text-light-primary';
-          icon.style.fontVariationSettings = "'FILL' 1";
-        } else {
-          card.className = 'w-full text-left rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between shadow-sm';
-          icon.textContent = 'radio_button_unchecked';
-          icon.className = 'material-symbols-outlined text-light-outline-variant';
-          icon.style.fontVariationSettings = "'FILL' 0";
-        }
-      });
-
-      const amt = document.getElementById('pay-amount');
-      const label = document.getElementById('pay-btn-label');
-      if (mode === 'token') {
-        amt.textContent = '₹4,568';
-        label.textContent = 'Pay ₹4,568 Advance';
-      } else if (mode === 'neft') {
-        amt.textContent = '₹22,838';
-        label.textContent = 'Generate NEFT Challan';
-      } else {
-        amt.textContent = '₹22,838';
-        label.textContent = 'Pay ₹22,838 via UPI';
-      }
-    }
-
-    function confirmPay() {
-      const btn = document.getElementById('pay-btn');
-      btn.className = 'flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-success text-on-success font-label text-label-lg shadow-sm';
-      document.getElementById('pay-btn-label').textContent = 'Paid • Opening Tracking...';
-      setTimeout(() => { window.location.href = 'order_tracking_lr_receipt.html'; }, 400);
-    }
-  </script>
+  
 
 
 </body></html>
