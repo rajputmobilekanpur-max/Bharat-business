@@ -4,30 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bharat Business - Free Listing</title>
+<title>Bharat Business - Free Registration</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f3f5f9;margin:0;padding:18px}
+body{font-family:Arial;background:#f3f5f9;margin:0;padding:18px}
 .container{max-width:500px;margin:auto;background:white;padding:20px;border-radius:12px}
 h2{text-align:center;color:#1456a0}
 input,select,textarea,button{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
 button{background:#087bda;color:white;border:0;font-weight:bold}
 .logout{background:#555}
+.google{background:#fff;color:#333;border:1px solid #aaa}
 .note{background:#eef6ff;padding:10px;border-radius:7px;font-size:14px}
 #businessSection{display:none}
-#message{padding:10px;font-size:14px;overflow-wrap:anywhere}
+#message{padding:10px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+
 <div class="container">
 <h2>🇮🇳 Bharat Business</h2>
 <p style="text-align:center">अपना बिजनेस पूरे भारत में मुफ्त जोड़ें</p>
 
 <div id="registerSection">
-<h3>नया अकाउंट बनाएं</h3>
-<p class="note">ईमेल और पासवर्ड से अकाउंट बनाएं। मोबाइल नंबर बिजनेस संपर्क के लिए लिया जाएगा; यह OTP से सत्यापित नहीं होगा।</p>
-<input type="email" id="email" placeholder="अपना Email लिखें" required>
-<input type="password" id="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" minlength="6" required>
-<button id="registerBtn">Register / अकाउंट बनाएं</button>
+<h3>Google से रजिस्ट्रेशन करें</h3>
+<p class="note">Google अकाउंट चुनें। आपका नाम और Email अपने आप प्राप्त हो जाएगा।</p>
+<button class="google" id="googleBtn">🌐 Continue with Google</button>
 </div>
 
 <div id="businessSection">
@@ -57,8 +57,9 @@ button{background:#087bda;color:white;border:0;font-weight:bold}
 <input id="state" placeholder="राज्य" required>
 <input id="district" placeholder="जिला" required>
 <textarea id="address" placeholder="पूरा पता" required></textarea>
-<textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें" required></textarea>
+<textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें" required>
 
+</textarea>
 <button type="submit" id="submitBtn">मुफ्त बिजनेस लिस्टिंग सबमिट करें</button>
 </form>
 </div>
@@ -68,12 +69,16 @@ button{background:#087bda;color:white;border:0;font-weight:bold}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
 import {
  getAuth,
- createUserWithEmailAndPassword,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult,
  onAuthStateChanged,
  signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
 import {
  getFirestore,
  collection,
@@ -94,38 +99,45 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
 
 const $ = id => document.getElementById(id);
-const showMessage = (message, error=false) => {
+
+function showMessage(message, error=false) {
  $("message").textContent = message;
  $("message").style.color = error ? "red" : "green";
-};
+}
 
-$("registerBtn").addEventListener("click", async () => {
- const email = $("email").value.trim();
- const password = $("password").value;
-
- if (!email || password.length < 6) {
-  showMessage("सही Email और कम से कम 6 अक्षर का पासवर्ड भरें।", true);
-  return;
- }
-
- $("registerBtn").disabled = true;
+$("googleBtn").addEventListener("click", async () => {
+ $("googleBtn").disabled = true;
+ showMessage("Google Login खोला जा रहा है...");
  try {
-  await createUserWithEmailAndPassword(auth, email, password);
-  showMessage("अकाउंट बन गया! अब बिजनेस की जानकारी भरें।");
+  await signInWithRedirect(auth, provider);
  } catch(error) {
-  showMessage("रजिस्ट्रेशन में समस्या: " + error.message, true);
- } finally {
-  $("registerBtn").disabled = false;
+  showMessage("Google Login समस्या: " + error.message, true);
+  $("googleBtn").disabled = false;
  }
 });
 
+getRedirectResult(auth).then(result => {
+ if(result && result.user) {
+  showMessage("Google Login सफल हुआ!");
+ }
+}).catch(error => {
+ showMessage("Login समस्या: " + error.message, true);
+});
+
 onAuthStateChanged(auth, user => {
- if (user && user.email) {
+ if(user && user.email) {
   $("registerSection").style.display = "none";
   $("businessSection").style.display = "block";
-  $("accountInfo").textContent = "लॉगिन: " + user.email;
+  $("accountInfo").textContent =
+   "नाम: " + (user.displayName || "Google User") +
+   " | Email: " + user.email;
+
+  if(!$("ownerName").value) {
+   $("ownerName").value = user.displayName || "";
+  }
  } else {
   $("registerSection").style.display = "block";
   $("businessSection").style.display = "none";
@@ -145,13 +157,14 @@ $("businessForm").addEventListener("submit", async event => {
  event.preventDefault();
 
  const user = auth.currentUser;
- if (!user || !user.email) {
-  showMessage("पहले Email से अकाउंट बनाएं।", true);
+ if(!user || !user.email) {
+  showMessage("पहले Google से Login करें।", true);
   return;
  }
 
  const phone = $("businessPhone").value.trim();
- if (!/^[0-9]{10}$/.test(phone)) {
+
+ if(!/^[0-9]{10}$/.test(phone)) {
   showMessage("मोबाइल नंबर 10 अंकों का होना चाहिए।", true);
   return;
  }
