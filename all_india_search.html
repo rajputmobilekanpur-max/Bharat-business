@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bharat Business - पूरे भारत में खोजें</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}.top{background:#123b70;color:#fff;padding:20px 16px}.top h1{margin:0 0 6px;font-size:23px}.wrap{max-width:850px;margin:auto;padding:16px}.panel{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 12px #0000000c;margin:14px 0}input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccd3df;border-radius:9px;font-size:15px;background:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{display:inline-block;background:#1465bd;color:white;padding:12px 15px;border:0;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}.muted{color:#657086;font-size:13px}.item{border:1px solid #e3e8f0;border-radius:11px;padding:13px;margin:10px 0}.item h3{margin:0 0 7px}.tag{font-size:12px;background:#e9f2ff;color:#14549a;padding:4px 8px;border-radius:20px}.empty{text-align:center;padding:25px;color:#657086}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="top"><h1>🇮🇳 Bharat Business</h1><div>पूरे भारत में बिजनेस, प्रोडक्ट और सर्विस खोजें</div></header>
+<main class="wrap">
+<section class="panel">
+<input id="q" placeholder="क्या खोज रहे हैं? जैसे इलेक्ट्रिशियन, मोबाइल, कपड़े">
+<div class="grid"><input id="state" placeholder="राज्य (जैसे उत्तर प्रदेश)"><input id="district" placeholder="जिला (जैसे कानपुर देहात)"></div>
+<select id="type"><option value="all">सभी: बिजनेस + प्रोडक्ट + सर्विस</option><option value="business">बिजनेस</option><option value="product">प्रोडक्ट</option><option value="service">सर्विस</option></select>
+<button class="btn" id="search">खोजें</button><button class="btn" id="reset" style="background:#596579">साफ करें</button>
+<p class="muted">भारत के किसी भी राज्य और जिले के अनुसार खोज सकते हैं।</p>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:5px"><a class="btn" href="add_free_business_listing.html">मुफ्त बिजनेस जोड़ें</a><a class="btn" href="add_catalog_item.html">प्रोडक्ट / सर्विस जोड़ें</a></div>
+<div id="status" class="muted">डेटा लोड हो रहा है…</div><section id="results" class="panel"><div class="empty">कृपया खोजें।</div></section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
+firebase.initializeApp(firebaseConfig);const db=firebase.firestore();let allItems=[];
+const norm=v=>(v||"").toString().toLowerCase().trim();
+function card(x){const title=x.businessName||x.title||"नाम उपलब्ध नहीं";const kind=x.itemType==="product"?"प्रोडक्ट":x.itemType==="service"?"सर्विस":"बिजनेस";const place=[x.city,x.district,x.state].filter(Boolean).join(", ");const phone=(x.phone||"").toString().replace(/[^0-9+]/g,"");return '<article class="item"><span class="tag">'+kind+'</span><h3>'+esc(title)+'</h3><div>'+esc(x.category||"")+'</div><div class="muted">'+esc(place)+'</div><p>'+esc(x.description||x.address||"")+'</p>'+(x.price?'<b>कीमत: '+esc(x.price)+' '+esc(x.unit||"")+'</b><br>':'')+(phone?'<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>':'')+'</article>'}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function load(){const status=document.getElementById("status");try{const [b,c]=await Promise.all([db.collection("businesses").get(),db.collection("catalogItems").get()]);allItems=b.docs.map(d=>({...d.data(),_kind:"business"})).concat(c.docs.map(d=>({...d.data(),_kind:d.data().itemType||"product"})));status.textContent="कुल "+allItems.length+" लिस्टिंग उपलब्ध";}catch(e){status.textContent="डेटा लोड नहीं हुआ: "+(e.code||e.message)+" — Firestore में पढ़ने की अनुमति (read) जाँचें।";}}
+function run(){const q=norm(document.getElementById("q").value),s=norm(document.getElementById("state").value),d=norm(document.getElementById("district").value),t=document.getElementById("type").value;const found=allItems.filter(x=>{const k=x._kind;const text=norm([x.businessName,x.title,x.category,x.description,x.address,x.ownerName,x.city,x.district,x.state].join(" "));return(!q||text.includes(q))&&(!s||norm(x.state).includes(s))&&(!d||norm(x.district).includes(d))&&(t==="all"||(t==="business"?k==="business":k===t));});document.getElementById("results").innerHTML=found.length?found.map(card).join(""):'<div class="empty">कोई परिणाम नहीं मिला। शब्द या राज्य/जिला बदलकर खोजें।</div>';}
+document.getElementById("search").onclick=run;document.getElementById("reset").onclick=()=>{["q","state","district"].forEach(id=>document.getElementById(id).value="");document.getElementById("type").value="all";run()};load();
+</script></body></html>
