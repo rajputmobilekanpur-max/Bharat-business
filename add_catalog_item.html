@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bharat Business - प्रोडक्ट/सर्विस जोड़ें</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;font-family:Arial,sans-serif;color:#172033}.head{background:#123b70;color:white;padding:20px}.wrap{max-width:650px;margin:auto;padding:16px}.box{background:white;padding:18px;border-radius:14px;box-shadow:0 2px 12px #0001}input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd3df;border-radius:8px;font-size:15px}textarea{min-height:90px}.btn{background:#1465bd;color:white;padding:12px 16px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}.muted{font-size:13px;color:#68758a}.msg{margin:12px 0;padding:10px;border-radius:8px;background:#eef4ff;overflow-wrap:anywhere}</style></head>
+<body><header class="head"><h2>प्रोडक्ट / सर्विस लिस्टिंग</h2><div>पूरे भारत के ग्राहकों तक अपनी जानकारी पहुँचाएँ</div></header><main class="wrap"><div class="box">
+<p id="loginState" class="muted">पहले Google अकाउंट से लॉगिन करें।</p><button class="btn" id="login">Google से लॉगिन करें</button>
+<form id="listing" style="display:none">
+<label>क्या जोड़ना है?</label><select id="itemType" required><option value="product">प्रोडक्ट</option><option value="service">सर्विस</option></select>
+<label>नाम / टाइटल *</label><input id="title" required placeholder="जैसे मोबाइल, इलेक्ट्रिशियन सर्विस">
+<label>कैटेगरी *</label><input id="category" required placeholder="जैसे इलेक्ट्रॉनिक्स, इलेक्ट्रिकल">
+<label>आपका नाम *</label><input id="ownerName" required>
+<label>मोबाइल नंबर *</label><input id="phone" required inputmode="tel">
+<label>राज्य *</label><input id="state" required placeholder="उत्तर प्रदेश">
+<label>जिला *</label><input id="district" required placeholder="कानपुर देहात">
+<label>शहर / कस्बा / गाँव</label><input id="city">
+<label>पूरा पता</label><input id="address">
+<label>कीमत (वैकल्पिक)</label><input id="price" placeholder="जैसे 500">
+<label>यूनिट (वैकल्पिक)</label><input id="unit" placeholder="जैसे रुपये, प्रति पीस">
+<label>विवरण</label><textarea id="description" placeholder="अपने प्रोडक्ट या सर्विस की जानकारी"></textarea>
+<button class="btn" type="submit">लिस्टिंग सबमिट करें</button>
+</form><div id="message" class="msg" style="display:none"></div><p><a href="all_india_search.html">← भारत में खोजें</a></p></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();const $=id=>document.getElementById(id);let user=null;
+$("login").onclick=async()=>{try{const provider=new firebase.auth.GoogleAuthProvider();const result=await auth.signInWithPopup(provider);user=result.user;$("loginState").textContent="लॉगिन: "+(user.email||"सफल");$("listing").style.display="block";$("login").style.display="none";}catch(e){$("message").style.display="block";$("message").textContent="लॉगिन नहीं हुआ: "+(e.code||e.message);}};
+auth.onAuthStateChanged(u=>{if(u){user=u;$("loginState").textContent="लॉगिन: "+(u.email||"सफल");$("listing").style.display="block";$("login").style.display="none";}});
+$("listing").onsubmit=async e=>{e.preventDefault();if(!user){$("message").style.display="block";$("message").textContent="पहले लॉगिन करें।";return;}const data={itemType:$("itemType").value,title:$("title").value.trim(),category:$("category").value.trim(),ownerName:$("ownerName").value.trim(),phone:$("phone").value.trim(),state:$("state").value.trim(),district:$("district").value.trim(),city:$("city").value.trim(),address:$("address").value.trim(),price:$("price").value.trim(),unit:$("unit").value.trim(),description:$("description").value.trim(),ownerUid:user.uid,email:user.email||"",status:"approved",createdAt:firebase.firestore.FieldValue.serverTimestamp()};try{await db.collection("catalogItems").add(data);$("message").style.display="block";$("message").textContent="बधाई! आपकी लिस्टिंग सफलतापूर्वक सबमिट हो गई।";$("listing").reset();}catch(err){$("message").style.display="block";$("message").textContent="लिस्टिंग सेव नहीं हुई: "+(err.code||err.message)+"। Firestore Rules में catalogItems के लिए write अनुमति जाँचें।";}};
+</script></body></html>
