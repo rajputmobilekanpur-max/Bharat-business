@@ -167,90 +167,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">In Transit</span>
     </header>
 
-    <main class="px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-lg">
-      <!-- Payment & Escrow Status Banner -->
-      <section class="rounded-lg bg-success-container text-on-success-container p-gutter-md flex items-center gap-gutter-md">
-        <span class="material-symbols-outlined text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-        <div class="flex-1 min-w-0">
-          <h2 class="font-title text-title-md" data-design-text-token="title-md">UPI Paid • ₹22,838</h2>
-          <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">Held safely in Bharat Business Escrow until delivery.</p>
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
+        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl" aria-hidden="true">info</span>
         </div>
-      </section>
-
-      <!-- VRL Logistics LR / Bilty Receipt Card -->
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md shadow-sm">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2u2dJhNY6PPS1L67PcU8H4gF07ROzcD2s2AVGcIGI0TeTqjd-xMCwZDsaJbvfyTgv69rmFezDlskffXMWMLANQCsFOphT0hAfULRFE0hvthAVEn6qnYcimOhQ_X1qRVslgVQF0P4o5mbxqOdjlTtLI0ptifLkRx4KE8NylWh8OBkrnW5oXDRn10bZmW4GrMSBupjHIVfQhuatZ1iLA6Urtp-L-koHWQk8Bc6sISUS5B1sTxW3YnUdVImO" alt="VRL Logistics Transport" class="w-12 h-12 rounded-md object-cover shrink-0">
-            <div>
-              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">VRL Logistics Cargo</h2>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Surat, GJ → Indore, MP</p>
-            </div>
-          </div>
-          <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">LR Verified</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
-          <div>
-            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">LR / Bilty Number</span>
-            <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">VRL-GJ05-884129</span>
-          </div>
-          <div>
-            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">E-Way Bill No.</span>
-            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">3412-9084-7712</span>
-          </div>
-          <div>
-            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Packages</span>
-            <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">2 Bundles (34 kg)</span>
-          </div>
-          <div>
-            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Est. Arrival</span>
-            <span class="font-label text-label-md text-success" data-design-text-token="label-md">Tomorrow, 11:00 AM</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Live Dispatch Timeline -->
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md shadow-sm">
-        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Shipment Timeline</h2>
-
-        <div class="flex flex-col gap-gutter-md">
-          <!-- Step 1 -->
-          <div class="flex items-start gap-gutter-md">
-            <span class="material-symbols-outlined text-success text-title-md mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-            <div class="flex-1">
-              <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Order Confirmed &amp; UPI Paid</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 10:25 AM • ₹22,838</p>
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="flex items-start gap-gutter-md">
-            <span class="material-symbols-outlined text-success text-title-md mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-            <div class="flex-1">
-              <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Packed &amp; GST Invoice Uploaded</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 12:10 PM • Shree Ganesh Textiles</p>
-            </div>
-          </div>
-
-          <!-- Step 3 (Active) -->
-          <div class="flex items-start gap-gutter-md">
-            <span class="material-symbols-outlined text-light-secondary text-title-md mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span>
-            <div class="flex-1">
-              <p class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">Dispatched from Surat Ring Road Hub</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 04:30 PM • Crossing Bharuch NH-48</p>
-            </div>
-          </div>
-
-          <!-- Step 4 (Pending) -->
-          <div class="flex items-start gap-gutter-md">
-            <span class="material-symbols-outlined text-light-outline text-title-md mt-0.5 shrink-0" aria-hidden="true">radio_button_unchecked</span>
-            <div class="flex-1">
-              <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Delivery in Indore, MP</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Expected Tomorrow, 11:00 AM</p>
-            </div>
-          </div>
-        </div>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">ऑर्डर ट्रैकिंग अभी उपलब्ध नहीं है</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-2">लाइव ऑर्डर, ट्रांसपोर्ट LR और डिलीवरी पुष्टि का सिस्टम अभी जुड़ा नहीं है। यहाँ दिखाई गई कोई पुरानी डेमो जानकारी हटा दी गई है।</p>
+        <a href="home.html" class="inline-flex mt-5 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label">होम पर जाएँ</a>
       </section>
     </main>
 
@@ -267,13 +191,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <script>
-    function releaseFunds() {
-      const btn = document.getElementById('release-btn');
-      btn.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-md rounded-full bg-success text-on-success font-label text-label-md';
-      document.getElementById('release-label').textContent = 'Delivered & Released';
-    }
-  </script>
+  
 
 
 </body></html>
