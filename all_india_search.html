@@ -82,7 +82,11 @@ function card(x){
   ?"business_profile.html?id="+encodeURIComponent(x._id)
   :kind==="product"&&x._id
   ?"product_details.html?id="+encodeURIComponent(x._id)
+  :kind==="service"&&x._id
+  ?"service_details.html?id="+encodeURIComponent(x._id)
   :"";
+ const waDigits=(x.phone||"").toString().replace(/\\D/g,"");
+ const waNumber=waDigits.length===10?"91"+waDigits:waDigits.replace(/^0+/,"");
  let html='<article class="item"><span class="tag">'+kindLabel+'</span><h3>'+esc(title)+'</h3>';
  if(x.category) html+='<div>'+esc(x.category)+'</div>';
  if(place) html+='<div class="muted">'+esc(place)+'</div>';
@@ -91,7 +95,8 @@ function card(x){
  if(x.price) html+='<b>कीमत: '+esc(x.price)+' '+esc(x.unit||"")+'</b>';
  html+='<div class="actions">';
  if(phone) html+='<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>';
- if(detailUrl) html+='<a class="btn" href="'+esc(detailUrl)+'" style="background:#596579">विवरण देखें</a>';
+ if(waNumber.length>=10&&waNumber.length<=13) html+='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+encodeURIComponent(waNumber)+'" style="background:#16834a">WhatsApp करें</a>';
+ if(detailUrl) html+='<a class="btn" href="'+esc(detailUrl)+'" style="background:#596579">पूरी जानकारी देखें</a>';
  html+='</div></article>';
  return html;
 }
