@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>सर्विस विवरण - Bharat Business</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
+.head{background:#123b70;color:#fff;padding:18px}
+.head a{color:#fff;text-decoration:none}
+.wrap{max-width:760px;margin:auto;padding:15px}
+.panel{background:#fff;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 2px 12px #0000000c}
+.muted{color:#68758a;font-size:14px}
+.tag{display:inline-block;font-size:12px;background:#e8f2ff;color:#14549a;padding:5px 9px;border-radius:20px}
+.detail{padding:11px 0;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere}
+.btn{display:inline-block;background:#1465bd;color:#fff;text-decoration:none;border:0;border-radius:9px;padding:12px 15px;margin:7px 6px 0 0;font-weight:bold}
+.whatsapp{background:#16834a}
+.empty{text-align:center;padding:25px;color:#68758a}
+</style>
+</head>
+<body>
+<header class="head">
+<a href="all_india_search.html">← All India Search पर वापस</a>
+<h2 style="margin:12px 0 4px">सर्विस की पूरी जानकारी</h2>
+<div>वास्तविक रजिस्टर्ड सर्विस</div>
+</header>
+<main class="wrap">
+<div id="detail" class="panel"><p class="muted">सर्विस की जानकारी लोड हो रही है…</p></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
+ authDomain:"bharat-business-all.firebaseapp.com",
+ projectId:"bharat-business-all",
+ storageBucket:"bharat-business-all.firebasestorage.app",
+ messagingSenderId:"862534057872",
+ appId:"1:862534057872:web:ecee4956e564be4ed3fd15",
+ measurementId:"G-Y4S2P5QH3Z"
+};
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+const root=document.getElementById("detail");
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+function whatsappNumber(phone){
+ const digits=String(phone||"").replace(/\\D/g,"").replace(/^0+/,"");
+ if(digits.length===10)return "91"+digits;
+ if(digits.length===12&&digits.startsWith("91"))return digits;
+ return "";
+}
+function showService(x){
+ const phone=String(x.phone||"").replace(/[^0-9+]/g,"");
+ const wa=whatsappNumber(x.phone);
+ const location=[x.address,x.city,x.district,x.state].filter(Boolean).join(", ");
+ let html='<span class="tag">रजिस्टर्ड सर्विस</span><h2>'+esc(x.title||"सर्विस")+'</h2>';
+ html+='<div class="detail"><b>कैटेगरी:</b> '+esc(x.category||"उपलब्ध नहीं")+'</div>';
+ html+='<div class="detail"><b>सेवा देने वाले:</b> '+esc(x.ownerName||"उपलब्ध नहीं")+'</div>';
+ html+='<div class="detail"><b>मोबाइल:</b> '+esc(x.phone||"उपलब्ध नहीं")+'</div>';
+ html+='<div class="detail"><b>स्थान:</b> '+esc(location||"उपलब्ध नहीं")+'</div>';
+ html+='<div class="detail"><b>कीमत:</b> '+(x.price?'₹'+esc(x.price)+' '+esc(x.unit||""):'कीमत के लिए संपर्क करें')+'</div>';
+ html+='<div class="detail"><b>विवरण:</b><br>'+esc(x.description||"विवरण उपलब्ध नहीं")+'</div>';
+ html+='<div class="detail"><b>ईमेल:</b> '+esc(x.email||"उपलब्ध नहीं")+'</div>';
+ if(phone)html+='<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>';
+ if(wa)html+='<a class="btn whatsapp" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp पर संपर्क करें</a>';
+ html+='<a class="btn" href="all_india_search.html">और सर्विस खोजें</a>';
+ root.innerHTML=html;
+}
+(async()=>{
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id){root.innerHTML='<div class="empty">कृपया All India Search से किसी सर्विस का विवरण खोलें।<br><a class="btn" href="all_india_search.html">सर्विस खोजें</a></div>';return;}
+ try{
+  const snap=await db.collection("catalogItems").doc(id).get();
+  if(!snap.exists||snap.data().status!=="approved"||snap.data().itemType!=="service"){
+   root.innerHTML='<div class="empty">यह सर्विस उपलब्ध नहीं है।<br><a class="btn" href="all_india_search.html">वापस खोजें</a></div>';return;
+  }
+  showService(snap.data());
+ }catch(error){
+  root.innerHTML='<div class="empty">सर्विस विवरण लोड नहीं हुआ: '+esc(error.code||error.message)+'<br><a class="btn" href="all_india_search.html">वापस जाएँ</a></div>';
+ }
+})();
+</script>
+</body>
+</html>
