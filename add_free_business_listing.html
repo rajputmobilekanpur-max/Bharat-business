@@ -3,97 +3,77 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bharat Business Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Business - Free Listing</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:18px;background:#eef3f8;font-family:Arial,sans-serif;color:#172554}
-.card{max-width:500px;margin:20px auto;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 18px #0001}
-h2{text-align:center;color:#0754a5}
-p{text-align:center;color:#64748b}
-label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #bbb;border-radius:8px;font-size:16px}
-textarea{min-height:80px}
-button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:8px;background:#0877d1;color:white;font-size:16px;font-weight:bold}
-button:disabled{opacity:.6}
-.secondary{background:#64748b}
+body{font-family:Arial,sans-serif;background:#f3f5f9;margin:0;padding:18px}
+.container{max-width:500px;margin:auto;background:white;padding:20px;border-radius:12px}
+h2{text-align:center;color:#1456a0}
+input,select,textarea,button{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#087bda;color:white;border:0;font-weight:bold}
+.logout{background:#555}
+.note{background:#eef6ff;padding:10px;border-radius:7px;font-size:14px}
 #businessSection{display:none}
-#message{margin-top:15px;text-align:center;font-weight:bold;overflow-wrap:anywhere}
+#message{padding:10px;font-size:14px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="card">
+<div class="container">
 <h2>🇮🇳 Bharat Business</h2>
-<p>मुफ्त बिजनेस अकाउंट रजिस्ट्रेशन</p>
+<p style="text-align:center">अपना बिजनेस पूरे भारत में मुफ्त जोड़ें</p>
 
-<section id="registerSection">
-<label>मोबाइल नंबर *</label>
-<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
+<div id="registerSection">
+<h3>नया अकाउंट बनाएं</h3>
+<p class="note">ईमेल और पासवर्ड से अकाउंट बनाएं। मोबाइल नंबर बिजनेस संपर्क के लिए लिया जाएगा; यह OTP से सत्यापित नहीं होगा।</p>
+<input type="email" id="email" placeholder="अपना Email लिखें" required>
+<input type="password" id="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)" minlength="6" required>
+<button id="registerBtn">Register / अकाउंट बनाएं</button>
+</div>
 
-<label>Email Address *</label>
-<input id="email" type="email" placeholder="अपना ईमेल लिखें" required>
+<div id="businessSection">
+<h3>बिजनेस की जानकारी भरें</h3>
+<p id="accountInfo" class="note"></p>
+<button class="logout" id="logoutBtn">Logout</button>
 
-<label>Password *</label>
-<input id="password" type="password" minlength="6" placeholder="कम से कम 6 अक्षर" required>
-
-<button id="registerBtn" type="button">अकाउंट बनाएँ</button>
-</section>
-
-<section id="businessSection">
-<p id="accountInfo"></p>
-<button type="button" id="logoutBtn" class="secondary">लॉगआउट</button>
-
-<h3>बिजनेस की जानकारी</h3>
 <form id="businessForm">
+<input id="businessName" placeholder="बिजनेस का नाम" required>
+<input id="ownerName" placeholder="मालिक का नाम" required>
+<input id="businessPhone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 अंकों का मोबाइल नंबर" required>
 
-<label>बिजनेस / दुकान का नाम *</label>
-<input id="businessName" required placeholder="दुकान का नाम">
-
-<label>मालिक का नाम *</label>
-<input id="ownerName" required placeholder="अपना नाम">
-
-<label>कैटेगरी *</label>
 <select id="category" required>
-<option value="">कैटेगरी चुनें</option>
-<option>इलेक्ट्रिशियन</option>
-<option>किराना स्टोर</option>
-<option>मोबाइल शॉप</option>
-<option>कपड़े की दुकान</option>
-<option>हार्डवेयर</option>
-<option>रेस्टोरेंट</option>
-<option>सर्विस प्रोवाइडर</option>
-<option>अन्य</option>
+<option value="">बिजनेस कैटेगरी चुनें</option>
+<option>Electronics</option>
+<option>Electrician</option>
+<option>Mobile Shop</option>
+<option>Clothing</option>
+<option>Grocery</option>
+<option>Restaurant</option>
+<option>Education</option>
+<option>Health</option>
+<option>Automobile</option>
+<option>Other</option>
 </select>
 
-<label>राज्य *</label>
-<input id="state" required placeholder="उत्तर प्रदेश">
+<input id="state" placeholder="राज्य" required>
+<input id="district" placeholder="जिला" required>
+<textarea id="address" placeholder="पूरा पता" required></textarea>
+<textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें" required></textarea>
 
-<label>जिला *</label>
-<input id="district" required placeholder="कानपुर देहात">
-
-<label>पूरा पता *</label>
-<textarea id="address" required placeholder="दुकान का पूरा पता"></textarea>
-
-<label>बिजनेस की जानकारी</label>
-<textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें"></textarea>
-
-<button type="submit" id="submitBtn">बिजनेस रजिस्टर करें</button>
+<button type="submit" id="submitBtn">मुफ्त बिजनेस लिस्टिंग सबमिट करें</button>
 </form>
-</section>
+</div>
 
 <div id="message"></div>
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {
  getAuth,
  createUserWithEmailAndPassword,
  onAuthStateChanged,
  signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
 import {
  getFirestore,
  collection,
@@ -102,13 +82,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
- authDomain:"bharat-business-all.firebaseapp.com",
- projectId:"bharat-business-all",
- storageBucket:"bharat-business-all.firebasestorage.app",
- messagingSenderId:"862534057872",
- appId:"1:862534057872:web:ecee4956e564be4ed3fd15",
- measurementId:"G-Y4S2P5QH3Z"
+ apiKey: "AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
+ authDomain: "bharat-business-all.firebaseapp.com",
+ projectId: "bharat-business-all",
+ storageBucket: "bharat-business-all.firebasestorage.app",
+ messagingSenderId: "862534057872",
+ appId: "1:862534057872:web:ecee4956e564be4ed3fd15",
+ measurementId: "G-Y4S2P5QH3Z"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -116,105 +96,91 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
+const showMessage = (message, error=false) => {
+ $("message").textContent = message;
+ $("message").style.color = error ? "red" : "green";
+};
 
-function showMessage(text,color="red"){
- $("message").style.color=color;
- $("message").textContent=text;
-}
+$("registerBtn").addEventListener("click", async () => {
+ const email = $("email").value.trim();
+ const password = $("password").value;
 
-onAuthStateChanged(auth,user=>{
- if(user){
-  $("registerSection").style.display="none";
-  $("businessSection").style.display="block";
-  $("accountInfo").textContent="लॉगिन: "+user.email;
- }else{
-  $("registerSection").style.display="block";
-  $("businessSection").style.display="none";
- }
-});
-
-$("registerBtn").addEventListener("click",async()=>{
- const phone=$("phone").value.trim();
- const email=$("email").value.trim();
- const password=$("password").value;
-
- if(!/^[0-9]{10}$/.test(phone)){
-  showMessage("सही 10 अंकों का मोबाइल नंबर डालें।");
+ if (!email || password.length < 6) {
+  showMessage("सही Email और कम से कम 6 अक्षर का पासवर्ड भरें।", true);
   return;
  }
 
- if(!email || password.length<6){
-  showMessage("सही Email और कम से कम 6 अक्षर का Password डालें।");
-  return;
- }
-
- $("registerBtn").disabled=true;
- showMessage("अकाउंट बनाया जा रहा है...","blue");
-
- try{
-  await createUserWithEmailAndPassword(auth,email,password);
-  showMessage("अकाउंट बन गया! अब बिजनेस की जानकारी भरें।","green");
- }catch(error){
-  console.error(error);
-  let msg=error.message;
-  if(error.code==="auth/email-already-in-use"){
-   msg="यह Email पहले से रजिस्टर है।";
-  }else if(error.code==="auth/weak-password"){
-   msg="Password कम से कम 6 अक्षर का रखें।";
-  }else if(error.code==="auth/operation-not-allowed"){
-   msg="Firebase में Email/Password Login चालू करें।";
-  }
-  showMessage("अकाउंट नहीं बना: "+msg);
- }finally{
-  $("registerBtn").disabled=false;
+ $("registerBtn").disabled = true;
+ try {
+  await createUserWithEmailAndPassword(auth, email, password);
+  showMessage("अकाउंट बन गया! अब बिजनेस की जानकारी भरें।");
+ } catch(error) {
+  showMessage("रजिस्ट्रेशन में समस्या: " + error.message, true);
+ } finally {
+  $("registerBtn").disabled = false;
  }
 });
 
-$("businessForm").addEventListener("submit",async event=>{
+onAuthStateChanged(auth, user => {
+ if (user && user.email) {
+  $("registerSection").style.display = "none";
+  $("businessSection").style.display = "block";
+  $("accountInfo").textContent = "लॉगिन: " + user.email;
+ } else {
+  $("registerSection").style.display = "block";
+  $("businessSection").style.display = "none";
+ }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+ try {
+  await signOut(auth);
+  showMessage("आप Logout हो गए हैं।");
+ } catch(error) {
+  showMessage(error.message, true);
+ }
+});
+
+$("businessForm").addEventListener("submit", async event => {
  event.preventDefault();
 
- const user=auth.currentUser;
- if(!user){
-  showMessage("पहले Email और Password से अकाउंट बनाएँ।");
+ const user = auth.currentUser;
+ if (!user || !user.email) {
+  showMessage("पहले Email से अकाउंट बनाएं।", true);
   return;
  }
 
- $("submitBtn").disabled=true;
- showMessage("बिजनेस सेव हो रहा है...","blue");
+ const phone = $("businessPhone").value.trim();
+ if (!/^[0-9]{10}$/.test(phone)) {
+  showMessage("मोबाइल नंबर 10 अंकों का होना चाहिए।", true);
+  return;
+ }
 
- try{
-  await addDoc(collection(db,"businesses"),{
-   businessName:$("businessName").value.trim(),
-   ownerName:$("ownerName").value.trim(),
-   phone:$("phone").value.trim(),
-   email:user.email,
-   ownerUid:user.uid,
-   category:$("category").value,
-   state:$("state").value.trim(),
-   district:$("district").value.trim(),
-   address:$("address").value.trim(),
-   description:$("description").value.trim(),
-   status:"approved",
-   createdAt:serverTimestamp()
+ $("submitBtn").disabled = true;
+
+ try {
+  await addDoc(collection(db, "businesses"), {
+   businessName: $("businessName").value.trim(),
+   ownerName: $("ownerName").value.trim(),
+   phone: phone,
+   email: user.email,
+   ownerUid: user.uid,
+   category: $("category").value,
+   state: $("state").value.trim(),
+   district: $("district").value.trim(),
+   address: $("address").value.trim(),
+   description: $("description").value.trim(),
+   status: "approved",
+   createdAt: serverTimestamp()
   });
 
+  showMessage("बधाई हो! आपका बिजनेस सफलतापूर्वक जुड़ गया।");
   $("businessForm").reset();
-  showMessage("बधाई हो! आपका बिजनेस रजिस्टर हो गया है।","green");
 
- }catch(error){
-  console.error(error);
-  showMessage("रजिस्ट्रेशन नहीं हुआ: "+error.message);
- }finally{
-  $("submitBtn").disabled=false;
- }
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  showMessage("आप लॉगआउट हो गए हैं।","green");
- }catch(error){
-  showMessage("लॉगआउट Error: "+error.message);
+ } catch(error) {
+  showMessage("बिजनेस सेव नहीं हुआ: " + error.message, true);
+ } finally {
+  $("submitBtn").disabled = false;
  }
 });
 </script>
