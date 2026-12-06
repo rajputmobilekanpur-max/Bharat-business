@@ -190,62 +190,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Chat Messages Thread -->
-    <main id="chat-thread" class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md flex-1">
-      <!-- Date Pill -->
-      <div class="flex justify-center">
-        <span class="px-gutter-md py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Today • 10:14 AM</span>
-      </div>
-
-      <!-- Outgoing Buyer Message -->
-      <div class="flex flex-col items-end gap-1">
-        <div class="max-w-[82%] rounded-lg rounded-br-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm shadow-sm">
-          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
-            Namaste Rajesh ji, we need 50 pcs assorted Jaipur cotton sarees for our Indore store. What is your best bulk rate?
-          </p>
+    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
+        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-3xl" aria-hidden="true">info</span>
         </div>
-        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10:14 AM • Read</span>
-      </div>
-
-      <!-- Incoming Supplier Message -->
-      <div class="flex flex-col items-start gap-1">
-        <div class="max-w-[82%] rounded-lg rounded-bl-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm shadow-sm">
-          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
-            Namaste! For 50+ pieces, I can give you ₹435 / pc (ex-mill) with free transport to Indore via VRL Logistics.
-          </p>
-        </div>
-        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10:16 AM</span>
-      </div>
-
-      <!-- Interactive Bulk Quote Offer Card -->
-      <article class="rounded-lg bg-light-surface-container-lowest border-2 border-light-secondary/40 p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
-            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">request_quote</span>
-            Bulk Quote #BB-8492
-          </span>
-          <span class="font-body text-body-sm text-success font-semibold" data-design-text-token="body-sm">Valid 48h</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-gutter-sm py-gutter-xs border-y border-light-outline-variant">
-          <div>
-            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Quantity &amp; Rate</span>
-            <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">50 pcs × ₹435</span>
-          </div>
-          <div>
-            <span class="font-body text-body-sm text-light-on-surface-variant block" data-design-text-token="body-sm">Total (Incl. 5% GST)</span>
-            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">₹22,838</span>
-          </div>
-        </div>
-
-        <div id="quote-actions" class="grid grid-cols-2 gap-gutter-sm">
-          <button type="button" onclick="counterOffer()" class="py-gutter-xs px-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
-            Counter Offer
-          </button>
-          <a href="gst_invoice_upi_payment.html" class="text-center py-gutter-xs px-gutter-md rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">
-            Accept Quote
-          </a>
-        </div>
-      </article>
+        <h2 class="font-headline text-headline-sm text-light-on-surface">चैट सुविधा अभी चालू नहीं है</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-2">ग्राहक और बिजनेस मालिक के बीच असली संदेश भेजने व पाने की सुविधा अभी Firebase से जुड़ी नहीं है। इस पेज पर कोई नकली बातचीत नहीं दिखाई जाएगी।</p>
+        <a href="home.html" class="inline-flex mt-5 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label">होम पर जाएँ</a>
+      </section>
     </main>
 
     <!-- Sticky Bottom Composer -->
@@ -276,46 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <script>
-    function appendBubble(text) {
-      const thread = document.getElementById('chat-thread');
-      const wrap = document.createElement('div');
-      wrap.className = 'flex flex-col items-end gap-1';
-      wrap.innerHTML = `
-        <div class="max-w-[82%] rounded-lg rounded-br-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm shadow-sm">
-          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md"></p>
-        </div>
-        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Just now • Sent</span>
-      `;
-      wrap.querySelector('p').textContent = text;
-      thread.appendChild(wrap);
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-    }
-
-    function sendQuick(text) {
-      appendBubble(text);
-    }
-
-    function handleSend(e) {
-      e.preventDefault();
-      const input = document.getElementById('msg-input');
-      if (!input.value.trim()) return;
-      appendBubble(input.value.trim());
-      input.value = '';
-    }
-
-    function counterOffer() {
-      const input = document.getElementById('msg-input');
-      input.value = 'Counter offer: ₹420/pc for 50 pcs (₹21,000 + GST)';
-      input.focus();
-    }
-
-    function acceptQuote() {
-      const actions = document.getElementById('quote-actions');
-      actions.innerHTML = '<div class="col-span-2 py-gutter-xs px-gutter-md rounded-full bg-success-container text-on-success-container text-center font-label text-label-md">Quote Accepted • Invoice Requested</div>';
-      appendBubble('We accept Quote #BB-8492 (₹22,838). Please share GST proforma invoice.');
-    }
-  </script>
+  
 
 
 </body></html>
