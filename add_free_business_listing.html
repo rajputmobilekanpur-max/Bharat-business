@@ -12,39 +12,40 @@ body{margin:0;padding:18px;background:#eef3f8;font-family:Arial,sans-serif;color
 h2{text-align:center;color:#0754a5}
 p{text-align:center;color:#64748b}
 label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #bbb;border-radius:8px;font-size:16px;background:white}
+input,select,textarea{width:100%;padding:13px;border:1px solid #bbb;border-radius:8px;font-size:16px}
 textarea{min-height:80px}
 button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:8px;background:#0877d1;color:white;font-size:16px;font-weight:bold}
 button:disabled{opacity:.6}
 .secondary{background:#64748b}
-#formSection{display:none}
+#businessSection{display:none}
 #message{margin-top:15px;text-align:center;font-weight:bold;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <div class="card">
 <h2>🇮🇳 Bharat Business</h2>
-<p>मोबाइल OTP से बिजनेस रजिस्ट्रेशन</p>
+<p>मुफ्त बिजनेस अकाउंट रजिस्ट्रेशन</p>
 
-<section id="loginSection">
-<label>मोबाइल नंबर</label>
-<input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
-<div id="recaptcha-container"></div>
-<button type="button" id="sendOtp">OTP भेजें</button>
+<section id="registerSection">
+<label>मोबाइल नंबर *</label>
+<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
 
-<div id="otpSection" style="display:none">
-<label>OTP डालें</label>
-<input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP">
-<button type="button" id="verifyOtp">OTP Verify करें</button>
-</div>
+<label>Email Address *</label>
+<input id="email" type="email" placeholder="अपना ईमेल लिखें" required>
+
+<label>Password *</label>
+<input id="password" type="password" minlength="6" placeholder="कम से कम 6 अक्षर" required>
+
+<button id="registerBtn" type="button">अकाउंट बनाएँ</button>
 </section>
 
-<section id="formSection">
-<p id="loggedInPhone"></p>
-<button type="button" id="logoutBtn" class="secondary">लॉगआउट / नया OTP लें</button>
+<section id="businessSection">
+<p id="accountInfo"></p>
+<button type="button" id="logoutBtn" class="secondary">लॉगआउट</button>
 
 <h3>बिजनेस की जानकारी</h3>
 <form id="businessForm">
+
 <label>बिजनेस / दुकान का नाम *</label>
 <input id="businessName" required placeholder="दुकान का नाम">
 
@@ -76,7 +77,7 @@ button:disabled{opacity:.6}
 <label>बिजनेस की जानकारी</label>
 <textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें"></textarea>
 
-<button type="submit" id="submitBusiness">बिजनेस रजिस्टर करें</button>
+<button type="submit" id="submitBtn">बिजनेस रजिस्टर करें</button>
 </form>
 </section>
 
@@ -84,23 +85,30 @@ button:disabled{opacity:.6}
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
 import {
-  getAuth, RecaptchaVerifier, signInWithPhoneNumber,
-  onAuthStateChanged, signOut
+ getAuth,
+ createUserWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
 import {
-  getFirestore, collection, addDoc, serverTimestamp
+ getFirestore,
+ collection,
+ addDoc,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
-  authDomain: "bharat-business-all.firebaseapp.com",
-  projectId: "bharat-business-all",
-  storageBucket: "bharat-business-all.firebasestorage.app",
-  messagingSenderId: "862534057872",
-  appId: "1:862534057872:web:ecee4956e564be4ed3fd15",
-  measurementId: "G-Y4S2P5QH3Z"
+ apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
+ authDomain:"bharat-business-all.firebaseapp.com",
+ projectId:"bharat-business-all",
+ storageBucket:"bharat-business-all.firebasestorage.app",
+ messagingSenderId:"862534057872",
+ appId:"1:862534057872:web:ecee4956e564be4ed3fd15",
+ measurementId:"G-Y4S2P5QH3Z"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -108,147 +116,106 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-let confirmationResult = null;
-let verifier = null;
-let currentUser = null;
 
-function showMessage(text, color = "red") {
-  $("message").style.color = color;
-  $("message").textContent = text;
+function showMessage(text,color="red"){
+ $("message").style.color=color;
+ $("message").textContent=text;
 }
 
-function setupRecaptcha() {
-  if (!verifier) {
-    verifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-      size: "normal"
-    });
-  }
-  return verifier;
-}
-
-onAuthStateChanged(auth, user => {
-  currentUser = user;
-
-  if (user && user.phoneNumber) {
-    $("loginSection").style.display = "none";
-    $("formSection").style.display = "block";
-    $("loggedInPhone").textContent = "सत्यापित मोबाइल: " + user.phoneNumber;
-    showMessage("मोबाइल सत्यापन सफल। बिजनेस की जानकारी भरें।", "green");
-  } else {
-    $("loginSection").style.display = "block";
-    $("formSection").style.display = "none";
-    $("mobile").disabled = false;
-  }
+onAuthStateChanged(auth,user=>{
+ if(user){
+  $("registerSection").style.display="none";
+  $("businessSection").style.display="block";
+  $("accountInfo").textContent="लॉगिन: "+user.email;
+ }else{
+  $("registerSection").style.display="block";
+  $("businessSection").style.display="none";
+ }
 });
 
-$("sendOtp").addEventListener("click", async () => {
-  const number = $("mobile").value.trim();
+$("registerBtn").addEventListener("click",async()=>{
+ const phone=$("phone").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
 
-  if (!/^[0-9]{10}$/.test(number)) {
-    showMessage("कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
-    return;
+ if(!/^[0-9]{10}$/.test(phone)){
+  showMessage("सही 10 अंकों का मोबाइल नंबर डालें।");
+  return;
+ }
+
+ if(!email || password.length<6){
+  showMessage("सही Email और कम से कम 6 अक्षर का Password डालें।");
+  return;
+ }
+
+ $("registerBtn").disabled=true;
+ showMessage("अकाउंट बनाया जा रहा है...","blue");
+
+ try{
+  await createUserWithEmailAndPassword(auth,email,password);
+  showMessage("अकाउंट बन गया! अब बिजनेस की जानकारी भरें।","green");
+ }catch(error){
+  console.error(error);
+  let msg=error.message;
+  if(error.code==="auth/email-already-in-use"){
+   msg="यह Email पहले से रजिस्टर है।";
+  }else if(error.code==="auth/weak-password"){
+   msg="Password कम से कम 6 अक्षर का रखें।";
+  }else if(error.code==="auth/operation-not-allowed"){
+   msg="Firebase में Email/Password Login चालू करें।";
   }
-
-  $("sendOtp").disabled = true;
-  showMessage("OTP भेजा जा रहा है...", "blue");
-
-  try {
-    const captcha = setupRecaptcha();
-    await captcha.render();
-
-    confirmationResult = await signInWithPhoneNumber(
-      auth, "+91" + number, captcha
-    );
-
-    $("otpSection").style.display = "block";
-    showMessage("OTP भेज दिया गया है। SMS देखें।", "green");
-  } catch (error) {
-    console.error(error);
-    showMessage("OTP नहीं भेजा गया: " + error.message);
-
-    if (verifier) {
-      verifier.clear();
-      verifier = null;
-    }
-  } finally {
-    $("sendOtp").disabled = false;
-  }
+  showMessage("अकाउंट नहीं बना: "+msg);
+ }finally{
+  $("registerBtn").disabled=false;
+ }
 });
 
-$("verifyOtp").addEventListener("click", async () => {
-  const code = $("otp").value.trim();
+$("businessForm").addEventListener("submit",async event=>{
+ event.preventDefault();
 
-  if (!confirmationResult) {
-    showMessage("पहले OTP मँगाएँ।");
-    return;
-  }
+ const user=auth.currentUser;
+ if(!user){
+  showMessage("पहले Email और Password से अकाउंट बनाएँ।");
+  return;
+ }
 
-  if (!/^[0-9]{6}$/.test(code)) {
-    showMessage("6 अंकों का OTP डालें।");
-    return;
-  }
+ $("submitBtn").disabled=true;
+ showMessage("बिजनेस सेव हो रहा है...","blue");
 
-  $("verifyOtp").disabled = true;
-  showMessage("OTP जाँचा जा रहा है...", "blue");
+ try{
+  await addDoc(collection(db,"businesses"),{
+   businessName:$("businessName").value.trim(),
+   ownerName:$("ownerName").value.trim(),
+   phone:$("phone").value.trim(),
+   email:user.email,
+   ownerUid:user.uid,
+   category:$("category").value,
+   state:$("state").value.trim(),
+   district:$("district").value.trim(),
+   address:$("address").value.trim(),
+   description:$("description").value.trim(),
+   status:"approved",
+   createdAt:serverTimestamp()
+  });
 
-  try {
-    await confirmationResult.confirm(code);
-    showMessage("OTP सफलतापूर्वक सत्यापित हुआ।", "green");
-  } catch (error) {
-    console.error(error);
-    showMessage("OTP गलत या एक्सपायर है: " + error.message);
-  } finally {
-    $("verifyOtp").disabled = false;
-  }
+  $("businessForm").reset();
+  showMessage("बधाई हो! आपका बिजनेस रजिस्टर हो गया है।","green");
+
+ }catch(error){
+  console.error(error);
+  showMessage("रजिस्ट्रेशन नहीं हुआ: "+error.message);
+ }finally{
+  $("submitBtn").disabled=false;
+ }
 });
 
-$("logoutBtn").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-    confirmationResult = null;
-    location.reload();
-  } catch (error) {
-    showMessage("लॉगआउट नहीं हुआ: " + error.message);
-  }
-});
-
-$("businessForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const user = auth.currentUser;
-
-  if (!user || !user.phoneNumber) {
-    showMessage("पहले मोबाइल OTP सत्यापित करें।");
-    return;
-  }
-
-  $("submitBusiness").disabled = true;
-  showMessage("बिजनेस सेव हो रहा है...", "blue");
-
-  const data = {
-    businessName: $("businessName").value.trim(),
-    ownerName: $("ownerName").value.trim(),
-    phone: user.phoneNumber,
-    ownerUid: user.uid,
-    category: $("category").value,
-    state: $("state").value.trim(),
-    district: $("district").value.trim(),
-    address: $("address").value.trim(),
-    description: $("description").value.trim(),
-    status: "approved",
-    createdAt: serverTimestamp()
-  };
-
-  try {
-    await addDoc(collection(db, "businesses"), data);
-    $("businessForm").reset();
-    showMessage("बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है।", "green");
-  } catch (error) {
-    console.error(error);
-    showMessage("रजिस्ट्रेशन नहीं हुआ: " + error.message);
-  } finally {
-    $("submitBusiness").disabled = false;
-  }
+$("logoutBtn").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+  showMessage("आप लॉगआउट हो गए हैं।","green");
+ }catch(error){
+  showMessage("लॉगआउट Error: "+error.message);
+ }
 });
 </script>
 </body>
