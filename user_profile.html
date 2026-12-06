@@ -6,8 +6,9 @@
 <title>मेरी प्रोफाइल - Bharat Business</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}.head{background:#123b70;color:white;padding:22px 18px}.wrap{max-width:560px;margin:auto;padding:16px}.profile{background:white;border-radius:16px;padding:22px 16px;text-align:center;margin-top:-8px;box-shadow:0 3px 16px #0000000c}.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#e8f1ff;color:#123b70;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;margin:0 auto 12px}.muted{color:#68758a;font-size:14px;overflow-wrap:anywhere}.section{background:white;border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 2px 12px #00000008}.link{display:block;padding:16px;color:#172033;text-decoration:none;border-bottom:1px solid #edf0f4;font-weight:600}.link:last-child{border:0}.btn{display:inline-block;background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;text-decoration:none;font-weight:bold;margin-top:10px}.danger{background:#fff;color:#b42318;border:1px solid #f0c7c7}.center{text-align:center;padding:24px}.hidden{display:none}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}.head{background:#123b70;color:white;padding:22px 18px}.wrap{max-width:560px;margin:auto;padding:16px}.profile{background:white;border-radius:16px;padding:22px 16px;text-align:center;margin-top:-8px;box-shadow:0 3px 16px #0000000c}.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;background:#e8f1ff;color:#123b70;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;margin:0 auto 12px}.muted{color:#68758a;font-size:14px;overflow-wrap:anywhere}.section{background:white;border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 2px 12px #00000008}.link{display:block;padding:16px;color:#172033;text-decoration:none;border-bottom:1px solid #edf0f4;font-weight:600}.link:last-child{border:0}.btn{display:inline-block;background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;text-decoration:none;font-weight:bold;margin-top:10px}.danger{background:#fff;color:#b42318;border:1px solid #f0c7c7}.center{text-align:center;padding:24px}.hidden{display:none}.profileEdit{background:white;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 12px #00000008}.profileEdit input,.profileEdit textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:9px;margin:7px 0;font:inherit}.profileEdit textarea{min-height:90px;resize:vertical}.profileEdit button{background:#1465bd;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 </style>
 </head>
 <body>
@@ -20,6 +21,7 @@
 <p id="userStatus" class="muted"></p>
 <div id="authActions"></div>
 </section>
+<section id="profileEditor" class="profileEdit hidden"><h3>प्रोफाइल अपडेट करें</h3><label>प्रोफाइल फोटो चुनें<input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="muted">JPG, PNG या WebP फोटो चुनें। फोटो अपने-आप छोटी की जाएगी।</p><label>मेरे बारे में (Bio)<textarea id="profileBio" maxlength="300" placeholder="अपने बारे में कुछ लिखें..."></textarea></label><p id="bioCount" class="muted">0/300</p><button id="saveProfileBtn" type="button">प्रोफाइल सेव करें</button><p id="profileSaveStatus" class="muted" aria-live="polite"></p></section>
 <section class="section">
 <a class="link" href="business_dashboard.html">🏪 मेरा बिजनेस डैशबोर्ड</a>
 <a class="link" href="add_free_business_listing.html">➕ मुफ़्त बिजनेस लिस्टिंग जोड़ें</a>
@@ -35,14 +37,27 @@
 const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
+const db=firebase.firestore();
 const avatar=document.getElementById("avatar");
 const userName=document.getElementById("userName");
 const userContact=document.getElementById("userContact");
 const userStatus=document.getElementById("userStatus");
 const authActions=document.getElementById("authActions");
 const message=document.getElementById("message");
-auth.onAuthStateChanged(user=>{
+const profileEditor=document.getElementById("profileEditor");
+const photoInput=document.getElementById("profilePhotoInput");
+const bioInput=document.getElementById("profileBio");
+const saveProfileBtn=document.getElementById("saveProfileBtn");
+const saveStatus=document.getElementById("profileSaveStatus");
+let signedInUser=null, selectedPhotoData="";
+function showAvatar(src,name){
+ if(src){avatar.innerHTML="";const img=document.createElement("img");img.alt="प्रोफाइल फोटो";img.src=src;avatar.appendChild(img);}
+ else avatar.textContent=(name.trim().charAt(0)||"यू").toUpperCase();
+}
+auth.onAuthStateChanged(async user=>{
+ signedInUser=user;
  if(!user){
+  profileEditor.classList.add("hidden");
   userName.textContent="लॉगिन नहीं है";
   userContact.textContent="अपनी प्रोफाइल देखने के लिए लॉगिन करें";
   userStatus.textContent="यहाँ कोई डेमो यूज़र जानकारी नहीं दिखाई जाएगी।";
@@ -56,12 +71,50 @@ auth.onAuthStateChanged(user=>{
  userName.textContent=name;
  userContact.textContent=contact;
  userStatus.textContent=user.emailVerified?"ईमेल सत्यापित":"लॉगिन सफल";
- if(user.photoURL){avatar.innerHTML='<img alt="प्रोफाइल फोटो" src="'+user.photoURL.replace(/"/g,"&quot;")+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';}
- else {avatar.textContent=(name.trim().charAt(0)||"यू").toUpperCase();}
+ showAvatar(user.photoURL||"",name);
+ profileEditor.classList.remove("hidden");
  authActions.innerHTML='<button class="btn danger" id="logoutBtn">लॉगआउट</button>';
  document.getElementById("logoutBtn").addEventListener("click",async()=>{
   try{await auth.signOut();location.reload();}catch(e){message.textContent="लॉगआउट नहीं हुआ: "+e.message;}
  });
+ try{
+  const snap=await db.collection("userProfiles").doc(user.uid).get();
+  if(snap.exists){
+   const data=snap.data();
+   bioInput.value=data.bio||"";
+   if(data.photoData){selectedPhotoData=data.photoData;showAvatar(selectedPhotoData,name);}
+   else selectedPhotoData="";
+  }else{bioInput.value="";selectedPhotoData="";}
+  document.getElementById("bioCount").textContent=bioInput.value.length+"/300";
+ }catch(e){saveStatus.textContent="प्रोफाइल जानकारी लोड नहीं हुई: "+(e.code||e.message);}
+});
+photoInput.addEventListener("change",async()=>{
+ const file=photoInput.files&&photoInput.files[0];if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){saveStatus.textContent="कृपया JPG, PNG या WebP फोटो चुनें।";photoInput.value="";return;}
+ try{
+  const bitmap=await createImageBitmap(file);
+  const canvas=document.createElement("canvas");const scale=Math.min(1,400/Math.max(bitmap.width,bitmap.height));
+  canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  selectedPhotoData=canvas.toDataURL("image/jpeg",0.72);
+  showAvatar(selectedPhotoData,signedInUser?.displayName||"यू");
+  saveStatus.textContent="फोटो तैयार है। प्रोफाइल सेव करें।";
+ }catch(e){saveStatus.textContent="फोटो पढ़ी नहीं जा सकी। दूसरी फोटो चुनें।";}
+});
+bioInput.addEventListener("input",()=>{document.getElementById("bioCount").textContent=bioInput.value.length+"/300";});
+saveProfileBtn.addEventListener("click",async()=>{
+ if(!signedInUser){saveStatus.textContent="पहले लॉगिन करें।";return;}
+ saveProfileBtn.disabled=true;saveStatus.textContent="सेव हो रहा है…";
+ try{
+  await db.collection("userProfiles").doc(signedInUser.uid).set({
+   bio:bioInput.value.trim().slice(0,300),
+   photoData:selectedPhotoData||"",
+   displayName:signedInUser.displayName||"",
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  saveStatus.textContent="प्रोफाइल सफलतापूर्वक सेव हो गई।";
+ }catch(e){saveStatus.textContent="सेव नहीं हुई: "+(e.code||e.message);}
+ finally{saveProfileBtn.disabled=false;}
 });
 </script>
 </body>
