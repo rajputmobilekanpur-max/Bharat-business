@@ -16,7 +16,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccd3df;borde
 .btn{display:inline-block;background:#1465bd;color:white;padding:12px 15px;border:0;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer;margin:5px 4px 5px 0}
 .muted{color:#657086;font-size:13px}
 .item{border:1px solid #e3e8f0;border-radius:11px;padding:13px;margin:10px 0;background:#fff}
-.item h3{margin:8px 0 7px;font-size:18px}
+.item h3{margin:8px 0 7px;font-size:18px}.productPhoto{width:100%;max-height:220px;object-fit:contain;background:#f7f8fa;border-radius:10px;margin:8px 0}
 .tag{font-size:12px;background:#e9f2ff;color:#14549a;padding:4px 8px;border-radius:20px}
 .empty{text-align:center;padding:25px;color:#657086}
 .actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
@@ -87,7 +87,7 @@ function card(x){
   :"";
  const waDigits=(x.phone||"").toString().replace(/\\D/g,"");
  const waNumber=waDigits.length===10?"91"+waDigits:waDigits.replace(/^0+/,"");
- let html='<article class="item"><span class="tag">'+kindLabel+'</span><h3>'+esc(title)+'</h3>';
+ let html='<article class="item"><span class="tag">'+kindLabel+'</span>'+(kind==="product"&&x.imageData?'<img class="productPhoto" src="'+x.imageData+'" alt="प्रोडक्ट फोटो">':'')+'<h3>'+esc(title)+'</h3>';
  if(x.category) html+='<div>'+esc(x.category)+'</div>';
  if(place) html+='<div class="muted">'+esc(place)+'</div>';
  if(x.ownerName) html+='<div class="muted">द्वारा: '+esc(x.ownerName)+'</div>';
