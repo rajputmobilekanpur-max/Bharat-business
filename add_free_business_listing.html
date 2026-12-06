@@ -104,18 +104,21 @@ async function preparePhoto(file){
   throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें। HEIC फोटो समर्थित नहीं है।");
  }
  if(file.size>8*1024*1024) throw new Error("फोटो 8 MB से छोटी होनी चाहिए।");
- const dataUrl=await new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(new Error("फोटो पढ़ी नहीं जा सकी। दूसरी JPG/PNG फोटो चुनें।"));
-  reader.readAsDataURL(file);
- });
- const img=await new Promise((resolve,reject)=>{
-  const image=new Image();
-  image.onload=()=>resolve(image);
-  image.onerror=()=>reject(new Error("फोटो खुल नहीं सकी। कृपया दूसरी JPG/PNG फोटो चुनें।"));
-  image.src=dataUrl;
- });
+ // Android Chrome में FileReader कभी-कभी Gallery की फोटो नहीं पढ़ पाता;
+ // चुनी हुई फाइल का Object URL सीधे Image में खोलें (प्रीव्यू भी इसी तरीके से चलता है)।
+ const objectUrl=URL.createObjectURL(file);
+ let img;
+ try{
+  img=await new Promise((resolve,reject)=>{
+   const image=new Image();
+   image.onload=()=>resolve(image);
+   image.onerror=()=>reject(new Error("फोटो खुल नहीं सकी। कृपया Gallery से दूसरी JPG/PNG फोटो चुनें।"));
+   image.src=objectUrl;
+  });
+ }finally{
+  // Image load होने के बाद URL revoke करना सुरक्षित है।
+  URL.revokeObjectURL(objectUrl);
+ }
  const scale=Math.min(1,1600/Math.max(img.width,img.height));
  const canvas=document.createElement("canvas");
  canvas.width=Math.max(1,Math.round(img.width*scale));
