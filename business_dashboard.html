@@ -60,15 +60,17 @@ function showError(msg){$("authMessage").innerHTML='<div class="status error">'+
 auth.onAuthStateChanged(async user=>{
  if(!user){
   $("hello").textContent="लॉगिन आवश्यक है";
-  $("emailLine").textContent="अपना बिजनेस डैशबोर्ड देखने के लिए पहले लॉगिन करें।";
+  $("emailLine").textContent="";
   $("authMessage").innerHTML='<a class="btn" href="login.html">लॉगिन करें</a>';
   $("businessList").innerHTML=empty("लॉगिन के बाद आपकी बिजनेस लिस्टिंग यहाँ दिखेगी।");
   $("catalogList").innerHTML=empty("लॉगिन के बाद आपकी प्रोडक्ट और सर्विस लिस्टिंग यहाँ दिखेगी।");
   $("businessCount").textContent=$("productCount").textContent=$("serviceCount").textContent=$("totalCount").textContent="0";
   return;
  }
- $("hello").textContent="नमस्ते, "+(user.displayName||"Bharat Business यूज़र");
- $("emailLine").textContent=user.email||user.phoneNumber||"लॉगिन सफल";
+ const profileSnap=await db.collection("userProfiles").doc(user.uid).get().catch(()=>null);
+ const savedName=profileSnap&&profileSnap.exists?profileSnap.data().displayName:"";
+ $("hello").textContent="नमस्ते, "+(savedName||user.displayName||"उपयोगकर्ता");
+ $("emailLine").textContent=user.email||user.phoneNumber||"";
  try{
   const results=await Promise.all([
    db.collection("businesses").where("ownerUid","==",user.uid).where("status","==","approved").get(),
