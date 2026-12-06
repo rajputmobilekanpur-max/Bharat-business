@@ -4,58 +4,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bharat Business Registration</title>
+<title>Bharat Business - Free Registration</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- font-family:Arial,sans-serif;
- background:#f1f4f9;
- margin:0;
- padding:15px;
+  font-family:Arial,sans-serif;
+  background:#eef2f7;
+  margin:0;
+  padding:15px;
 }
 .container{
- max-width:500px;
- margin:20px auto;
- background:white;
- padding:20px;
- border-radius:14px;
- box-shadow:0 3px 15px #0001;
+  max-width:520px;
+  margin:20px auto;
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 3px 15px #0002;
 }
 h2{text-align:center;color:#1456a0}
+h3{color:#1456a0}
 input,select,textarea,button{
- width:100%;
- padding:13px;
- margin:8px 0;
- border:1px solid #ccc;
- border-radius:8px;
- font-size:16px;
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
 }
 button{
- background:#087bda;
- color:white;
- border:0;
- font-weight:bold;
- cursor:pointer;
+  background:#087bda;
+  color:white;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
 }
 button:disabled{opacity:.6}
 .google{
- background:white;
- color:#333;
- border:1px solid #aaa;
+  background:white;
+  color:#333;
+  border:1px solid #aaa;
 }
 .logout{background:#555}
 .note{
- background:#eef6ff;
- padding:12px;
- border-radius:8px;
- font-size:14px;
+  background:#eef6ff;
+  padding:12px;
+  border-radius:8px;
+  font-size:14px;
+  overflow-wrap:anywhere;
 }
 #businessSection{display:none}
 #message{
- margin-top:12px;
- overflow-wrap:anywhere;
- font-size:14px;
+  margin-top:12px;
+  padding:10px;
+  overflow-wrap:anywhere;
+  font-size:14px;
 }
 </style>
 </head>
@@ -64,13 +67,19 @@ button:disabled{opacity:.6}
 <div class="container">
 
 <h2>🇮🇳 Bharat Business</h2>
-<p style="text-align:center">पूरे भारत में अपना बिजनेस मुफ्त जोड़ें</p>
+<p style="text-align:center">
+पूरे भारत में अपना बिजनेस मुफ्त जोड़ें
+</p>
 
-<div id="registerSection">
+<div id="loadingSection">
+<p class="note">कृपया प्रतीक्षा करें, अकाउंट चेक हो रहा है...</p>
+</div>
+
+<div id="registerSection" style="display:none">
 <h3>Google से Login करें</h3>
 
 <p class="note">
-Google अकाउंट चुनें। आपका नाम और Email अपने आप प्राप्त होगा।
+अपने Google अकाउंट से Login करें। आपका नाम और Email अपने आप प्राप्त होगा।
 </p>
 
 <button class="google" id="googleBtn">
@@ -80,7 +89,7 @@ Google अकाउंट चुनें। आपका नाम और Email
 
 <div id="businessSection">
 
-<h3>बिजनेस रजिस्ट्रेशन</h3>
+<h3>बिजनेस रजिस्ट्रेशन फॉर्म</h3>
 
 <p class="note" id="accountInfo"></p>
 
@@ -117,7 +126,6 @@ required>
 </select>
 
 <input id="state" placeholder="राज्य" required>
-
 <input id="district" placeholder="जिला" required>
 
 <textarea id="address"
@@ -135,8 +143,7 @@ required></textarea>
 </form>
 </div>
 
-<div id="message"></div>
-
+<div id="message" role="status"></div>
 </div>
 
 <script type="module">
@@ -160,7 +167,6 @@ import {
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-
 const firebaseConfig = {
  apiKey: "AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
  authDomain: "bharat-business-all.firebaseapp.com",
@@ -170,7 +176,6 @@ const firebaseConfig = {
  appId: "1:862534057872:web:ecee4956e564be4ed3fd15",
  measurementId: "G-Y4S2P5QH3Z"
 };
-
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -183,170 +188,143 @@ provider.setCustomParameters({
 
 const $ = id => document.getElementById(id);
 
-
 function showMessage(message, error=false){
  $("message").textContent = message;
  $("message").style.color = error ? "red" : "green";
 }
 
+function showRegistration(user){
+ $("loadingSection").style.display = "none";
+
+ if(user){
+   $("registerSection").style.display = "none";
+   $("businessSection").style.display = "block";
+
+   $("accountInfo").textContent =
+     "नाम: " + (user.displayName || "Google User") +
+     " | Email: " + (user.email || "Email उपलब्ध नहीं");
+
+   $("ownerName").value = user.displayName || "";
+
+   if(!user.email){
+     showMessage(
+       "इस अकाउंट का Email उपलब्ध नहीं है। कृपया Email वाले Google अकाउंट से Login करें।",
+       true
+     );
+   }
+ }else{
+   $("registerSection").style.display = "block";
+   $("businessSection").style.display = "none";
+ }
+}
 
 // GOOGLE LOGIN
 
 $("googleBtn").addEventListener("click", async () => {
-
  $("googleBtn").disabled = true;
  showMessage("Google Login शुरू हो रहा है...");
 
  try{
+   const result = await signInWithPopup(auth, provider);
+   const user = result.user;
 
-  await signInWithPopup(auth, provider);
+   showRegistration(user);
 
-  showMessage("Google Login सफल हुआ!");
+   if(user.email){
+     showMessage("Google Login सफल हुआ! अब अपना बिजनेस फॉर्म भरें।");
+   }else{
+     showMessage("Login हुआ, लेकिन Email नहीं मिला।", true);
+   }
 
  }catch(error){
-
-  console.error(error);
-
-  showMessage(
-   "Google Login Error: " + error.code,
-   true
-  );
-
+   console.error("Google Login Error:", error);
+   showMessage(
+     "Login Error: " + error.code + " - " + error.message,
+     true
+   );
  }finally{
-
-  $("googleBtn").disabled = false;
-
+   $("googleBtn").disabled = false;
  }
-
 });
-
 
 // LOGIN STATUS
 
 onAuthStateChanged(auth, user => {
-
- if(user && user.email){
-
-  $("registerSection").style.display = "none";
-  $("businessSection").style.display = "block";
-
-  $("accountInfo").textContent =
-   "नाम: " + (user.displayName || "Google User") +
-   " | Email: " + user.email;
-
-  $("ownerName").value = user.displayName || "";
-
- }else{
-
-  $("registerSection").style.display = "block";
-  $("businessSection").style.display = "none";
-
- }
-
+ showRegistration(user);
 });
-
 
 // LOGOUT
 
 $("logoutBtn").addEventListener("click", async () => {
-
  try{
-
-  await signOut(auth);
-  showMessage("आप Logout हो गए हैं।");
-
+   await signOut(auth);
+   showMessage("आप Logout हो गए हैं।");
  }catch(error){
-
-  showMessage(error.message, true);
-
+   showMessage("Logout Error: " + error.message, true);
  }
-
 });
-
 
 // BUSINESS SUBMISSION
 
 $("businessForm").addEventListener("submit", async event => {
-
  event.preventDefault();
 
  const user = auth.currentUser;
 
- if(!user || !user.email){
+ if(!user){
+   showMessage("पहले Google से Login करें।", true);
+   return;
+ }
 
-  showMessage("पहले Google से Login करें।", true);
-  return;
-
+ if(!user.email){
+   showMessage("आपके Google अकाउंट में Email उपलब्ध नहीं है।", true);
+   return;
  }
 
  const phone = $("businessPhone").value.trim();
 
  if(!/^[0-9]{10}$/.test(phone)){
-
-  showMessage("मोबाइल नंबर 10 अंकों का होना चाहिए।", true);
-  return;
-
+   showMessage("मोबाइल नंबर 10 अंकों का होना चाहिए।", true);
+   return;
  }
 
  $("submitBtn").disabled = true;
  showMessage("आपका बिजनेस सेव हो रहा है...");
 
  try{
+   await addDoc(collection(db, "businesses"), {
+     businessName: $("businessName").value.trim(),
+     ownerName: $("ownerName").value.trim(),
+     phone: phone,
+     email: user.email,
+     ownerUid: user.uid,
+     category: $("category").value,
+     state: $("state").value.trim(),
+     district: $("district").value.trim(),
+     address: $("address").value.trim(),
+     description: $("description").value.trim(),
+     status: "approved",
+     createdAt: serverTimestamp()
+   });
 
-  await addDoc(collection(db, "businesses"), {
+   showMessage(
+     "बधाई हो! आपका बिजनेस Bharat Business में सफलतापूर्वक जुड़ गया।"
+   );
 
-   businessName: $("businessName").value.trim(),
-
-   ownerName: $("ownerName").value.trim(),
-
-   phone: phone,
-
-   email: user.email,
-
-   ownerUid: user.uid,
-
-   category: $("category").value,
-
-   state: $("state").value.trim(),
-
-   district: $("district").value.trim(),
-
-   address: $("address").value.trim(),
-
-   description: $("description").value.trim(),
-
-   status: "approved",
-
-   createdAt: serverTimestamp()
-
-  });
-
-  showMessage(
-   "बधाई हो! आपका बिजनेस सफलतापूर्वक Bharat Business में जुड़ गया।"
-  );
-
-  $("businessForm").reset();
-
-  $("ownerName").value = user.displayName || "";
+   $("businessForm").reset();
+   $("ownerName").value = user.displayName || "";
 
  }catch(error){
-
-  console.error(error);
-
-  showMessage(
-   "बिजनेस सेव नहीं हुआ: " + error.message,
-   true
-  );
-
+   console.error("Firestore Error:", error);
+   showMessage(
+     "बिजनेस सेव नहीं हुआ: " + error.message,
+     true
+   );
  }finally{
-
-  $("submitBtn").disabled = false;
-
+   $("submitBtn").disabled = false;
  }
-
 });
 
 </script>
-
 </body>
 </html>
