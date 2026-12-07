@@ -20,6 +20,11 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+      - name: Restore stable Android debug signing key
+        run: |
+          mkdir -p "$HOME/.android"
+          base64 --decode .github/debug.keystore.b64 > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
