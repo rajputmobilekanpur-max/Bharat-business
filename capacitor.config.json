@@ -2,12 +2,13 @@
   "appId": "com.bharatbusiness.app",
   "appName": "Bharat Business",
   "webDir": "www",
-  "server": {
-    "url": "https://rajputmobilekanpur-max.github.io/Bharat-business/",
-    "cleartext": false,
-    "androidScheme": "https"
-  },
   "android": {
     "allowMixedContent": false
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "providers": ["google.com"],
+      "skipNativeAuth": true
+    }
   }
 }
