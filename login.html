@@ -61,7 +61,8 @@ btn.addEventListener("click",async()=>{
    const result=await window.FirebaseAuthentication.signInWithGoogle({skipNativeAuth:true});
    const idToken=result&&result.credential&&result.credential.idToken;
    if(!idToken) throw new Error("Google ID token नहीं मिला। Firebase में Android SHA-1 जाँचें।");
-   await auth.signInWithCredential(provider.credential(idToken));
+   const firebaseCredential=firebase.auth.GoogleAuthProvider.credential(idToken);
+   await auth.signInWithCredential(firebaseCredential);
   }else{
    try{
     await auth.signInWithPopup(provider);
