@@ -7,6 +7,7 @@ on:
     paths:
       - "package.json"
       - "capacitor.config.json"
+      - "google-services.json"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -34,6 +35,22 @@ jobs:
           echo '<!doctype html><html><head><meta charset="utf-8"><title>Bharat Business</title></head><body></body></html>' > www/index.html
       - name: Create Android project
         run: npx cap add android
+      - name: Configure Firebase for Android
+        run: |
+          test -f google-services.json
+          cp google-services.json android/app/google-services.json
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          plugin = "    id 'com.google.gms.google-services' version '4.4.2'\\n"
+          if "com.google.gms.google-services" not in s:
+              needle = "    id 'com.android.application'"
+              if needle not in s:
+                  raise SystemExit("Android application plugin declaration not found")
+              s = s.replace(needle, needle + "\\n" + plugin.rstrip(), 1)
+              p.write_text(s)
+          PY
       - name: Sync Android project
         run: npx cap sync android
       - name: Build debug APK
