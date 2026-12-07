@@ -43,12 +43,12 @@ jobs:
           from pathlib import Path
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          plugin = "    id 'com.google.gms.google-services' version '4.4.2'\\n"
+          plugin = "    id 'com.google.gms.google-services' version '4.4.2'"
           if "com.google.gms.google-services" not in s:
               needle = "    id 'com.android.application'"
               if needle not in s:
                   raise SystemExit("Android application plugin declaration not found")
-              s = s.replace(needle, needle + "\\n" + plugin.rstrip(), 1)
+              s = s.replace(needle, needle + "\n" + plugin, 1)
               p.write_text(s)
           PY
       - name: Sync Android project
