@@ -7,6 +7,7 @@
 <title>Google Login - Bharat Business</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="native-auth.js"></script>
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f3f5f9;margin:0;padding:20px;color:#172033}
@@ -52,13 +53,29 @@ auth.onAuthStateChanged(user=>{
 btn.addEventListener("click",async()=>{
  btn.disabled=true;message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
-  await auth.signInWithPopup(provider);
+  const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  if(isNative){
+   if(!window.FirebaseAuthentication||!window.FirebaseAuthentication.signInWithGoogle){
+    throw new Error("Native Google Login module उपलब्ध नहीं है।");
+   }
+   const result=await window.FirebaseAuthentication.signInWithGoogle({skipNativeAuth:true});
+   const idToken=result&&result.credential&&result.credential.idToken;
+   if(!idToken) throw new Error("Google ID token नहीं मिला। Firebase में Android SHA-1 जाँचें।");
+   await auth.signInWithCredential(provider.credential(idToken));
+  }else{
+   try{
+    await auth.signInWithPopup(provider);
+   }catch(error){
+    if(error.code==="auth/popup-blocked"||error.code==="auth/operation-not-supported-in-this-environment"){
+     await auth.signInWithRedirect(provider);
+     return;
+    }
+    throw error;
+   }
+  }
   message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
   location.replace("user_profile.html");
  }catch(error){
-  if(error.code==="auth/popup-blocked"||error.code==="auth/operation-not-supported-in-this-environment"){
-   try{await auth.signInWithRedirect(provider);return;}catch(e){error=e;}
-  }
   message.textContent="Google लॉगिन नहीं हुआ: "+(error.code||error.message);
   btn.disabled=false;
  }
