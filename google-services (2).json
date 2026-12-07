@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "862534057872",
+    "firebase_url": "https://bharat-business-all-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "bharat-business-all",
+    "storage_bucket": "bharat-business-all.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862534057872:android:02b3096fe208ffbad3fd15",
+        "android_client_info": {
+          "package_name": "Com.rajputmobile.bharatbusiness"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "862534057872-129e6er74cjnj3i9r1mpse560810nug3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcsgG2OGk6oyNbMQ-UyXYDMGYu3IPLtTA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "862534057872-129e6er74cjnj3i9r1mpse560810nug3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862534057872:android:0091fd5fbfa52bd3d3fd15",
+        "android_client_info": {
+          "package_name": "com.bharatbusiness.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "862534057872-129e6er74cjnj3i9r1mpse560810nug3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcsgG2OGk6oyNbMQ-UyXYDMGYu3IPLtTA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "862534057872-129e6er74cjnj3i9r1mpse560810nug3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
