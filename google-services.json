@@ -52,11 +52,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "862534057872-0n7bt09rl549ft6da4414vru51bllg59.apps.googleusercontent.com",
+          "client_id": "862534057872-hht5jrcft1k503qig3e2au9oi39arocj.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.bharatbusiness.app",
-            "certificate_hash": "ee938dca5430568a32bd74aef5193bcef5b06c20"
+            "certificate_hash": "269fc35014c28c8db0e3f07c7b69cbb6a4998b5f"
           }
         },
         {
