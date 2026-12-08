@@ -218,9 +218,9 @@ $("businessForm").addEventListener("submit",async event=>{
    address:$("address").value.trim(),
    description:$("description").value.trim(),
    imageUrl:imageUrl,
-   status:"approved",createdAt:serverTimestamp()
+   status:"pending",createdAt:serverTimestamp()
   });
-  message("बधाई हो! आपका बिजनेस सफलतापूर्वक जुड़ गया।");
+  message("आपका बिजनेस सबमिट हो गया है। Admin की मंजूरी के बाद यह मार्केटप्लेस में दिखाई देगा।");
   $("businessForm").reset();
   $("ownerName").value=user.displayName||"";
   $("photoPreview").style.display="none";
