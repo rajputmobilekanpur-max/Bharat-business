@@ -69,6 +69,31 @@ service cloud.firestore {
     allow update, delete: if false;
    }
   }
+  match /calls/{callId} {
+   function callMember() {
+    return signedIn() && (request.auth.uid == resource.data.callerUid || request.auth.uid == resource.data.calleeUid);
+   }
+   allow create: if signedIn()
+    && request.resource.data.callerUid == request.auth.uid
+    && request.resource.data.calleeUid is string
+    && request.resource.data.calleeUid != request.auth.uid
+    && request.resource.data.type in ['audio','video']
+    && request.resource.data.status == 'ringing';
+   allow read: if callMember();
+   allow update: if callMember()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','status','endedAt'])
+    && (request.resource.data.status in ['active','ended','rejected']);
+   allow delete: if false;
+   match /callerCandidates/{candidateId} {
+    allow read, create: if signedIn() &&
+     request.auth.uid in get(/databases/$(database)/documents/calls/$(callId)).data.values().toSet();
+   }
+   match /calleeCandidates/{candidateId} {
+    allow read, create: if signedIn() &&
+     (request.auth.uid == get(/databases/$(database)/documents/calls/$(callId)).data.callerUid
+      || request.auth.uid == get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid);
+   }
+  }
   match /notifications/{nid} {
    allow read: if signedIn() && resource.data.recipientUid == request.auth.uid;
    allow create: if signedIn() && request.resource.data.senderUid == request.auth.uid
