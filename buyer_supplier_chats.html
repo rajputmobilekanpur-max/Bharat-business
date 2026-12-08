@@ -15,4 +15,5 @@ try{const snap=await db.collection("conversations").where("participants","array-
 if(snap.empty){$("status").textContent="अभी कोई बातचीत नहीं है। किसी बिजनेस, प्रोडक्ट या सर्विस के पेज से संदेश भेजें।";$("list").innerHTML="";return;}
 $("status").textContent="आपकी बातचीत";$("list").innerHTML=snap.docs.map(d=>{const x=d.data(),other=(x.participants||[]).find(uid=>uid!==user.uid)||"",name=(x.participantNames||{})[other]||"Bharat Business यूज़र";return '<a class="chat" href="buyer_supplier_chat.html?to='+encodeURIComponent(other)+'&name='+encodeURIComponent(name)+'"><div class="name">'+esc(name)+'</div><div class="last">'+esc(x.lastMessage||"बातचीत शुरू करें")+'</div></a>';}).join("");
 }catch(e){$("status").textContent="संदेश लोड नहीं हुए: "+(e.code||e.message)+"। Firestore Rules में conversations की अनुमति जाँचें।";}});
-</script></body></html>
+</script><script src="./bb-navigation.js"></script>
+</body></html>
