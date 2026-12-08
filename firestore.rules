@@ -53,9 +53,15 @@ service cloud.firestore {
    allow read: if signedIn() && resource.data.recipientUid == request.auth.uid;
    allow create: if signedIn() && request.resource.data.senderUid == request.auth.uid
     && request.resource.data.recipientUid is string && request.resource.data.recipientUid != request.auth.uid
-    && request.resource.data.type == 'chat' && request.resource.data.conversationId is string
-    && request.auth.uid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participants
-    && request.resource.data.recipientUid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participants;
+    && (
+     (request.resource.data.type == 'chat' && request.resource.data.conversationId is string
+      && request.auth.uid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participants
+      && request.resource.data.recipientUid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participants)
+     ||
+     (request.resource.data.type == 'order' && request.resource.data.orderId is string
+      && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.buyerUid == request.auth.uid
+      && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.sellerUid == request.resource.data.recipientUid)
+    );
    allow update: if signedIn() && resource.data.recipientUid == request.auth.uid
     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
    allow delete: if signedIn() && resource.data.recipientUid == request.auth.uid;
