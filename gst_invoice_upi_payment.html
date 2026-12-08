@@ -26,4 +26,5 @@ async function load(user){
  const b=$("confirm");if(b)b.onclick=async()=>{if(!confirm("क्या आपने अपने बैंक/UPI ऐप में भुगतान प्राप्त होना जाँच लिया है?"))return;try{await db.collection("orders").doc(id).update({paymentStatus:"confirmed",paymentConfirmedAt:firebase.firestore.FieldValue.serverTimestamp()});msg("विक्रेता ने भुगतान प्राप्त होना Confirm किया।");load(user);}catch(e){msg("पुष्टि नहीं हुई: "+(e.code||e.message));}};
 }
 auth.onAuthStateChanged(u=>{if(!u){msg("भुगतान देखने के लिए Google से लॉगिन करें।");const a=document.createElement("a");a.href="login.html";a.textContent="लॉगिन करें";$("details").append(a);}else load(u).catch(e=>msg("ऑर्डर लोड नहीं हुआ: "+(e.code||e.message)));});
-</script></body></html>
+</script><script src="./bb-navigation.js"></script>
+</body></html>
