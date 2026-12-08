@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00142f">
+<title>AI सहायता — भारत बिज़नेस</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;background:#00142f;color:#fff;padding:15px 16px;display:flex;align-items:center;gap:12px;z-index:2}
+header a{color:#fff;text-decoration:none;font-size:15px;font-weight:700}header strong{font-size:17px}header small{display:block;color:#d5e3ff;margin-top:2px}
+main{max-width:620px;margin:auto;padding:14px 14px 20px}
+.notice{background:#fff7df;border:1px solid #f0d58b;color:#694b00;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:12px}
+#chat{background:#fff;border:1px solid #dce3ed;border-radius:16px;min-height:52vh;padding:14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:15px}
+.bot{align-self:flex-start;background:#edf3fc;color:#182b48;border-bottom-left-radius:4px}
+.user{align-self:flex-end;background:#08386b;color:#fff;border-bottom-right-radius:4px}
+#typing{color:#64748b;font-size:13px;display:none}
+form{display:flex;gap:8px;margin-top:10px;background:#fff;border:1px solid #dce3ed;padding:8px;border-radius:14px}
+textarea{border:0;outline:0;resize:none;flex:1;min-width:0;font:inherit;font-size:15px;max-height:120px;padding:9px;background:transparent}
+button{border:0;border-radius:10px;background:#f07819;color:#fff;font-weight:700;padding:0 17px;font-size:15px}
+button:disabled{opacity:.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.actions button{background:#e8eef8;color:#12345a;padding:9px 12px;font-size:13px}
+.foot{font-size:12px;color:#64748b;line-height:1.5;margin:12px 3px}
+</style>
+</head>
+<body>
+<header><a href="home.html" aria-label="होम पर वापस">← वापस</a><div><strong>🇮🇳 Bharat Business सहायता</strong><small>AI Support Assistant</small></div></header>
+<main>
+<div class="notice">यह सहायता सुविधा Gemini Developer API के free tier के लिए बनाई गई है। कोई API key यहाँ नहीं रखी गई है। अगर Firebase में AI Logic सेटअप पूरा नहीं है, तो चैट अभी जवाब नहीं दे पाएगी।</div>
+<div class="actions" id="quick">
+<button type="button" data-q="Bharat Business में मुफ्त बिजनेस लिस्टिंग कैसे जोड़ें?">बिजनेस लिस्टिंग</button>
+<button type="button" data-q="मैं अपने प्रोडक्ट या सर्विस की लिस्टिंग कैसे जोड़ूँ?">प्रोडक्ट / सर्विस</button>
+<button type="button" data-q="लॉगिन करने में समस्या आ रही है, क्या करूँ?">लॉगिन सहायता</button>
+</div>
+<section id="chat" aria-live="polite">
+<div class="msg bot">नमस्ते! 🙏 मैं Bharat Business का सहायता सहायक हूँ। आप हिंदी या English में सवाल पूछ सकते हैं। ऐप, बिजनेस लिस्टिंग, प्रोडक्ट, सर्विस और अकाउंट से जुड़ी मदद माँगें।</div>
+</section>
+<div id="typing">जवाब तैयार हो रहा है…</div>
+<form id="askForm">
+<textarea id="question" rows="1" maxlength="1200" placeholder="अपना सवाल लिखें…" required></textarea>
+<button id="send" type="submit">भेजें</button>
+</form>
+<p class="foot">सुरक्षा: अपना पासवर्ड, OTP, बैंक जानकारी या API key चैट में न लिखें। चैट इस पेज पर अस्थायी रूप से रहती है; इसे Firestore में सेव नहीं किया जाता। AI के जवाबों में गलती हो सकती है।</p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-ai.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
+ authDomain: "bharat-business-all.firebaseapp.com",
+ projectId: "bharat-business-all",
+ storageBucket: "bharat-business-all.firebasestorage.app",
+ messagingSenderId: "862534057872",
+ appId: "1:862534057872:web:ecee4956e564be4ed3fd15"
+};
+
+const chatEl=document.getElementById("chat");
+const form=document.getElementById("askForm");
+const input=document.getElementById("question");
+const send=document.getElementById("send");
+const typing=document.getElementById("typing");
+let session=null;
+
+function addMessage(text,who){
+ const el=document.createElement("div");
+ el.className="msg "+who;
+ el.textContent=text;
+ chatEl.appendChild(el);
+ chatEl.scrollTop=chatEl.scrollHeight;
+}
+function friendlyError(error){
+ const raw=String(error?.message||error||"");
+ if(/app.?check|403|PERMISSION_DENIED/i.test(raw)) return "AI सेवा की सुरक्षा सेटिंग अभी पूरी नहीं है। Firebase Console → AI Services → AI Logic में Gemini Developer API सेटअप पूरा करें और Web App Check (reCAPTCHA) कॉन्फ़िगर करें। Blaze पर अपग्रेड न करें।";
+ if(/billing|payment|blaze|402/i.test(raw)) return "यह अनुरोध billing माँग रहा है। हमने कोई paid सुविधा चालू नहीं की है। Firebase Console में Spark प्लान और Gemini Developer API का free tier ही चुनें।";
+ if(/quota|429|RESOURCE_EXHAUSTED/i.test(raw)) return "अभी मुफ्त उपयोग की सीमा पूरी हो गई है। कुछ समय बाद फिर कोशिश करें।";
+ if(/network|fetch|offline/i.test(raw)) return "इंटरनेट कनेक्शन नहीं मिल रहा। नेटवर्क जाँचकर दोबारा कोशिश करें।";
+ return "अभी जवाब नहीं मिल पाया। Firebase AI Logic सेटअप और इंटरनेट कनेक्शन जाँचकर फिर कोशिश करें।";
+}
+async function getSession(){
+ if(session) return session;
+ const app=initializeApp(firebaseConfig);
+ const ai=getAI(app,{backend:new GoogleAIBackend()});
+ const model=getGenerativeModel(ai,{
+  model:"gemini-4-hydrogen",
+  systemInstruction:"You are the official help assistant for Bharat Business, an India-wide products and services marketplace. Help users with app navigation, free business listings, product/service listings, profile, login, messaging, and basic troubleshooting. Reply in the language the user uses, especially simple Hindi or English. Be concise, patient, and step-by-step for Android users. Never ask for passwords, OTPs, API keys, bank details, or private account information. Never claim to have changed Firebase settings, submitted forms, or performed actions. Do not expose internal Firebase project details, configuration, emails, or developer secrets. If unsure, say so and guide the user to contact Bharat Business support."
+ });
+ session=model.startChat({history:[]});
+ return session;
+}
+async function ask(value){
+ const q=value.trim();
+ if(!q||send.disabled)return;
+ addMessage(q,"user");
+ input.value="";
+ send.disabled=true;typing.style.display="block";
+ try{
+  const current=await getSession();
+  const result=await current.sendMessage(q);
+  const answer=result.response.text();
+  addMessage(answer||"माफ़ कीजिए, अभी जवाब खाली आया।","bot");
+ }catch(error){
+  addMessage(friendlyError(error),"bot");
+ }finally{
+  typing.style.display="none";send.disabled=false;input.focus();
+ }
+}
+form.addEventListener("submit",e=>{e.preventDefault();ask(input.value);});
+document.getElementById("quick").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-q]");
+ if(b)ask(b.dataset.q);
+});
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}
+});
+</script>
+</body>
+</html>
