@@ -125,7 +125,7 @@ async function load(){
  }catch(error){
   console.error("All India Search load error:",error);
   status.textContent="डेटा लोड नहीं हुआ: "+(error.code||error.message);
-  results.innerHTML='<div class="empty">डेटा पढ़ने में समस्या आई। Firebase Firestore Rules में businesses और catalogItems के लिए Approved डेटा पढ़ने की अनुमति जाँचें।</div>';
+  results.innerHTML='<div class="empty">जानकारी अभी लोड नहीं हो पाई। कृपया थोड़ी देर बाद फिर कोशिश करें।</div>';
  }
 }
 
