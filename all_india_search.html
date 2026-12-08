@@ -127,8 +127,38 @@ async function load(){
  }
 }
 
+// Hindi-English search aliases: users can search a service in either language.
+const SEARCH_GROUPS=[
+ ["electrician","इलेक्ट्रिशियन","इलेक्ट्रीशियन","बिजली मिस्त्री","बिजली वाला","bijli mistri","bijli wala"],
+ ["plumber","प्लंबर","प्लम्बर","नल मिस्त्री","नल वाला","nal mistri"],
+ ["carpenter","कारपेंटर","बढ़ई","बadhई","बadhai","badhai"],
+ ["painter","पेंटर","रंगाई","पुताई","रंगसाज"],
+ ["mechanic","मैकेनिक","मिस्त्री","गाड़ी मिस्त्री","mechanic"],
+ ["ac repair","एसी रिपेयर","एसी मैकेनिक","एयर कंडीशनर","ac mechanic"],
+ ["refrigerator repair","फ्रिज रिपेयर","फ्रिज मैकेनिक","फ्रिज सुधार"],
+ ["mobile repair","मोबाइल रिपेयर","मोबाइल मरम्मत","फोन रिपेयर"],
+ ["computer repair","कंप्यूटर रिपेयर","कम्प्यूटर मरम्मत","लैपटॉप रिपेयर"],
+ ["teacher","टीचर","शिक्षक","अध्यापक","ट्यूशन","tuition"],
+ ["beautician","ब्यूटीशियन","ब्यूटी पार्लर","पार्लर","सौंदर्य सेवा"],
+ ["driver","ड्राइवर","चालक","गाड़ी चालक"],
+ ["cleaner","क्लीनर","सफाई","सफाई कर्मचारी"],
+ ["welder","वेल्डर","वेल्डिंग","लोहे का काम"],
+ ["tailor","टेलर","दर्जी","सिलाई","कपड़े सिलना"],
+ ["mason","राजमिस्त्री","मिस्त्री","चिनाई","निर्माण मजदूर"],
+ ["cook","कुक","रसोइया","खाना बनाने वाला","कैटरिंग"],
+ ["photographer","फोटोग्राफर","फोटो खींचना","वीडियोग्राफर"]
+];
+function expandSearch(term){
+ const base=norm(term),out=new Set([base]);
+ SEARCH_GROUPS.forEach(group=>{
+  if(group.some(word=>norm(word)===base)||group.some(word=>base.includes(norm(word))&&norm(word).length>2))
+   group.forEach(word=>out.add(norm(word)));
+ });
+ return [...out].filter(Boolean);
+}
 function runSearch(){
  const q=norm(document.getElementById("q").value);
+ const searchTerms=expandSearch(q);
  const state=norm(document.getElementById("state").value);
  const district=norm(document.getElementById("district").value);
  const type=document.getElementById("type").value;
@@ -137,7 +167,7 @@ function runSearch(){
    item.businessName,item.title,item.category,item.description,item.address,
    item.ownerName,item.phone,item.city,item.district,item.state
   ].join(" "));
-  return (!q||searchable.includes(q)) &&
+  return (!q||searchTerms.some(term=>searchable.includes(term))) &&
    (!state||norm(item.state).includes(state)) &&
    (!district||norm(item.district).includes(district)) &&
    (type==="all"||item._kind===type);
