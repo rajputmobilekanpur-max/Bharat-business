@@ -51,6 +51,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccd3df;borde
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="bb-search.js"></script>
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
@@ -168,8 +169,8 @@ function runSearch(){
    item.ownerName,item.phone,item.city,item.district,item.state
   ].join(" "));
   return (!q||searchTerms.some(term=>searchable.includes(term))) &&
-   (!state||norm(item.state).includes(state)) &&
-   (!district||norm(item.district).includes(district)) &&
+   (!state||bbMatches(state,[item.state])) &&
+   (!district||bbMatches(district,[item.district])) &&
    (type==="all"||item._kind===type);
  });
  document.getElementById("status").textContent="कुल "+allItems.length+" लिस्टिंग में से "+found.length+" परिणाम मिले।";
