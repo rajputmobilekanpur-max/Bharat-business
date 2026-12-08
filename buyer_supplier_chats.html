@@ -8,12 +8,12 @@
 const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
 if(!firebase.apps.length)firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("login").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("status").textContent="लॉगिन नहीं हुआ: "+(e.code||e.message));
+$("login").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("status").textContent="लॉगिन नहीं हो पाया। कृपया फिर कोशिश करें।");
 auth.onAuthStateChanged(async user=>{if(!user){$("status").textContent="अपने संदेश देखने के लिए Google से लॉगिन करें।";$("login").style.display="inline-block";$("list").innerHTML="";return;}
 $("login").style.display="none";$("status").textContent="आपकी बातचीत लोड हो रही है…";
 try{const snap=await db.collection("conversations").where("participants","array-contains",user.uid).limit(100).get();
 if(snap.empty){$("status").textContent="अभी कोई बातचीत नहीं है। किसी बिजनेस, प्रोडक्ट या सर्विस के पेज से संदेश भेजें।";$("list").innerHTML="";return;}
 $("status").textContent="आपकी बातचीत";const docs=snap.docs.slice().sort((a,b)=>{const ta=a.data().updatedAt?.toMillis?.()||0,tb=b.data().updatedAt?.toMillis?.()||0;return tb-ta;});$("list").innerHTML=docs.map(d=>{const x=d.data(),other=(x.participants||[]).find(uid=>uid!==user.uid)||"",name=(x.participantNames||{})[other]||"Bharat Business यूज़र";return '<a class="chat" href="buyer_supplier_chat.html?to='+encodeURIComponent(other)+'&name='+encodeURIComponent(name)+'"><div class="name">'+esc(name)+'</div><div class="last">'+esc(x.lastMessage||"बातचीत शुरू करें")+'</div></a>';}).join("");
-}catch(e){$("status").textContent="संदेश लोड नहीं हुए: "+(e.code||e.message)+"। Firestore Rules में conversations की अनुमति जाँचें।";}});
+}catch(e){$("status").textContent="आपकी चैट अभी लोड नहीं हो पाई। कृपया बाद में फिर कोशिश करें।";}});
 </script><script src="./bb-navigation.js"></script>
 </body></html>
