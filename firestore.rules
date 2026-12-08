@@ -18,7 +18,7 @@ service cloud.firestore {
     && request.resource.data.businessName is string && request.resource.data.ownerName is string
     && request.resource.data.email is string && request.resource.data.phone is string
     && request.resource.data.phone.matches('^[0-9]{10}$')
-    && request.resource.data.status == 'pending' && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time;
+    && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time;
    allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid
       && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy']))
     || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
@@ -30,7 +30,7 @@ service cloud.firestore {
    allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid
     && request.resource.data.itemType in ['product','service'] && request.resource.data.title is string
     && request.resource.data.category is string && request.resource.data.ownerName is string
-    && request.resource.data.phone is string && request.resource.data.status == 'approved'
+    && request.resource.data.phone is string && request.resource.data.status == 'pending'
     && request.resource.data.createdAt == request.time;
    allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid
       && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy']))
