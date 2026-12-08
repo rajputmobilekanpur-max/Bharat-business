@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>मुख्य Admin Panel - Bharat Business</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#172033;font-family:Arial,sans-serif}.head{background:#102f58;color:#fff;padding:18px}.wrap{max-width:900px;margin:auto;padding:14px}.panel,.item{background:#fff;border-radius:13px;padding:15px;margin:12px 0;box-shadow:0 2px 10px #0000000a}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#eaf2ff;border-radius:10px;padding:13px;text-align:center}.num{font-size:24px;font-weight:bold}.muted{color:#68758a;font-size:13px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:10px 13px;background:#155da8;color:white;font-weight:bold;margin:4px 3px 4px 0}.green{background:#16834b}.red{background:#b42318}.gray{background:#596579}.item h3{margin:0 0 7px}.tag{display:inline-block;background:#eaf2ff;border-radius:20px;padding:4px 9px;font-size:12px}.item img{max-width:100%;max-height:180px;object-fit:contain;display:block;margin:8px 0}.hidden{display:none}@media(max-width:500px){.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="head"><a href="home.html" style="color:white">← होम</a><h2 style="margin:12px 0 5px">🛡️ मुख्य Admin Panel</h2><div>केवल अधिकृत Admin के लिए</div></header>
+<main class="wrap"><section id="loading" class="panel">Admin सुरक्षा जाँच हो रही है…</section>
+<section id="denied" class="panel hidden"><h3>प्रवेश नहीं मिला</h3><p id="deniedMsg">इस Google खाते को Admin अनुमति नहीं है।</p><button class="btn" id="loginBtn">Google Login</button></section>
+<div id="app" class="hidden">
+<section class="panel"><b id="adminEmail"></b><p class="muted">यह पैनल Firebase में दर्ज Admin UID की पुष्टि के बाद ही खुलता है।</p>
+<div class="stats"><div class="stat"><div class="num" id="bizCount">—</div><div>कुल बिजनेस</div></div><div class="stat"><div class="num" id="itemCount">—</div><div>प्रोडक्ट / सर्विस</div></div><div class="stat"><div class="num" id="approvedCount">—</div><div>Approved</div></div></div>
+</section>
+<section class="panel"><div class="tabs"><button class="btn" data-tab="businesses">बिजनेस</button><button class="btn" data-tab="catalogItems">प्रोडक्ट / सर्विस</button><button class="btn gray" id="refresh">रीफ्रेश</button></div><p class="muted">लिस्टिंग की स्थिति बदलने या हटाने से सार्वजनिक मार्केटप्लेस प्रभावित होगा।</p></section>
+<section id="list" aria-live="polite"></section>
+<section class="panel"><h3>Admin सुरक्षा</h3><p class="muted">Admin जोड़ने/हटाने के लिए Firebase Console में admins collection बदलें। वेबसाइट से Admin अधिकार नहीं दिए जा सकते। किसी को अपना पासवर्ड या OTP न दें।</p><button class="btn gray" id="logout">Logout</button></section>
+</div></main>
+<script>
+const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let activeTab="businesses",biz=[],catalog=[];
+function showDenied(msg){$("loading").classList.add("hidden");$("app").classList.add("hidden");$("denied").classList.remove("hidden");if(msg)$("deniedMsg").textContent=msg;}
+async function loadData(){
+ $("list").textContent="डेटा लोड हो रहा है…";
+ try{
+  const [b,c]=await Promise.all([db.collection("businesses").get(),db.collection("catalogItems").get()]);
+  biz=b.docs.map(d=>({...d.data(),id:d.id}));catalog=c.docs.map(d=>({...d.data(),id:d.id}));
+  $("bizCount").textContent=biz.length;$("itemCount").textContent=catalog.length;
+  $("approvedCount").textContent=[...biz,...catalog].filter(x=>x.status==="approved").length;
+  render();
+ }catch(e){$("list").textContent="डेटा नहीं खुला: "+(e.code||e.message)+"। Firestore Rules जाँचें।";}
+}
+function render(){
+ const rows=activeTab==="businesses"?biz:catalog;
+ $("list").innerHTML=rows.length?rows.map(x=>{
+  const title=x.businessName||x.title||"नाम उपलब्ध नहीं",kind=activeTab==="businesses"?"बिजनेस":(x.itemType==="service"?"सर्विस":"प्रोडक्ट");
+  const photo=x.imageUrl||x.imageData||"";
+  return '<article class="item"><span class="tag">'+kind+'</span> <span class="tag">स्थिति: '+esc(x.status||"unknown")+'</span><h3>'+esc(title)+'</h3><p>'+esc([x.ownerName,x.phone,x.email].filter(Boolean).join(" • "))+'</p><p class="muted">'+esc([x.category,x.address,x.district,x.state].filter(Boolean).join(" · "))+'</p>'+(x.description?'<p>'+esc(x.description)+'</p>':"")+(photo?'<img src="'+esc(photo)+'" alt="लिस्टिंग फोटो">':"")+'<div><button class="btn green" data-action="approved" data-id="'+esc(x.id)+'">Approve</button><button class="btn gray" data-action="paused" data-id="'+esc(x.id)+'">Pause</button><button class="btn red" data-action="rejected" data-id="'+esc(x.id)+'">Reject</button><button class="btn red" data-action="delete" data-id="'+esc(x.id)+'">Delete</button></div></article>';
+ }).join(""):'<section class="panel">इस सेक्शन में कोई रिकॉर्ड नहीं है।</section>';
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render();});
+$("refresh").onclick=loadData;
+$("list").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-action]");if(!b)return;
+ const id=b.dataset.id,action=b.dataset.action,col=activeTab;
+ if(!confirm(action==="delete"?"यह रिकॉर्ड हमेशा के लिए हट जाएगा। जारी रखें?":"लिस्टिंग की स्थिति "+action+" करें?"))return;
+ b.disabled=true;
+ try{
+  if(action==="delete")await db.collection(col).doc(id).delete();
+  else await db.collection(col).doc(id).update({status:action,adminReviewedAt:firebase.firestore.FieldValue.serverTimestamp(),adminReviewedBy:auth.currentUser.uid});
+  await loadData();
+ }catch(err){alert("कार्रवाई नहीं हुई: "+(err.code||err.message));b.disabled=false;}
+});
+$("logout").onclick=()=>auth.signOut().then(()=>location.href="login.html");
+$("loginBtn").onclick=()=>location.href="login.html";
+auth.onAuthStateChanged(async user=>{
+ if(!user){showDenied("पहले अपने अधिकृत Google अकाउंट से Login करें।");return;}
+ try{
+  const doc=await db.collection("admins").doc(user.uid).get();
+  if(!doc.exists||doc.data().active!==true){showDenied("यह Google अकाउंट admins सूची में सक्रिय नहीं है।");return;}
+  $("loading").classList.add("hidden");$("denied").classList.add("hidden");$("app").classList.remove("hidden");
+  $("adminEmail").textContent=user.email||"Admin";
+  await loadData();
+ }catch(e){showDenied("Admin जाँच विफल: "+(e.code||e.message));}
+});
+</script><script src="./bb-navigation.js"></script></body></html>
