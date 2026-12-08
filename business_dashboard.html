@@ -40,7 +40,7 @@
  </section>
  <section class="section">
   <h3>Buyer Leads और Profile Views</h3>
-  <div class="empty">यह सुविधा अभी Firebase में सक्रिय नहीं है। वास्तविक डेटा उपलब्ध होने पर ही यहाँ दिखेगा। कोई डेमो आँकड़ा नहीं दिखाया जाएगा।</div>
+  <div class="stats"><div class="stat"><span>Profile Views</span><strong id="profileViews">—</strong></div><div class="stat"><span>Buyer Leads</span><strong id="buyerLeads">—</strong></div></div><div id="leadList" class="muted">डेटा लोड हो रहा है…</div>
  </section>
 </main>
 <nav class="nav">
@@ -76,6 +76,9 @@ auth.onAuthStateChanged(async user=>{
    db.collection("businesses").where("ownerUid","==",user.uid).where("status","==","approved").get(),
    db.collection("catalogItems").where("ownerUid","==",user.uid).where("status","==","approved").get()
   ]);
+  const [viewSnap,leadSnap]=await Promise.all([db.collection("profileViews").where("ownerUid","==",user.uid).get(),db.collection("buyerLeads").where("ownerUid","==",user.uid).get()]);
+  $("profileViews").textContent=viewSnap.size;$("buyerLeads").textContent=leadSnap.size;
+  $("leadList").innerHTML=leadSnap.size?leadSnap.docs.slice(0,15).map(d=>{const x=d.data();return '<article class="item"><p>संपर्क: '+esc(x.contactType)+'</p></article>';}).join(""):empty("अभी कोई Buyer Lead नहीं है।");
   const businesses=results[0].docs.map(d=>({id:d.id,...d.data()}));
   const catalog=results[1].docs.map(d=>({id:d.id,...d.data()}));
   const products=catalog.filter(x=>x.itemType==="product");
