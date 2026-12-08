@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){ return request.auth != null; }
+  function owner(){ return signedIn() && resource.data.ownerUid == request.auth.uid; }
+  match /businesses/{id} {
+   allow read: if true;
+   allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid
+    && request.resource.data.businessName is string && request.resource.data.ownerName is string
+    && request.resource.data.email is string && request.resource.data.phone is string
+    && request.resource.data.phone.matches('^[0-9]{10}$')
+    && request.resource.data.status == 'approved' && request.resource.data.createdAt == request.time;
+   allow update: if owner() && request.resource.data.ownerUid == resource.data.ownerUid;
+   allow delete: if owner();
+  }
+  match /catalogItems/{id} {
+   allow read: if true;
+   allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid
+    && request.resource.data.itemType in ['product','service'] && request.resource.data.title is string
+    && request.resource.data.category is string && request.resource.data.ownerName is string
+    && request.resource.data.phone is string && request.resource.data.status == 'approved'
+    && request.resource.data.createdAt == request.time;
+   allow update: if owner() && request.resource.data.ownerUid == resource.data.ownerUid;
+   allow delete: if owner();
+  }
+  match /userProfiles/{uid} {
+   allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
+  }
+  match /users/{uid} {
+   allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
+  }
+  match /conversations/{cid} {
+   function member() { return signedIn() && request.auth.uid in resource.data.participants; }
+   allow read: if member();
+   allow create: if signedIn() && request.resource.data.participants is list
+    && request.resource.data.participants.size() == 2 && request.auth.uid in request.resource.data.participants;
+   allow update: if member() && request.resource.data.participants == resource.data.participants
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage','lastSenderUid','updatedAt','participantNames']);
+   allow delete: if false;
+   match /messages/{mid} {
+    function parentMember() {
+     return signedIn() && request.auth.uid in
+      get(/databases/$(database)/documents/conversations/$(cid)).data.participants;
+    }
+    allow read: if parentMember();
+    allow create: if parentMember() && request.resource.data.senderUid == request.auth.uid
+     && request.resource.data.text is string && request.resource.data.text.size() > 0
+     && request.resource.data.text.size() <= 1500 && request.resource.data.createdAt == request.time;
+    allow update, delete: if false;
+   }
+  }
+  match /notifications/{nid} {
+   allow read: if signedIn() && resource.data.recipientUid == request.auth.uid;
+   allow create: if signedIn() && request.resource.data.senderUid == request.auth.uid
+    && request.resource.data.recipientUid is string && request.resource.data.recipientUid != request.auth.uid
+    && request.resource.data.type == 'chat' && request.resource.data.conversationId is string
+    && request.auth.uid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participants
+    && request.resource.data.recipientUid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participants;
+   allow update: if signedIn() && resource.data.recipientUid == request.auth.uid
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+   allow delete: if signedIn() && resource.data.recipientUid == request.auth.uid;
+  }
+  match /orders/{oid} {
+   allow read: if signedIn() && (resource.data.buyerUid == request.auth.uid || resource.data.sellerUid == request.auth.uid);
+   allow create: if signedIn() && request.resource.data.buyerUid == request.auth.uid
+    && request.resource.data.sellerUid is string && request.resource.data.sellerUid != request.auth.uid
+    && request.resource.data.amount is number && request.resource.data.amount > 0
+    && request.resource.data.paymentStatus == 'pending'
+    && request.resource.data.status == 'placed'
+    && request.resource.data.createdAt == request.time;
+   allow update: if signedIn() &&
+    ((resource.data.buyerUid == request.auth.uid
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['utr','paymentStatus','utrSubmittedAt'])
+      && request.resource.data.paymentStatus == 'submitted'
+      && request.resource.data.utr is string && request.resource.data.utr.size() >= 6
+      && request.resource.data.utr.size() <= 40)
+     ||
+     (resource.data.sellerUid == request.auth.uid
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus','paymentConfirmedAt'])
+      && resource.data.paymentStatus == 'submitted'
+      && request.resource.data.paymentStatus == 'confirmed'));
+   allow delete: if false;
+  }
+  match /profileViews/{id} {
+   allow create: if signedIn() && request.resource.data.viewerUid == request.auth.uid
+    && request.resource.data.ownerUid is string && request.resource.data.ownerUid != request.auth.uid
+    && request.resource.data.businessId is string && request.resource.data.createdAt == request.time;
+   allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+   allow update, delete: if false;
+  }
+  match /buyerLeads/{id} {
+   allow create: if signedIn() && request.resource.data.buyerUid == request.auth.uid
+    && request.resource.data.ownerUid is string && request.resource.data.ownerUid != request.auth.uid
+    && request.resource.data.businessId is string
+    && request.resource.data.contactType in ['call','whatsapp','chat']
+    && request.resource.data.createdAt == request.time;
+   allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || resource.data.buyerUid == request.auth.uid);
+   allow update, delete: if false;
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
