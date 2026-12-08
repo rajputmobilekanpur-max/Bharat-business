@@ -48,7 +48,7 @@ button:disabled{opacity:.6}
 <textarea id="description" placeholder="अपने बिजनेस के बारे में लिखें" required></textarea>
 <label for="businessPhoto"><b>बिजनेस की फोटो (JPG/PNG)</b></label>
 <input id="businessPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-<p class="note">एक साफ फोटो चुनें। मूल फोटो अधिकतम 8 MB। फोटो छोटी करके Firestore में सेव होगी; Storage/Billing की जरूरत नहीं।</p>
+<p class="note">एक साफ फोटो चुनें। मूल फोटो अधिकतम 8 MB हो सकती है। फोटो अपने आप छोटी करके सुरक्षित रूप से सेव की जाएगी।</p>
 <img id="photoPreview" alt="फोटो प्रीव्यू">
 <button type="submit" id="submitBtn">मुफ्त बिजनेस लिस्टिंग सबमिट करें</button>
 </form>
@@ -207,7 +207,7 @@ $("businessForm").addEventListener("submit",async event=>{
    imageUrl=await preparePhoto(selectedFile);
   }
 
-  message("बिजनेस की जानकारी और फोटो Firestore में सेव हो रही है...");
+  message("आपकी बिजनेस जानकारी और फोटो सेव हो रही है...");
   await addDoc(collection(db,"businesses"),{
    businessName:$("businessName").value.trim(),
    ownerName:$("ownerName").value.trim(),
@@ -228,9 +228,9 @@ $("businessForm").addEventListener("submit",async event=>{
  }catch(error){
   console.error(error);
   let detail=error.message||"अज्ञात त्रुटि";
-  if(error.code==="storage/unauthorized") detail="Firebase Storage Rules ने फोटो अपलोड रोक दिया। Firebase Storage Rules सेट करना जरूरी है।";
-  else if(error.code==="storage/bucket-not-found") detail="Firebase Storage bucket उपलब्ध नहीं है। Firebase Console में Storage चालू करें।";
-  else if(error.code==="permission-denied") detail="Firestore Rules ने लिस्टिंग सेव करने की अनुमति नहीं दी।";
+  if(error.code==="storage/unauthorized") detail="फोटो अपलोड नहीं हो पाई। कृपया दूसरी फोटो चुनें।";
+  else if(error.code==="storage/bucket-not-found") detail="फोटो सेवा अभी उपलब्ध नहीं है। कृपया बाद में कोशिश करें।";
+  else if(error.code==="permission-denied") detail="लिस्टिंग सेव नहीं हो पाई। कृपया जानकारी जाँचकर फिर कोशिश करें।";
   message("लिस्टिंग सेव नहीं हुई: "+detail,true);
  }finally{$("submitBtn").disabled=false;}
 });
