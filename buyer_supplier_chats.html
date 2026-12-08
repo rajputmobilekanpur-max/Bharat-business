@@ -11,9 +11,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 $("login").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("status").textContent="लॉगिन नहीं हुआ: "+(e.code||e.message));
 auth.onAuthStateChanged(async user=>{if(!user){$("status").textContent="अपने संदेश देखने के लिए Google से लॉगिन करें।";$("login").style.display="inline-block";$("list").innerHTML="";return;}
 $("login").style.display="none";$("status").textContent="आपकी बातचीत लोड हो रही है…";
-try{const snap=await db.collection("conversations").where("participants","array-contains",user.uid).orderBy("updatedAt","desc").limit(100).get();
+try{const snap=await db.collection("conversations").where("participants","array-contains",user.uid).limit(100).get();
 if(snap.empty){$("status").textContent="अभी कोई बातचीत नहीं है। किसी बिजनेस, प्रोडक्ट या सर्विस के पेज से संदेश भेजें।";$("list").innerHTML="";return;}
-$("status").textContent="आपकी बातचीत";$("list").innerHTML=snap.docs.map(d=>{const x=d.data(),other=(x.participants||[]).find(uid=>uid!==user.uid)||"",name=(x.participantNames||{})[other]||"Bharat Business यूज़र";return '<a class="chat" href="buyer_supplier_chat.html?to='+encodeURIComponent(other)+'&name='+encodeURIComponent(name)+'"><div class="name">'+esc(name)+'</div><div class="last">'+esc(x.lastMessage||"बातचीत शुरू करें")+'</div></a>';}).join("");
+$("status").textContent="आपकी बातचीत";const docs=snap.docs.slice().sort((a,b)=>{const ta=a.data().updatedAt?.toMillis?.()||0,tb=b.data().updatedAt?.toMillis?.()||0;return tb-ta;});$("list").innerHTML=docs.map(d=>{const x=d.data(),other=(x.participants||[]).find(uid=>uid!==user.uid)||"",name=(x.participantNames||{})[other]||"Bharat Business यूज़र";return '<a class="chat" href="buyer_supplier_chat.html?to='+encodeURIComponent(other)+'&name='+encodeURIComponent(name)+'"><div class="name">'+esc(name)+'</div><div class="last">'+esc(x.lastMessage||"बातचीत शुरू करें")+'</div></a>';}).join("");
 }catch(e){$("status").textContent="संदेश लोड नहीं हुए: "+(e.code||e.message)+"। Firestore Rules में conversations की अनुमति जाँचें।";}});
 </script><script src="./bb-navigation.js"></script>
 </body></html>
