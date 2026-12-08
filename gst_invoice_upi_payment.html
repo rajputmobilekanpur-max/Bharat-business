@@ -1,197 +1,29 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GST Invoice &amp; UPI Payment — Bharat Business</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'warning': '#B45309',
-        'on-warning': '#FFFFFF',
-        'warning-container': '#FEF3C7',
-        'on-warning-container': '#78350F',
-        'light-primary': '#00142F',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#0F294A',
-        'light-on-primary-container': '#D5E3FF',
-        'light-secondary': '#A04100',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FE7119',
-        'light-on-secondary-container': '#351000',
-        'light-tertiary': '#230F00',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#402100',
-        'light-on-tertiary-container': '#FFDCC0',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#FAF9FC',
-        'light-on-background': '#1B1B1E',
-        'light-surface': '#FAF9FC',
-        'light-surface-dim': '#DBD9DD',
-        'light-surface-bright': '#FAF9FC',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F3F6',
-        'light-surface-container': '#EFEDF1',
-        'light-surface-container-high': '#E9E7EB',
-        'light-surface-container-highest': '#E3E2E5',
-        'light-on-surface': '#1B1B1E',
-        'light-surface-variant': '#E0E2EB',
-        'light-on-surface-variant': '#44474E',
-        'light-outline': '#74777F',
-        'light-outline-variant': '#C4C6CF',
-        'light-inverse-surface': '#2F3033',
-        'light-inverse-on-surface': '#F2F0F3',
-        'light-inverse-primary': '#B0C8F1',
-        'dark-primary': '#B0C8F1',
-        'dark-on-primary': '#183152',
-        'dark-primary-container': '#0F294A',
-        'dark-on-primary-container': '#D5E3FF',
-        'dark-secondary': '#FFB693',
-        'dark-on-secondary': '#561F00',
-        'dark-secondary-container': '#F0670A',
-        'dark-on-secondary-container': '#2A2A2A',
-        'dark-tertiary': '#F2BC8B',
-        'dark-on-tertiary': '#492904',
-        'dark-tertiary-container': '#402100',
-        'dark-on-tertiary-container': '#FFDCC0',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#121316',
-        'dark-on-background': '#E3E2E5',
-        'dark-surface': '#121316',
-        'dark-surface-dim': '#121316',
-        'dark-surface-bright': '#38393C',
-        'dark-surface-container-lowest': '#0D0E11',
-        'dark-surface-container-low': '#1B1B1E',
-        'dark-surface-container': '#1F2022',
-        'dark-surface-container-high': '#292A2D',
-        'dark-surface-container-highest': '#343537',
-        'dark-on-surface': '#E3E2E5',
-        'dark-surface-variant': '#44474E',
-        'dark-on-surface-variant': '#C4C6CF',
-        'dark-outline': '#8E9199',
-        'dark-outline-variant': '#44474E',
-        'dark-inverse-surface': '#E3E2E5',
-        'dark-inverse-on-surface': '#2F3033',
-        'dark-inverse-primary': '#485F83',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '12px',
-        'gutter-lg': '16px',
-        'gutter-xl': '24px',
-        'section': '24px',
-        'page-margin': '16px',
-      },
-      fontFamily: {
-        'display': ['"Instrument Sans"', 'sans-serif'],
-        'headline': ['"Instrument Sans"', 'sans-serif'],
-        'title': ['"Instrument Sans"', 'sans-serif'],
-        'body': ['"Mulish"', 'sans-serif'],
-        'label': ['"Mulish"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '100ms',
-        'surface-enter': '220ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Mulish:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@500;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- Contextual Header -->
-    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between shadow-sm">
-      <div class="flex items-center gap-gutter-sm">
-        <a href="buyer_supplier_chat.html" aria-label="Back to Chat" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-        </a>
-        <div>
-          <h1 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">GST Proforma Invoice</h1>
-          <p class="font-mono text-mono-md text-light-on-primary-container tabular-nums" data-design-text-token="mono-md">Quote #BB-8492</p>
-        </div>
-      </div>
-      <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">GST Ready</span>
-    </header>
-
-    <main class="px-gutter-lg pt-gutter-md flex flex-col gap-gutter-md">
-      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-center shadow-sm" aria-live="polite">
-        <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center">
-          <span class="material-symbols-outlined text-3xl" aria-hidden="true">info</span>
-        </div>
-        <h2 class="font-headline text-headline-sm text-light-on-surface">ऑनलाइन भुगतान अभी उपलब्ध नहीं है</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant mt-2">यह पेज अभी असली भुगतान, UPI कलेक्शन या GST इनवॉइस जारी नहीं करता। कृपया यहाँ कोई भुगतान न करें।</p>
-        <a href="home.html" class="inline-flex mt-5 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label">होम पर जाएँ</a>
-      </section>
-    </main>
-
-    <!-- Sticky Bottom Pay Dock -->
-    <div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md flex items-center gap-gutter-md shadow-lg">
-      <div class="flex flex-col">
-        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Payable Now</span>
-        <span id="pay-amount" class="font-headline text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">₹22,838</span>
-      </div>
-      <button type="button" id="pay-btn" onclick="confirmPay()" data-component-id="button-primary-saffron" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg shadow-sm">
-        <span id="pay-btn-label" data-design-text-token="label-lg">Pay ₹22,838 via UPI</span>
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
-      </button>
-    </div>
-  </div>
-
-  
-
-
-</body></html>
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>मैनुअल UPI भुगतान - Bharat Business</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif}.head{background:#123b70;color:#fff;padding:17px}.wrap{max-width:650px;margin:auto;padding:16px}.card{background:#fff;border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 2px 10px #0001}input,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd3df;border-radius:9px;font-size:16px}button{background:#1465bd;color:#fff;border:0;font-weight:bold}.muted{color:#667085;font-size:13px}.qr{max-width:240px;max-height:240px;object-fit:contain;display:block;margin:12px auto}.status{padding:12px;background:#fff4d6;border-radius:9px}</style></head>
+<body><header class="head"><a href="home.html" style="color:white">← होम</a><h2>UPI मैनुअल भुगतान</h2><div>भुगतान की पुष्टि विक्रेता स्वयं करेगा</div></header>
+<main class="wrap"><section class="card"><div id="status" class="status">ऑर्डर लोड हो रहा है…</div><div id="details"></div></section></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
+if(!firebase.apps.length)firebase.initializeApp(cfg);
+const auth=firebase.auth(),db=firebase.firestore(),id=new URLSearchParams(location.search).get("orderId"),$=x=>document.getElementById(x);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let order=null;
+function msg(t){$("status").textContent=t;}
+async function load(user){
+ if(!id){msg("ऑर्डर ID लिंक में नहीं है।");return;}
+ const snap=await db.collection("orders").doc(id).get();if(!snap.exists){msg("ऑर्डर नहीं मिला।");return;}
+ order=snap.data();if(user.uid!==order.buyerUid&&user.uid!==order.sellerUid){msg("यह ऑर्डर आपके अकाउंट का नहीं है।");return;}
+ const seller=order.sellerUid===user.uid;
+ $("details").innerHTML='<h3>'+esc(order.title||"ऑर्डर")+'</h3><p>रकम: ₹'+esc(order.amount)+'</p><p>भुगतान स्थिति: <b>'+esc(order.paymentStatus||"pending")+'</b></p>'+
+ (order.sellerUpiId?'<p>विक्रेता UPI ID: <b>'+esc(order.sellerUpiId)+'</b></p><a href="upi://pay?pa='+encodeURIComponent(order.sellerUpiId)+'&am='+encodeURIComponent(order.amount)+'&cu=INR">UPI ऐप खोलें</a>':'<p>विक्रेता की UPI ID ऑर्डर में उपलब्ध नहीं है। विक्रेता से संपर्क करें।</p>')+
+ (order.sellerQrData?'<img class="qr" src="'+order.sellerQrData+'" alt="विक्रेता UPI QR">':'')+
+ (seller&&order.paymentStatus==="submitted"?'<p>Buyer ने UTR: <b>'+esc(order.utr)+'</b> दिया है। अपने UPI ऐप/बैंक में रकम जाँचें।</p><button id="confirm">भुगतान प्राप्त होने की पुष्टि करें</button>':'')+
+ (!seller&&order.paymentStatus==="pending"?'<form id="utrForm"><label>भुगतान के बाद UTR / Transaction ID</label><input id="utr" minlength="6" maxlength="40" required placeholder="UTR नंबर लिखें"><button>UTR जमा करें</button></form>':'')+
+ '<p class="muted">सिर्फ UTR डालने से भुगतान Confirm नहीं होगा। विक्रेता को अपने बैंक/UPI ऐप में रकम जाँचनी होगी।</p>';
+ const f=$("utrForm");if(f)f.onsubmit=async e=>{e.preventDefault();try{const utr=$("utr").value.trim();await db.collection("orders").doc(id).update({utr,paymentStatus:"submitted",utrSubmittedAt:firebase.firestore.FieldValue.serverTimestamp()});msg("UTR जमा हो गया। विक्रेता की पुष्टि बाकी है।");load(user);}catch(e){msg("UTR जमा नहीं हुआ: "+(e.code||e.message));}};
+ const b=$("confirm");if(b)b.onclick=async()=>{if(!confirm("क्या आपने अपने बैंक/UPI ऐप में भुगतान प्राप्त होना जाँच लिया है?"))return;try{await db.collection("orders").doc(id).update({paymentStatus:"confirmed",paymentConfirmedAt:firebase.firestore.FieldValue.serverTimestamp()});msg("विक्रेता ने भुगतान प्राप्त होना Confirm किया।");load(user);}catch(e){msg("पुष्टि नहीं हुई: "+(e.code||e.message));}};
+}
+auth.onAuthStateChanged(u=>{if(!u){msg("भुगतान देखने के लिए Google से लॉगिन करें।");const a=document.createElement("a");a.href="login.html";a.textContent="लॉगिन करें";$("details").append(a);}else load(u).catch(e=>msg("ऑर्डर लोड नहीं हुआ: "+(e.code||e.message)));});
+</script></body></html>
