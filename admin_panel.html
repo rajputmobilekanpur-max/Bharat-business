@@ -34,7 +34,7 @@ async function loadData(){
   $("approvedCount").textContent=[...biz,...catalog].filter(x=>x.status==="approved").length;
   $("pendingCount").textContent=[...biz,...catalog].filter(x=>x.status==="pending").length;
   render();
- }catch(e){$("list").textContent="डेटा नहीं खुला: "+(e.code||e.message)+"। Firestore Rules जाँचें।";}
+ }catch(e){$("list").textContent="डेटा अभी लोड नहीं हो पाया। कृपया Refresh करें।";}
 }
 function render(){
  const rows=activeTab==="businesses"?biz:catalog;
@@ -67,6 +67,6 @@ auth.onAuthStateChanged(async user=>{
   $("loading").classList.add("hidden");$("denied").classList.add("hidden");$("app").classList.remove("hidden");
   $("adminEmail").textContent=user.email||"Admin";
   await loadData();
- }catch(e){showDenied("Admin जाँच विफल: "+(e.code||e.message));}
+ }catch(e){showDenied("Admin पैनल की जाँच पूरी नहीं हो पाई। कृपया दोबारा लॉगिन करें।");}
 });
 </script><script src="./bb-navigation.js"></script></body></html>
