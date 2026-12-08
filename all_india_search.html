@@ -98,6 +98,7 @@ function card(x){
  if(phone) html+='<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>';
  if(waNumber.length>=10&&waNumber.length<=13) html+='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+encodeURIComponent(waNumber)+'" style="background:#16834a">WhatsApp करें</a>';
  if(detailUrl) html+='<a class="btn" href="'+esc(detailUrl)+'" style="background:#596579">पूरी जानकारी देखें</a>';
+ if(x.ownerUid) html+='<a class="btn" href="buyer_supplier_chat.html?to='+encodeURIComponent(x.ownerUid)+'&name='+encodeURIComponent(x.ownerName||title)+'" style="background:#0f766e">संदेश भेजें</a>';
  html+='</div></article>';
  return html;
 }
