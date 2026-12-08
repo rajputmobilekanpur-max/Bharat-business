@@ -59,8 +59,13 @@ service cloud.firestore {
     }
     allow read: if parentMember();
     allow create: if parentMember() && request.resource.data.senderUid == request.auth.uid
-     && request.resource.data.text is string && request.resource.data.text.size() > 0
-     && request.resource.data.text.size() <= 1500 && request.resource.data.createdAt == request.time;
+     && request.resource.data.createdAt == request.time
+     && ((request.resource.data.text is string && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1500)
+       || (request.resource.data.voiceData is string
+          && request.resource.data.voiceData.size() <= 600000
+          && request.resource.data.voiceMime is string
+          && request.resource.data.voiceMime.matches('^audio/.*')));
     allow update, delete: if false;
    }
   }
