@@ -18,8 +18,9 @@ service cloud.firestore {
     && request.resource.data.businessName is string && request.resource.data.ownerName is string
     && request.resource.data.email is string && request.resource.data.phone is string
     && request.resource.data.phone.matches('^[0-9]{10}$')
-    && request.resource.data.status == 'approved' && request.resource.data.createdAt == request.time;
-   allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid)
+    && request.resource.data.status == 'pending' && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time;
+   allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid
+      && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy']))
     || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
       .hasOnly(['status','adminReviewedAt','adminReviewedBy']));
    allow delete: if owner() || isAdmin();
@@ -31,7 +32,8 @@ service cloud.firestore {
     && request.resource.data.category is string && request.resource.data.ownerName is string
     && request.resource.data.phone is string && request.resource.data.status == 'approved'
     && request.resource.data.createdAt == request.time;
-   allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid)
+   allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid
+      && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy']))
     || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
       .hasOnly(['status','adminReviewedAt','adminReviewedBy']));
    allow delete: if owner() || isAdmin();
