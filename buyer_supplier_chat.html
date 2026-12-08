@@ -3,6 +3,26 @@
 <title>Bharat Business - असली चैट</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9f0e8;font-family:Arial,sans-serif;color:#172033}.head{background:#075e54;color:#fff;padding:14px;position:sticky;top:0;z-index:5}.head a{color:#fff}.wrap{max-width:720px;margin:auto;padding:10px 10px 100px}.panel{background:#fff;border-radius:12px;padding:12px;margin:10px 0}.muted{color:#667085}.btn{background:#128c7e;color:#fff;padding:10px 14px;border:0;border-radius:22px;font-weight:bold}.msg{padding:9px 12px;border-radius:12px;margin:8px 0;max-width:86%;overflow-wrap:anywhere;box-shadow:0 1px 1px #0001}.mine{background:#d9fdd3;margin-left:auto}.theirs{background:#fff;margin-right:auto}.time{font-size:11px;color:#667085;margin-top:5px;text-align:right}.composer{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#e9edef;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:5px;max-width:720px;margin:auto}.composer input{flex:1;min-width:0;height:46px;padding:0 7px;border:0;outline:0;background:transparent;font-size:16px}.composer .bar{display:flex;align-items:center;gap:2px;flex:1;min-width:0;background:#fff;border-radius:26px;padding:0 8px}.composer button{border:0;border-radius:50%;width:38px;height:40px;flex:0 0 38px;background:transparent;color:#667085;font-size:21px}.composer .sendBtn,.composer .voiceMain{background:#128c7e;color:#fff;width:48px;height:48px;flex:0 0 48px;font-size:22px}.composer .sendBtn{display:none}.call-wrap{position:relative;flex:0 0 38px}.call-menu{display:none;position:absolute;bottom:52px;right:0;background:#fff;padding:8px;border-radius:14px;box-shadow:0 4px 22px #0003;min-width:165px}.call-menu.open{display:grid;gap:7px}.call-menu button{width:100%;height:auto;min-height:40px;border-radius:9px;background:#075e54;color:#fff;font-size:14px}.composer .emojiBtn{font-size:22px}.composer .toolBtn{font-size:21px;width:34px;flex-basis:34px}#messages{min-height:180px;padding-bottom:16px}.voice{width:210px;max-width:100%}.actions{display:flex;gap:8px;align-items:center}.recording{color:#c62828;font-size:13px}
+
+/* Premium chat screen */
+body{background:#f2f5fa!important;color:#10243d!important}
+.head{background:linear-gradient(120deg,#071b36,#173e69)!important;padding:14px 16px!important;box-shadow:0 6px 22px #071b3626!important}
+.head h2{font-size:19px!important;font-weight:800!important}
+.wrap{max-width:760px!important;padding:14px 12px 112px!important}
+.panel{border:1px solid #e2e8f0!important;border-radius:18px!important;box-shadow:0 8px 24px #071b360c!important;padding:15px!important}
+#messages{background:#f7f9fc;border-radius:14px;padding:12px!important;min-height:45vh}
+.msg{border:1px solid #e5eaf1;border-radius:16px!important;padding:10px 13px!important;box-shadow:0 3px 9px #071b360a!important;line-height:1.5}
+.msg.mine{background:#fff3e5!important;border-color:#f4c58f!important;margin-left:auto!important}
+.msg.theirs{background:#fff!important;border-color:#e1e7ef!important}
+.time{color:#748198!important;font-size:10px!important}
+.composer{max-width:760px!important;background:#fff!important;border:1px solid #e1e7ef!important;border-radius:18px 18px 0 0!important;padding:9px 9px calc(9px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -8px 25px #071b3610!important}
+.composer .bar{background:#f4f6fa!important;border:1px solid #e2e8f0!important;border-radius:15px!important}
+.composer input{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 8px!important}
+.composer button{box-shadow:none!important}
+.composer .sendBtn,.composer .voiceMain{background:#f28a25!important;color:#fff!important;border-radius:14px!important;box-shadow:0 5px 13px #f28a2533!important}
+.call-menu{border:1px solid #e3e9f1!important;border-radius:15px!important;box-shadow:0 12px 32px #071b3626!important}
+.call-menu button{background:#102d52!important;border-radius:10px!important}
+#callBox{border:1px solid #e3e9f1!important;border-radius:20px!important}
 </style>  <link rel="stylesheet" href="./brand-premium.css?v=1">
 </head><body>
 <header class="head"><button id="bbBackNav" type="button" onclick="if(document.referrer&&new URL(document.referrer).origin===location.origin&&new URL(document.referrer).pathname!==location.pathname){history.back()}else{location.href='https://rajputmobilekanpur-max.github.io/Bharat-business/home.html'}" style="display:inline-flex;align-items:center;gap:6px;color:white;background:#123b68;border:0;padding:10px 16px;border-radius:22px;font-weight:700;font-size:15px;position:relative;z-index:2147483647;cursor:pointer;margin-right:6px">← वापस</button><h2 style="margin:8px 0 0">Bharat Business चैट</h2><div id="peer" class="muted" style="color:#dce9ff"></div></header>
