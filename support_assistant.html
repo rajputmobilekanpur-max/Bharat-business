@@ -74,11 +74,10 @@ function addMessage(text,who){
 }
 function friendlyError(error){
  const raw=String(error?.message||error||"");
- if(/app.?check|403|PERMISSION_DENIED/i.test(raw)) return "AI सेवा से अनुमति नहीं मिली। कृपया बाद में फिर कोशिश करें।";
- if(/billing|payment|blaze|402/i.test(raw)) return "AI सेवा अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।";
- if(/quota|429|RESOURCE_EXHAUSTED/i.test(raw)) return "अभी मुफ्त उपयोग की सीमा पूरी हो गई है। कुछ समय बाद फिर कोशिश करें।";
- if(/network|fetch|offline/i.test(raw)) return "इंटरनेट कनेक्शन नहीं मिल रहा। नेटवर्क जाँचकर दोबारा कोशिश करें।";
- return "अभी जवाब नहीं मिल पाया। कृपया दोबारा कोशिश करें। (तकनीकी त्रुटि: "+(error?.code||"संपर्क विफल")+")";
+ if(/app.?check|403|PERMISSION_DENIED/i.test(raw)) return "AI सुरक्षा जाँच पूरी नहीं हुई। तकनीकी जानकारी: "+(error?.code||"App Check")+".";
+ if(/billing|payment|blaze|402/i.test(raw)) return "AI सेवा की बिलिंग अनुमति उपलब्ध नहीं है। अभी कोई भुगतान न करें। ("+(error?.code||"billing")+")";
+ if(/quota|429|RESOURCE_EXHAUSTED/i.test(raw)) return "अभी मुफ्त उपयोग की सीमा पूरी हो गई है। कुछ समय बाद फिर कोशिश करें। ("+(error?.code||"quota")+")";
+ return "तकनीकी त्रुटि: "+(error?.code||"कोई कोड नहीं")+" — "+(raw.slice(0,220)||"कोई विवरण नहीं")+". कृपया इसका स्क्रीनशॉट भेजें।";
 }
 async function getSession(){
  if(session) return session;
