@@ -46,6 +46,7 @@ button:disabled{opacity:.55}
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-ai.js";
 
 const firebaseConfig = {
@@ -82,6 +83,10 @@ function friendlyError(error){
 async function getSession(){
  if(session) return session;
  const app=initializeApp(firebaseConfig);
+ initializeAppCheck(app,{
+  provider:new ReCaptchaEnterpriseProvider("6Ld68UMuAAAAACu_DIg2DD580KfTMQ9Y1BdKBxH4"),
+  isTokenAutoRefreshEnabled:true
+ });
  const ai=getAI(app,{backend:new GoogleAIBackend()});
  const model=getGenerativeModel(ai,{
   model:"gemini-3.8-flash",
