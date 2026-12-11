@@ -6,11 +6,11 @@
   if (isHome || document.getElementById("bbBackButton")) return;
 
   function goBack() {
-    if (window.history.length > 1) {
-      window.history.back();
-    } else {
-      window.location.href = "./home.html";
-    }
+    var ref = document.referrer;
+    var sameSite = false;
+    try { sameSite = !!ref && new URL(ref).origin === window.location.origin; } catch (e) {}
+    if (sameSite && window.history.length > 1) window.history.back();
+    else window.location.href = "./home.html";
   }
 
   var style = document.createElement("style");
