@@ -45,8 +45,8 @@ button:disabled{opacity:.55}
 <p class="foot">सुरक्षा: अपना पासवर्ड, OTP, बैंक जानकारी या API key चैट में न लिखें। चैट इस पेज पर अस्थायी रूप से रहती है; इसे Firestore में सेव नहीं किया जाता। AI के जवाबों में गलती हो सकती है।</p>
 </main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app-check.js";
+import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-ai.js";
 
 const firebaseConfig = {
@@ -64,6 +64,7 @@ const input=document.getElementById("question");
 const send=document.getElementById("send");
 const typing=document.getElementById("typing");
 let session=null;
+let appCheckInstance=null;
 
 function addMessage(text,who){
  const el=document.createElement("div");
@@ -74,18 +75,24 @@ function addMessage(text,who){
 }
 function friendlyError(error){
  const raw=String(error?.message||error||"");
- if(/app.?check|403|PERMISSION_DENIED/i.test(raw)) return "AI सुरक्षा जाँच पूरी नहीं हुई। तकनीकी जानकारी: "+(error?.code||"App Check")+".";
+ if(/app.?check|403|PERMISSION_DENIED/i.test(raw)) return "AI सुरक्षा जाँच पूरी नहीं हुई। Firebase Console में App Check के reCAPTCHA Enterprise provider और वेबसाइट डोमेन की सेटिंग जाँचनी होगी। तकनीकी जानकारी: "+(error?.code||"App Check")+"."; 
+ if(/401|UNAUTHENTICATED|missing required authentication credential/i.test(raw)) return "AI सेवा को मान्य Authentication/App Check अनुमति नहीं मिली। Firebase में Gemini Developer API और App Check सेटिंग जाँचनी होगी। कोई भुगतान या Blaze प्लान न चुनें। तकनीकी जानकारी: "+(error?.code||"401")+".";
  if(/billing|payment|blaze|402/i.test(raw)) return "AI सेवा की बिलिंग अनुमति उपलब्ध नहीं है। अभी कोई भुगतान न करें। ("+(error?.code||"billing")+")";
  if(/quota|429|RESOURCE_EXHAUSTED/i.test(raw)) return "अभी मुफ्त उपयोग की सीमा पूरी हो गई है। कुछ समय बाद फिर कोशिश करें। ("+(error?.code||"quota")+")";
  return "तकनीकी त्रुटि: "+(error?.code||"कोई कोड नहीं")+" — "+(raw.slice(0,220)||"कोई विवरण नहीं")+". कृपया इसका स्क्रीनशॉट भेजें।";
 }
 async function getSession(){
  if(session) return session;
- const app=initializeApp(firebaseConfig);
- initializeAppCheck(app,{
-  provider:new ReCaptchaEnterpriseProvider("6Ld68UMuAAAAACu_DIg2DD580KfTMQ9Y1BdKBxH4"),
-  isTokenAutoRefreshEnabled:true
- });
+ const app=getApps().length ? getApp() : initializeApp(firebaseConfig);
+ if(!appCheckInstance){
+  appCheckInstance=initializeAppCheck(app,{
+   provider:new ReCaptchaEnterpriseProvider("6Ld68UMuAAAAACu_DIg2DD580KfTMQ9Y1BdKBxH4"),
+   isTokenAutoRefreshEnabled:true
+  });
+ }
+ // पहले App Check token की उपलब्धता जाँचें; AI SDK हर request पर limited-use token भेजेगा।
+ const appCheckToken=await getToken(appCheckInstance);
+ if(!appCheckToken || !appCheckToken.token) throw new Error("App Check token नहीं मिला। reCAPTCHA Enterprise domain/provider सेटिंग जाँचें।");
  const ai=getAI(app,{backend:new GoogleAIBackend(),useLimitedUseAppCheckTokens:true});
  const model=getGenerativeModel(ai,{
   model:"gemini-3.8-flash",
