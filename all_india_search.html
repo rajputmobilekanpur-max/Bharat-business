@@ -28,7 +28,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccd3df;borde
 .muted{color:#657086;font-size:13px}
 .item{border:1px solid #e3e8f0;border-radius:11px;padding:13px;margin:10px 0;background:#fff}
 .item h3{margin:8px 0 7px;font-size:18px}.productPhoto{width:100%;max-height:220px;object-fit:contain;background:#f7f8fa;border-radius:10px;margin:8px 0}
-.tag{font-size:12px;background:#e9f2ff;color:#14549a;padding:4px 8px;border-radius:20px}
+.tag{font-size:12px;background:#e9f2ff;color:#14549a;padding:4px 8px;border-radius:20px}.verified-badge{display:inline-block;margin:4px;padding:4px 8px;border-radius:20px;background:#e8f7ee;color:#13733c;border:1px solid #b8e4c8;font-size:11px;font-weight:bold}
 .empty{text-align:center;padding:25px;color:#657086}
 .actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
@@ -97,7 +97,8 @@ function card(x){
   :kind==="service"&&x._id
   ?"service_details.html?id="+encodeURIComponent(x._id)
   :"";
- let html='<article class="item"><span class="tag">'+kindLabel+'</span>'+(kind==="product"&&x.imageData?'<img class="productPhoto" src="'+x.imageData+'" alt="प्रोडक्ट फोटो">':'')+'<h3>'+esc(title)+'</h3>';
+ const verified=kind==="business"&&(x.verified===true||x.isVerified===true||String(x.verificationStatus||"").toLowerCase()==="verified");
+ let html='<article class="item"><span class="tag">'+kindLabel+'</span>'+(verified?'<span class="verified-badge">✓ सत्यापित</span>':'')+(kind==="product"&&x.imageData?'<img class="productPhoto" src="'+x.imageData+'" alt="प्रोडक्ट फोटो">':'')+'<h3>'+esc(title)+'</h3>';
  if(x.category) html+='<div>'+esc(x.category)+'</div>';
  if(place) html+='<div class="muted">'+esc(place)+'</div>';
  if(x.ownerName) html+='<div class="muted">द्वारा: '+(x.ownerUid?'<a href="seller_profile.html?uid='+encodeURIComponent(x.ownerUid)+'">'+esc(x.ownerName)+'</a>':esc(x.ownerName))+'</div>';
@@ -199,6 +200,9 @@ document.getElementById("reset").addEventListener("click",()=>{
   if(event.key==="Enter") runSearch();
  });
 });
+const initialParams=new URLSearchParams(location.search);
+if(initialParams.has("q"))document.getElementById("q").value=initialParams.get("q");
+if(initialParams.has("type")&&["all","business","product","service"].includes(initialParams.get("type")))document.getElementById("type").value=initialParams.get("type");
 load();
 </script>
 <script src="./bb-navigation.js"></script>
