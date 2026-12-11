@@ -90,7 +90,6 @@ function card(x){
  const title=x.businessName||x.title||"नाम उपलब्ध नहीं";
  const kindLabel=kind==="business"?"बिजनेस":kind==="product"?"प्रोडक्ट":kind==="service"?"सर्विस":"अन्य लिस्टिंग";
  const place=[x.city,x.district,x.state].filter(Boolean).join(", ");
- const phone=(x.phone||"").toString().replace(/[^0-9+]/g,"");
  const detailUrl=kind==="business"&&x._id
   ?"business_profile.html?id="+encodeURIComponent(x._id)
   :kind==="product"&&x._id
@@ -98,8 +97,6 @@ function card(x){
   :kind==="service"&&x._id
   ?"service_details.html?id="+encodeURIComponent(x._id)
   :"";
- const waDigits=(x.phone||"").toString().replace(/\\D/g,"");
- const waNumber=waDigits.length===10?"91"+waDigits:waDigits.replace(/^0+/,"");
  let html='<article class="item"><span class="tag">'+kindLabel+'</span>'+(kind==="product"&&x.imageData?'<img class="productPhoto" src="'+x.imageData+'" alt="प्रोडक्ट फोटो">':'')+'<h3>'+esc(title)+'</h3>';
  if(x.category) html+='<div>'+esc(x.category)+'</div>';
  if(place) html+='<div class="muted">'+esc(place)+'</div>';
@@ -107,8 +104,6 @@ function card(x){
  if(x.description||x.address) html+='<p>'+esc(x.description||x.address)+'</p>';
  if(x.price) html+='<b>कीमत: '+esc(x.price)+' '+esc(x.unit||"")+'</b>';
  html+='<div class="actions">';
- if(phone) html+='<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>';
- if(waNumber.length>=10&&waNumber.length<=13) html+='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+encodeURIComponent(waNumber)+'" style="background:#16834a">WhatsApp करें</a>';
  if(detailUrl) html+='<a class="btn" href="'+esc(detailUrl)+'" style="background:#596579">पूरी जानकारी देखें</a>';
  if(x.ownerUid) html+='<a class="btn" href="buyer_supplier_chat.html?to='+encodeURIComponent(x.ownerUid)+'&name='+encodeURIComponent(x.ownerName||title)+'" style="background:#0f766e">संदेश भेजें</a>';
  html+='</div></article>';
@@ -179,7 +174,7 @@ function runSearch(){
  const found=allItems.filter(item=>{
   const searchable=norm([
    item.businessName,item.title,item.category,item.description,item.address,
-   item.ownerName,item.phone,item.city,item.district,item.state
+   item.ownerName,item.city,item.district,item.state
   ].join(" "));
   return (!q||searchTerms.some(term=>searchable.includes(term))) &&
    (!state||bbMatches(state,[item.state])) &&
