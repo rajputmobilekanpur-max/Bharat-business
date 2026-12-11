@@ -171,7 +171,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
   </script>
-  <link rel="stylesheet" href="./brand-premium.css?v=2">
+  <link rel="stylesheet" href="./brand-premium.css?v=3">
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7130432454387410" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-7130432454387410">
@@ -366,10 +366,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chat_bubble</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">संदेश</span>
       </a>
-      <a href="user_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">प्रोफ़ाइल</span>
-      </a>
+      <details class="bb-more-menu relative flex justify-center">
+        <summary aria-label="और विकल्प" class="list-none cursor-pointer flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">more_horiz</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">और</span>
+        </summary>
+        <div class="bb-more-popover">
+          <a href="user_profile.html"><span class="material-symbols-outlined" aria-hidden="true">person</span> मेरी प्रोफ़ाइल</a>
+        </div>
+      </details>
     </nav>
   </div>
 
