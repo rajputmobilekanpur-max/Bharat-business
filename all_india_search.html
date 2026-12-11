@@ -105,6 +105,7 @@ function card(x){
  if(x.price) html+='<b>कीमत: '+esc(x.price)+' '+esc(x.unit||"")+'</b>';
  html+='<div class="actions">';
  if(detailUrl) html+='<a class="btn" href="'+esc(detailUrl)+'" style="background:#596579">पूरी जानकारी देखें</a>';
+ if(x.phone){const n=String(x.phone).replace(/\D/g,"");if(n.length===10||n.length===12){const wa=n.length===10?"91"+n:n;html+='<a class="btn" href="tel:'+n+'">Call</a><a class="btn" href="https://wa.me/'+wa+'" target="_blank" rel="noopener" style="background:#16834a">WhatsApp</a>';}}
  if(x.ownerUid) html+='<a class="btn" href="buyer_supplier_chat.html?to='+encodeURIComponent(x.ownerUid)+'&name='+encodeURIComponent(x.ownerName||title)+'" style="background:#0f766e">संदेश भेजें</a>';
  html+='</div></article>';
  return html;
