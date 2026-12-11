@@ -135,7 +135,7 @@ td,th{padding:11px;border-bottom:1px solid var(--bb-line)}
 ::selection{background:#dbeafe;color:#08264b}
 @media(min-width:760px){
   main,.wrap,.container{max-width:1120px}
-  body>div.min-h-\\[884px\\]{max-width:1120px!important}
+  body>div[data-stitch-vh]{max-width:1120px!important}
 }
 @media(prefers-reduced-motion:reduce){.card,.product-card,.service-card{transition:none}}
 
@@ -215,7 +215,7 @@ footer a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px
 .bb-ad-wrap{border-radius:16px;overflow:hidden}
 ::placeholder{color:#8996a8!important;opacity:1}
 @media(min-width:760px){
-  body>div.min-h-\\[884px\\]{
+  body>div[data-stitch-vh]{
     width:min(100% - 40px,1180px)!important;
     max-width:1180px!important;
     margin:24px auto!important;
@@ -225,9 +225,9 @@ footer a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px
     overflow:visible;
     box-shadow:0 18px 60px rgba(9,40,77,.09);
   }
-  body>div.min-h-\\[884px\\]>header{border-radius:26px 26px 0 0}
-  body>div.min-h-\\[884px\\]>nav{max-width:1180px!important}
-  body>div.min-h-\\[884px\\]>main{padding-left:clamp(24px,4vw,56px)!important;padding-right:clamp(24px,4vw,56px)!important}
+  body>div[data-stitch-vh]>header{border-radius:26px 26px 0 0}
+  body>div[data-stitch-vh]>nav{max-width:1180px!important}
+  body>div[data-stitch-vh]>main{padding-left:clamp(24px,4vw,56px)!important;padding-right:clamp(24px,4vw,56px)!important}
 }
 @media(max-width:520px){
   .panel,.section,.card,.item,.product-card,.service-card{border-radius:17px!important}
