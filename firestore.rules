@@ -34,7 +34,7 @@ service cloud.firestore {
     && request.resource.data.createdAt == request.time;
    allow update: if (owner() && request.resource.data.ownerUid == resource.data.ownerUid
       && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy'])
-      && !request.resource.data.keys().hasAny(['phone','email']))
+      && !request.resource.data.keys().hasAny(['email']))
     || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
       .hasOnly(['status','adminReviewedAt','adminReviewedBy']));
    allow delete: if owner() || isAdmin();
