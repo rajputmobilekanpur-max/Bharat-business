@@ -43,6 +43,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ccd3df;borde
 <div class="grid">
 <input id="state" placeholder="राज्य (जैसे उत्तर प्रदेश)">
 <input id="district" placeholder="जिला (जैसे कानपुर देहात)">
+<input id="city" placeholder="शहर / कस्बा / गाँव">
 </div>
 <select id="type">
 <option value="all">सभी: बिजनेस + प्रोडक्ट + सर्विस</option>
@@ -172,6 +173,7 @@ function runSearch(){
  const searchTerms=expandSearch(q);
  const state=norm(document.getElementById("state").value);
  const district=norm(document.getElementById("district").value);
+ const city=norm(document.getElementById("city").value);
  const type=document.getElementById("type").value;
  const found=allItems.filter(item=>{
   const searchable=norm([
@@ -181,6 +183,7 @@ function runSearch(){
   return (!q||searchTerms.some(term=>searchable.includes(term))) &&
    (!state||bbMatches(state,[item.state])) &&
    (!district||bbMatches(district,[item.district])) &&
+   (!city||bbMatches(city,[item.city,item.address])) &&
    (type==="all"||item._kind===type);
  });
  document.getElementById("status").textContent="कुल "+allItems.length+" लिस्टिंग में से "+found.length+" परिणाम मिले।";
@@ -191,11 +194,11 @@ function runSearch(){
 
 document.getElementById("search").addEventListener("click",runSearch);
 document.getElementById("reset").addEventListener("click",()=>{
- ["q","state","district"].forEach(id=>document.getElementById(id).value="");
+ ["q","state","district","city"].forEach(id=>document.getElementById(id).value="");
  document.getElementById("type").value="all";
  runSearch();
 });
-["q","state","district"].forEach(id=>{
+["q","state","district","city"].forEach(id=>{
  document.getElementById(id).addEventListener("keydown",event=>{
   if(event.key==="Enter") runSearch();
  });
@@ -203,6 +206,7 @@ document.getElementById("reset").addEventListener("click",()=>{
 const initialParams=new URLSearchParams(location.search);
 if(initialParams.has("q"))document.getElementById("q").value=initialParams.get("q");
 if(initialParams.has("type")&&["all","business","product","service"].includes(initialParams.get("type")))document.getElementById("type").value=initialParams.get("type");
+if(initialParams.has("city"))document.getElementById("city").value=initialParams.get("city");
 load();
 </script>
 <script src="./bb-navigation.js"></script>
