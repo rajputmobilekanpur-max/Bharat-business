@@ -55,7 +55,7 @@ function whatsappNumber(phone){
  return "";
 }
 function showService(x){
- const place=[x.city,x.district,x.state].filter(Boolean).join(", ");const seoDesc=[x.description,x.category,place].filter(Boolean).join(" · ").slice(0,300)||("भारत में "+(x.title||"सेवा")+" सेवा प्रदाता की जानकारी और संपर्क विवरण।");if(window.bbSetListingSEO)window.bbSetListingSEO({id:new URLSearchParams(location.search).get("id"),title:[x.title,x.category,place].filter(Boolean).join(" - "),description:seoDesc,image:x.imageData,schema:{"@context":"https://schema.org","@type":"Service","name":x.title||"सेवा","description":seoDesc,"category":x.category||undefined,"areaServed":place||"India","provider":{"@type":"Person","name":x.ownerName||"सेवा प्रदाता"}}});
+ const place=[x.city,x.district,x.state].filter(Boolean).join(", ");const seoDesc=[x.description,x.category,place].filter(Boolean).join(" · ").slice(0,300)||("भारत में "+(x.title||"सेवा")+" सेवा प्रदाता की जानकारी और संपर्क विवरण।");if(window.bbSetListingSEO)window.bbSetListingSEO({id:new URLSearchParams(location.search).get("id"),title:[x.title,x.category,place].filter(Boolean).join(" - "),description:seoDesc,image:x.imageData,schema:{"@context":"https://schema.org","@type":"Service","name":x.title||"सेवा","description":seoDesc,"url":location.href,"category":x.category||undefined,"areaServed":place||"India","provider":{"@type":"Person","name":x.ownerName||"सेवा प्रदाता"}}});
  const phone=String(x.phone||"").replace(/[^0-9+]/g,"");
  const wa=whatsappNumber(x.phone);
  const location=[x.address,x.city,x.district,x.state].filter(Boolean).join(", ");
