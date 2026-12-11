@@ -59,7 +59,7 @@ button:disabled{opacity:.6}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
@@ -209,10 +209,11 @@ $("businessForm").addEventListener("submit",async event=>{
   }
 
   message("आपकी बिजनेस जानकारी और फोटो सेव हो रही है...");
+  await setDoc(doc(db,"userProfiles",user.uid),{phone:phone,updatedAt:serverTimestamp()},{merge:true});
   await addDoc(collection(db,"businesses"),{
    businessName:$("businessName").value.trim(),
    ownerName:$("ownerName").value.trim(),
-   phone:phone,email:"",ownerUid:user.uid,
+   email:"",ownerUid:user.uid,
    category:$("category").value,
    state:$("state").value.trim(),
    district:$("district").value.trim(),
