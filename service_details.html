@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="भारत भर में इलेक्ट्रिशियन, प्लंबर और अन्य वास्तविक सेवाएँ खोजें।"><meta name="robots" content="noindex,follow"><script src="./bb-seo.js"></script>
 <title>सर्विस विवरण - Bharat Business</title>
 <style>
 *{box-sizing:border-box}
@@ -74,7 +74,7 @@ function showService(x){
 }
 (async()=>{
  const id=new URLSearchParams(location.search).get("id");
- if(!id){root.innerHTML='<div class="empty">कृपया All India Search से किसी सर्विस का विवरण खोलें।<br><a class="btn" href="all_india_search.html">सर्विस खोजें</a></div>';return;}
+ if(!id){if(window.bbSetListingNoIndex)window.bbSetListingNoIndex();root.innerHTML='<div class="empty">कृपया All India Search से किसी सर्विस का विवरण खोलें।<br><a class="btn" href="all_india_search.html">सर्विस खोजें</a></div>';return;}
  try{
   const snap=await db.collection("catalogItems").doc(id).get();
   if(!snap.exists||snap.data().status!=="approved"||snap.data().itemType!=="service"){
