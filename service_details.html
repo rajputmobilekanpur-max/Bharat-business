@@ -19,7 +19,7 @@ body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
 .detail{padding:11px 0;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere}
 .btn{display:inline-block;background:#1465bd;color:#fff;text-decoration:none;border:0;border-radius:9px;padding:12px 15px;margin:7px 6px 0 0;font-weight:bold}
 .whatsapp{background:#16834a}
-.empty{text-align:center;padding:25px;color:#68758a}
+.empty{text-align:center;padding:25px;color:#68758a}.servicePhoto{display:block;width:100%;max-height:420px;object-fit:contain;background:#f7f8fa;border-radius:12px;margin:12px 0}
 </style>
   <link rel="stylesheet" href="./brand-premium.css?v=1">
 </head>
@@ -62,7 +62,7 @@ function showService(x){
  const phone=String(x.phone||"").replace(/[^0-9+]/g,"");
  const wa=whatsappNumber(x.phone);
  const location=[x.address,x.city,x.district,x.state].filter(Boolean).join(", ");
- let html='<span class="tag">रजिस्टर्ड सर्विस</span><h2>'+esc(x.title||"सर्विस")+'</h2>';
+ let html='<span class="tag">रजिस्टर्ड सर्विस</span><h2>'+esc(x.title||"सर्विस")+'</h2>'+(x.imageData?'<img class="servicePhoto" src="'+esc(x.imageData)+'" alt="'+esc(x.title||"सर्विस फोटो")+'">':"");
  html+='<div class="detail"><b>कैटेगरी:</b> '+esc(x.category||"उपलब्ध नहीं")+'</div>';
  html+='<div class="detail"><b>सेवा देने वाले:</b> '+esc(x.ownerName||"उपलब्ध नहीं")+'</div>';
  html+='<div class="detail"><b>मोबाइल:</b> '+esc(x.phone||"उपलब्ध नहीं")+'</div>';
