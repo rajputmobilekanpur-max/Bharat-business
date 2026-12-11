@@ -1,6 +1,4 @@
-/* Bharat Business — four reserved AdSense placements.
-   Add the four real Ad Unit IDs from the AdSense account when available.
-   Publisher ID is the site's existing verified publisher ID. */
+/* Bharat Business — AdSense placements. The supplied Coffee cup ad unit is used in all four reserved positions. */
 (function(){
   "use strict";
   const CONFIG = {
@@ -8,10 +6,10 @@
     network: "adsense",
     publisherId: "ca-pub-7130432454387410",
     slots: {
-      "home-after-banner": "",
-      "products-after-search": "",
-      "services-after-search": "",
-      "blog-between-guides": ""
+      "home-after-banner": "9264156935",
+      "products-after-search": "9264156935",
+      "services-after-search": "9264156935",
+      "blog-between-guides": "9264156935"
     }
   };
   const css = document.createElement("style");
