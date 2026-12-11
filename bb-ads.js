@@ -6,10 +6,10 @@
     network: "adsense",
     publisherId: "ca-pub-7130432454387410",
     slots: {
-      "home-after-banner": "9264156935",
-      "products-after-search": "9264156935",
-      "services-after-search": "9264156935",
-      "blog-between-guides": "9264156935"
+      "home-after-banner": "",
+      "products-after-search": "",
+      "services-after-search": "",
+      "blog-between-guides": ""
     }
   };
   const css = document.createElement("style");
