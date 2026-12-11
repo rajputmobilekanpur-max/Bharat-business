@@ -103,7 +103,7 @@ function card(x){
  let html='<article class="item"><span class="tag">'+kindLabel+'</span>'+(kind==="product"&&x.imageData?'<img class="productPhoto" src="'+x.imageData+'" alt="प्रोडक्ट फोटो">':'')+'<h3>'+esc(title)+'</h3>';
  if(x.category) html+='<div>'+esc(x.category)+'</div>';
  if(place) html+='<div class="muted">'+esc(place)+'</div>';
- if(x.ownerName) html+='<div class="muted">द्वारा: '+esc(x.ownerName)+'</div>';
+ if(x.ownerName) html+='<div class="muted">द्वारा: '+(x.ownerUid?'<a href="seller_profile.html?uid='+encodeURIComponent(x.ownerUid)+'">'+esc(x.ownerName)+'</a>':esc(x.ownerName))+'</div>';
  if(x.description||x.address) html+='<p>'+esc(x.description||x.address)+'</p>';
  if(x.price) html+='<b>कीमत: '+esc(x.price)+' '+esc(x.unit||"")+'</b>';
  html+='<div class="actions">';
