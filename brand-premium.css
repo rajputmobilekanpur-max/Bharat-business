@@ -248,18 +248,18 @@ footer a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px
 }
 .bb-home-register{
   min-width:0;
-  min-height:220px;
+  min-height:180px;
   padding:18px!important;
   border-radius:20px!important;
   background:linear-gradient(145deg,#082447 0%,#123f70 100%)!important;
 }
 .bb-home-register h1{font-size:clamp(17px,2.2vw,23px)!important;line-height:1.28!important}
 .bb-home-register p{font-size:12px!important;line-height:1.5!important}
-.bb-home-register img{width:104px!important;height:104px!important;border-radius:14px!important}
+.bb-home-register img{width:88px!important;height:88px!important;border-radius:12px!important}
 .bb-home-register>div:last-child{display:flex;flex-wrap:wrap;gap:7px!important}
 .bb-home-register>div:last-child a{font-size:12px!important;line-height:1.2;padding:9px 10px!important;min-height:38px}
 .bb-motion-poster{
-  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:220px;
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:180px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
   padding:18px 10px 34px;border:1px solid rgba(255,255,255,.55);border-radius:20px;
   color:#fff!important;text-align:center;text-decoration:none!important;
@@ -293,13 +293,13 @@ footer a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px
 @keyframes bbPosterSpin{to{transform:rotate(360deg)}}
 @media(max-width:420px){
  .bb-home-hero-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:7px}
- .bb-home-register{min-height:190px;padding:10px!important;border-radius:15px!important}
- .bb-home-register img{width:64px!important;height:64px!important}
+ .bb-home-register{min-height:160px;padding:10px!important;border-radius:15px!important}
+ .bb-home-register img{width:56px!important;height:56px!important}
  .bb-home-register h1{font-size:15px!important}
  .bb-home-register p{font-size:10px!important}
  .bb-home-register>div:last-child{gap:4px!important}
  .bb-home-register>div:last-child a{font-size:9px!important;padding:7px 6px!important;min-height:32px}
- .bb-motion-poster{min-height:190px;padding:12px 5px 30px;border-radius:15px}
+ .bb-motion-poster{min-height:160px;padding:10px 5px 28px;border-radius:15px}
  .bb-poster-icon{width:39px;height:39px;font-size:24px}
  .bb-motion-poster strong{font-size:15px}
  .bb-poster-sub{font-size:9px}
