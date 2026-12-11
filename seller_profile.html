@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>विक्रेता प्रोफाइल - Bharat Business</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}.head{background:#123b70;color:white;padding:17px}.head a{color:white;text-decoration:none}.wrap{max-width:760px;margin:auto;padding:15px}.panel{background:white;border-radius:14px;padding:16px;margin:13px 0;box-shadow:0 2px 12px #0000000c}.item{border:1px solid #e1e6ee;border-radius:11px;padding:13px;margin:10px 0}.muted{color:#68758a;font-size:13px}.btn{display:inline-block;background:#1465bd;color:white;text-decoration:none;border-radius:9px;padding:9px 12px;margin:5px 4px 0 0}.tag{font-size:12px;background:#e8f2ff;color:#14549a;padding:4px 8px;border-radius:20px}.photo{width:100%;max-height:220px;object-fit:contain;border-radius:9px;background:#f7f8fa}.empty{text-align:center;padding:24px;color:#68758a}
+</style><link rel="stylesheet" href="./brand-premium.css?v=1"></head><body>
+<header class="head"><a href="javascript:history.back()">← वापस</a><h2>विक्रेता की प्रोफाइल</h2><div>केवल इसी विक्रेता की अपनी लिस्टिंग</div></header>
+<main class="wrap"><section class="panel" id="seller"><p class="muted">प्रोफाइल लोड हो रही है…</p></section><section class="panel"><h3>इस विक्रेता के बिजनेस</h3><div id="businesses" class="muted">लोड हो रहा है…</div></section><section class="panel"><h3>इस विक्रेता के प्रोडक्ट और सर्विस</h3><div id="catalog" class="muted">लोड हो रहा है…</div></section></main>
+<script>
+const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
+if(!firebase.apps.length)firebase.initializeApp(cfg);const db=firebase.firestore();
+const uid=new URLSearchParams(location.search).get("uid");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const empty='<div class="empty">इस विक्रेता की अभी कोई स्वीकृत लिस्टिंग उपलब्ध नहीं है।</div>';
+(async()=>{if(!uid){document.getElementById("seller").textContent="विक्रेता की जानकारी उपलब्ध नहीं है।";document.getElementById("businesses").innerHTML=empty;document.getElementById("catalog").innerHTML=empty;return;}
+try{
+const [bs,cs]=await Promise.all([
+db.collection("businesses").where("ownerUid","==",uid).where("status","==","approved").get(),
+db.collection("catalogItems").where("ownerUid","==",uid).where("status","==","approved").get()
+]);
+const businesses=bs.docs.map(d=>({id:d.id,...d.data()}));const items=cs.docs.map(d=>({id:d.id,...d.data()}));
+const first=businesses[0]||items[0]||{};const name=first.ownerName||first.businessName||"Bharat Business विक्रेता";
+document.getElementById("seller").innerHTML='<span class="tag">विक्रेता प्रोफाइल</span><h2>'+esc(name)+'</h2><p class="muted">इस पेज पर केवल इसी अकाउंट (UID) की स्वीकृत बिजनेस, प्रोडक्ट और सर्विस दिखाई जाती हैं।</p><p>बिजनेस: <b>'+businesses.length+'</b> · प्रोडक्ट/सर्विस: <b>'+items.length+'</b></p>';
+document.getElementById("businesses").innerHTML=businesses.length?businesses.map(x=>'<article class="item"><h3>'+esc(x.businessName||"बिजनेस")+'</h3><p class="muted">'+esc([x.category,x.city,x.district,x.state].filter(Boolean).join(" · "))+'</p><p>'+esc(x.description||"")+'</p><a class="btn" href="business_profile.html?id='+encodeURIComponent(x.id)+'">बिजनेस विवरण</a></article>').join(""):empty;
+document.getElementById("catalog").innerHTML=items.length?items.map(x=>'<article class="item"><span class="tag">'+(x.itemType==="product"?"प्रोडक्ट":"सर्विस")+'</span>'+(x.imageData?'<img class="photo" loading="lazy" src="'+esc(x.imageData)+'" alt="">':"")+'<h3>'+esc(x.title||"लिस्टिंग")+'</h3><p class="muted">'+esc([x.category,x.city,x.district,x.state].filter(Boolean).join(" · "))+'</p><p>'+esc(x.description||"")+'</p>'+(x.price!==undefined&&x.price!==null&&String(x.price).trim()!==""?'<b>₹'+esc(x.price)+' '+esc(x.unit||"")+'</b><br>':"")+'<a class="btn" href="'+(x.itemType==="product"?"product_details.html":"service_details.html")+'?id='+encodeURIComponent(x.id)+'">पूरी जानकारी</a></article>').join(""):empty;
+}catch(e){document.getElementById("seller").textContent="प्रोफाइल लोड नहीं हुई: "+(e.code||e.message);document.getElementById("businesses").innerHTML=empty;document.getElementById("catalog").innerHTML=empty;}
+})();
+</script><script src="./bb-navigation.js"></script></body></html>
