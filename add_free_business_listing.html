@@ -32,7 +32,7 @@ button:disabled{opacity:.6}
 <button class="google" id="googleBtn">🌐 Continue with Google</button>
 </div>
 <div id="businessSection">
-<h3>बिजनेस रजिस्ट्रेशन फॉर्म</h3>
+<h3 id="formHeading">बिजनेस रजिस्ट्रेशन फॉर्म</h3>
 <p class="note" id="accountInfo"></p>
 <button class="logout" id="logoutBtn">Logout</button>
 <form id="businessForm">
@@ -52,6 +52,7 @@ button:disabled{opacity:.6}
 <p class="note">एक साफ फोटो चुनें। मूल फोटो अधिकतम 8 MB हो सकती है। फोटो अपने आप छोटी करके सुरक्षित रूप से सेव की जाएगी।</p>
 <img id="photoPreview" alt="फोटो प्रीव्यू">
 <button type="submit" id="submitBtn">मुफ्त बिजनेस लिस्टिंग सबमिट करें</button>
+<a href="business_dashboard.html" style="display:block;text-align:center;padding:12px;color:#1456a0;text-decoration:none;font-weight:bold">← डैशबोर्ड पर वापस जाएँ</a>
 </form>
 </div>
 <div id="message" role="status"></div>
@@ -59,7 +60,7 @@ button:disabled{opacity:.6}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,doc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc,doc,getDoc,updateDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
@@ -77,6 +78,8 @@ const provider=new GoogleAuthProvider();
 provider.addScope("email");
 provider.setCustomParameters({prompt:"select_account"});
 const $=id=>document.getElementById(id);
+const editId=new URLSearchParams(location.search).get("edit");
+let existingBusiness=null;
 
 function message(text,error=false){
  $("message").textContent=text;
@@ -89,6 +92,21 @@ function showForm(user,email){
  $("accountInfo").textContent="नाम: "+(user.displayName||"Google User")+" | Email: "+email;
  $("ownerName").value=user.displayName||"";
 }
+async function loadBusinessForEdit(user){
+ try{
+  const snap=await getDoc(doc(db,"businesses",editId));
+  if(!snap.exists())throw new Error("यह बिजनेस लिस्टिंग नहीं मिली।");
+  const data=snap.data();
+  if(data.ownerUid!==user.uid)throw new Error("आप केवल अपनी बिजनेस लिस्टिंग एडिट कर सकते हैं।");
+  existingBusiness=data;
+  ["businessName","ownerName","businessPhone","category","state","district","address","description"].forEach(key=>{if(data[key]!=null)$(key).value=data[key];});
+  if(data.imageUrl){$("photoPreview").src=data.imageUrl;$("photoPreview").style.display="block";}
+  $("formHeading").textContent="अपनी बिजनेस जानकारी एडिट करें";
+  $("submitBtn").textContent="बिजनेस जानकारी अपडेट करें";
+  message("आप अपनी लिस्टिंग एडिट कर रहे हैं। फोटो बदलना चाहें तो नई फोटो चुनें।");
+ }catch(error){message("लिस्टिंग नहीं खुली: "+error.message,true);$("submitBtn").disabled=true;}
+}
+
 async function getUserEmail(user,credentialEmail=""){
  await user.reload();
  const tokenResult=await getIdTokenResult(user,true);
@@ -210,24 +228,34 @@ $("businessForm").addEventListener("submit",async event=>{
 
   message("आपकी बिजनेस जानकारी और फोटो सेव हो रही है...");
   await setDoc(doc(db,"userProfiles",user.uid),{phone:phone,updatedAt:serverTimestamp()},{merge:true});
-  await addDoc(collection(db,"businesses"),{
+  const businessData={
    businessName:$("businessName").value.trim(),
    ownerName:$("ownerName").value.trim(),
-   ownerUid:user.uid,
    phone:phone,
    category:$("category").value,
    state:$("state").value.trim(),
    district:$("district").value.trim(),
    address:$("address").value.trim(),
    description:$("description").value.trim(),
-   imageUrl:imageUrl,
-   status:"pending",createdAt:serverTimestamp()
-  });
-  message("आपका बिजनेस सबमिट हो गया है। Admin की मंजूरी के बाद यह मार्केटप्लेस में दिखाई देगा।");
-  $("businessForm").reset();
-  $("ownerName").value=user.displayName||"";
-  $("photoPreview").style.display="none";
-  $("photoPreview").removeAttribute("src");
+   imageUrl:imageUrl||(existingBusiness?.imageUrl||""),
+   updatedAt:serverTimestamp()
+  };
+  if(editId){
+   if(!existingBusiness||existingBusiness.ownerUid!==user.uid)throw new Error("आप इस लिस्टिंग को एडिट नहीं कर सकते।");
+   await updateDoc(doc(db,"businesses",editId),businessData);
+   message("आपकी बिजनेस जानकारी सफलतापूर्वक अपडेट हो गई।");
+   $("submitBtn").textContent="अपडेट हो गया";
+   setTimeout(()=>location.href="business_dashboard.html",900);
+  }else{
+   await addDoc(collection(db,"businesses"),{
+    ...businessData,ownerUid:user.uid,status:"pending",createdAt:serverTimestamp()
+   });
+   message("आपका बिजनेस सबमिट हो गया है। Admin की मंजूरी के बाद यह मार्केटप्लेस में दिखाई देगा।");
+   $("businessForm").reset();
+   $("ownerName").value=user.displayName||"";
+   $("photoPreview").style.display="none";
+   $("photoPreview").removeAttribute("src");
+  }
  }catch(error){
   console.error(error);
   let detail=error.message||"अज्ञात त्रुटि";
