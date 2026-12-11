@@ -74,8 +74,8 @@ auth.onAuthStateChanged(async user=>{
  $("emailLine").textContent=user.email||user.phoneNumber||"";
  try{
   const results=await Promise.all([
-   db.collection("businesses").where("ownerUid","==",user.uid).where("status","==","approved").get(),
-   db.collection("catalogItems").where("ownerUid","==",user.uid).where("status","==","approved").get()
+   db.collection("businesses").where("ownerUid","==",user.uid).get(),
+   db.collection("catalogItems").where("ownerUid","==",user.uid).get()
   ]);
   const [viewSnap,leadSnap]=await Promise.all([db.collection("profileViews").where("ownerUid","==",user.uid).get(),db.collection("buyerLeads").where("ownerUid","==",user.uid).get()]);
   $("profileViews").textContent=viewSnap.size;$("buyerLeads").textContent=leadSnap.size;
@@ -88,8 +88,8 @@ auth.onAuthStateChanged(async user=>{
   $("productCount").textContent=products.length;
   $("serviceCount").textContent=services.length;
   $("totalCount").textContent=businesses.length+catalog.length;
-  $("businessList").innerHTML=businesses.length?businesses.map(b=>'<article class="item"><h4>'+esc(b.businessName||"बिजनेस")+'</h4><p>'+esc([b.category,b.district,b.state].filter(Boolean).join(" • "))+'</p><span class="tag">Approved</span><p><a href="business_profile.html?id='+encodeURIComponent(b.id)+'">बिजनेस प्रोफाइल देखें</a></p></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved बिजनेस लिस्टिंग नहीं मिली।");
-  $("catalogList").innerHTML=catalog.length?catalog.map(x=>'<article class="item"><h4>'+esc(x.title||"लिस्टिंग")+'</h4><p>'+esc(x.itemType==="product"?"प्रोडक्ट":"सर्विस")+' • '+esc(x.category||"")+'</p><p>'+esc([x.city,x.district,x.state].filter(Boolean).join(" • "))+'</p><p>'+esc(x.price?("कीमत: ₹"+x.price+(x.unit?" / "+x.unit:"")):"")+'</p><span class="tag">Approved</span><p><a class="btn" href="add_catalog_item.html?edit='+encodeURIComponent(x.id)+'">एडिट करें</a> <button class="btn" type="button" data-delete-catalog="'+esc(x.id)+'" style="background:#b42318">डिलीट करें</button></p></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved प्रोडक्ट या सर्विस नहीं मिली।");
+  $("businessList").innerHTML=businesses.length?businesses.map(b=>'<article class="item"><h4>'+esc(b.businessName||"बिजनेस")+'</h4><p>'+esc([b.category,b.district,b.state].filter(Boolean).join(" • "))+'</p><span class="tag">'+esc(b.status||"स्थिति उपलब्ध नहीं")+'</span><p><a href="business_profile.html?id='+encodeURIComponent(b.id)+'">बिजनेस प्रोफाइल देखें</a></p><button class="btn" type="button" data-delete-business="'+esc(b.id)+'" style="background:#b42318">डिलीट करें</button></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved बिजनेस लिस्टिंग नहीं मिली।");
+  $("catalogList").innerHTML=catalog.length?catalog.map(x=>'<article class="item"><h4>'+esc(x.title||"लिस्टिंग")+'</h4><p>'+esc(x.itemType==="product"?"प्रोडक्ट":"सर्विस")+' • '+esc(x.category||"")+'</p><p>'+esc([x.city,x.district,x.state].filter(Boolean).join(" • "))+'</p><p>'+esc(x.price?("कीमत: ₹"+x.price+(x.unit?" / "+x.unit:"")):"")+'</p><span class="tag">'+esc(x.status||"स्थिति उपलब्ध नहीं")+'</span><p><a class="btn" href="add_catalog_item.html?edit='+encodeURIComponent(x.id)+'">एडिट करें</a> <button class="btn" type="button" data-delete-catalog="'+esc(x.id)+'" style="background:#b42318">डिलीट करें</button></p></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved प्रोडक्ट या सर्विस नहीं मिली।");
  }catch(e){
   showError("डैशबोर्ड डेटा लोड नहीं हुआ: "+(e.message||e));
   $("businessList").innerHTML=empty("डेटा लोड नहीं हो सका।");
@@ -100,15 +100,16 @@ auth.onAuthStateChanged(async user=>{
 
 <script>
 document.addEventListener("click",async e=>{
- const btn=e.target.closest("[data-delete-catalog]");
+ const btn=e.target.closest("[data-delete-catalog],[data-delete-business]");
  if(!btn)return;
- const id=btn.getAttribute("data-delete-catalog");
- if(!id||!confirm("क्या आप यह प्रोडक्ट/सर्विस लिस्टिंग हमेशा के लिए डिलीट करना चाहते हैं?"))return;
+ const id=btn.getAttribute("data-delete-catalog")||btn.getAttribute("data-delete-business");
+ const collectionName=btn.hasAttribute("data-delete-business")?"businesses":"catalogItems";
+ if(!id||!confirm("क्या आप यह लिस्टिंग हमेशा के लिए डिलीट करना चाहते हैं?"))return;
  btn.disabled=true;btn.textContent="डिलीट हो रहा है…";
  try{
   const user=auth.currentUser;
   if(!user)throw new Error("पहले लॉगिन करें।");
-  const ref=db.collection("catalogItems").doc(id);
+  const ref=db.collection(collectionName).doc(id);
   const snap=await ref.get();
   if(!snap.exists||snap.data().ownerUid!==user.uid)throw new Error("आप इस लिस्टिंग को डिलीट नहीं कर सकते।");
   await ref.delete();alert("लिस्टिंग डिलीट हो गई।");location.reload();
