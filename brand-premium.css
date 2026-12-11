@@ -79,3 +79,62 @@ body nav.fixed,body nav[class*="fixed"]{
   main,.wrap,.container{padding-left:24px!important;padding-right:24px!important}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Bharat Business v2 — refined professional marketplace theme */
+:root{
+  --bb-navy:#08264b;
+  --bb-navy-2:#123e70;
+  --bb-saffron:#f28a25;
+  --bb-green:#16834a;
+  --bb-bg:#f5f7fb;
+  --bb-card:#fff;
+  --bb-ink:#17263d;
+  --bb-muted:#66758b;
+  --bb-line:#e4eaf2;
+  --bb-radius:18px;
+  --bb-shadow:0 10px 30px rgba(8,38,75,.075);
+}
+body{background:linear-gradient(180deg,#edf3fa 0,#f7f9fc 260px,var(--bb-bg) 100%)!important}
+header,.head,.top{
+  background:linear-gradient(115deg,#071d39 0%,#0d315b 58%,#164777 100%)!important;
+  position:relative;
+}
+header:after,.head:after,.top:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#f28a25 0 34%,#fff 34% 67%,#16834a 67% 100%);
+  opacity:.9;pointer-events:none;
+}
+main{gap:20px!important}
+section,.panel,.section,.profile,.infoCard,.profileEdit,.welcome,.stats,.stat,
+.notice,.card,.chat,.item,.product-card,.service-card,.result-card,article,
+#results>a,#list>a{
+  border-radius:18px!important;
+}
+.card,.product-card,.service-card,.result-card,#results>a,#list>a{
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:active,.product-card:active,.service-card:active{transform:scale(.99)}
+a{transition:color .15s ease,background-color .15s ease}
+button,.btn,.google,.add,.logout,input[type=submit],input[type=button]{
+  background:linear-gradient(135deg,#0a2b52,#174b7d)!important;
+  border-radius:13px!important;
+  min-height:44px;
+}
+button.primary,.btn.primary,.add,.google{
+  background:linear-gradient(135deg,#f28a25,#e87512)!important;color:#241300!important;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+  min-height:44px;border-radius:13px!important;background:#fff!important;
+}
+img{border-radius:12px}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px}
+th{background:#edf3fa;color:#15375d}
+td,th{padding:11px;border-bottom:1px solid var(--bb-line)}
+.badge,.chip,.tag{border-radius:999px}
+::selection{background:#dbeafe;color:#08264b}
+@media(min-width:760px){
+  main,.wrap,.container{max-width:1120px}
+  body>div.min-h-\\[884px\\]{max-width:1120px!important}
+}
+@media(prefers-reduced-motion:reduce){.card,.product-card,.service-card{transition:none}}
