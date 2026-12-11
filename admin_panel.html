@@ -42,7 +42,7 @@ function render(){
  $("list").innerHTML=rows.length?rows.map(x=>{
   const title=x.businessName||x.title||"नाम उपलब्ध नहीं",kind=activeTab==="businesses"?"बिजनेस":(x.itemType==="service"?"सर्विस":"प्रोडक्ट");
   const photo=x.imageUrl||x.imageData||"";
-  return '<article class="item"><span class="tag">'+kind+'</span> <span class="tag">स्थिति: '+esc(x.status||"unknown")+'</span><h3>'+esc(title)+'</h3><p>'+esc(x.ownerName||"")+'</p><p class="muted">'+esc([x.category,x.address,x.district,x.state].filter(Boolean).join(" · "))+'</p>'+(x.description?'<p>'+esc(x.description)+'</p>':"")+(photo?'<img src="'+esc(photo)+'" alt="लिस्टिंग फोटो">':"")+'<div>'+(x.status==="approved"?"":'<button class="btn green" data-action="approved" data-id="'+esc(x.id)+'">Approve</button>')+'<button class="btn gray" data-action="paused" data-id="'+esc(x.id)+'">Pause</button><button class="btn red" data-action="rejected" data-id="'+esc(x.id)+'">Reject</button><button class="btn red" data-action="delete" data-id="'+esc(x.id)+'">Delete</button></div></article>';
+  return '<article class="item"><span class="tag">'+kind+'</span> <span class="tag">स्थिति: '+esc(x.status||"unknown")+'</span><h3>'+esc(title)+'</h3><p>'+esc(x.ownerName||"")+'</p><p class="muted">'+esc([x.category,x.address,x.district,x.state].filter(Boolean).join(" · "))+'</p>'+(x.description?'<p>'+esc(x.description)+'</p>':"")+(photo?'<img src="'+esc(photo)+'" alt="लिस्टिंग फोटो">':"")+'<div>'+(x.status==="approved"?"":'<button class="btn green" data-action="approved" data-id="'+esc(x.id)+'">Approve</button>')+(activeTab==="businesses"?(x.verified===true||x.isVerified===true||String(x.verificationStatus||"").toLowerCase()==="verified"?'<button class="btn gray" data-action="unverify" data-id="'+esc(x.id)+'">सत्यापन हटाएँ</button>':'<button class="btn green" data-action="verified" data-id="'+esc(x.id)+'">✓ सत्यापित करें</button>'):"")+'<button class="btn gray" data-action="paused" data-id="'+esc(x.id)+'">Pause</button><button class="btn red" data-action="rejected" data-id="'+esc(x.id)+'">Reject</button><button class="btn red" data-action="delete" data-id="'+esc(x.id)+'">Delete</button></div></article>';
  }).join(""):'<section class="panel">इस सेक्शन में कोई रिकॉर्ड नहीं है।</section>';
 }
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render();});
@@ -54,6 +54,7 @@ $("list").addEventListener("click",async e=>{
  b.disabled=true;
  try{
   if(action==="delete")await db.collection(col).doc(id).delete();
+  else if(action==="verified"||action==="unverify")await db.collection(col).doc(id).update({verified:action==="verified",isVerified:action==="verified",verificationStatus:action==="verified"?"verified":"unverified",verifiedAt:action==="verified"?firebase.firestore.FieldValue.serverTimestamp():firebase.firestore.FieldValue.delete(),verifiedBy:action==="verified"?auth.currentUser.uid:firebase.firestore.FieldValue.delete()});
   else await db.collection(col).doc(id).update({status:action,adminReviewedAt:firebase.firestore.FieldValue.serverTimestamp(),adminReviewedBy:auth.currentUser.uid});
   await loadData();
  }catch(err){alert("कार्रवाई नहीं हुई: "+(err.code||err.message));b.disabled=false;}
