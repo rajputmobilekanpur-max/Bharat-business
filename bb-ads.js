@@ -22,10 +22,9 @@
     /^ca-pub-\d+$/.test(CONFIG.publisherId) &&
     Array.from(slots).some(el => /^\d+$/.test(CONFIG.slots[el.dataset.bbAdSlot] || ""));
   if (!ready) {
-    slots.forEach(el => {
-      el.className += " bb-ad-wrap";
-      el.innerHTML = '<span class="bb-ad-label">विज्ञापन</span><div class="bb-ad-placeholder">विज्ञापन नेटवर्क की स्वीकृति के बाद यहाँ विज्ञापन दिखेंगे।<br>अभी कोई विज्ञापन सक्रिय नहीं है।</div>';
-    });
+    // Keep inactive manual ad slots out of the visitor experience.
+    // Auto Ads, when approved and enabled in AdSense, is loaded separately by the page tag.
+    slots.forEach(el => { el.hidden = true; });
     return;
   }
   const script = document.createElement("script");
