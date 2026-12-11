@@ -156,3 +156,84 @@ td,th{padding:11px;border-bottom:1px solid var(--bb-line)}
 }
 .bb-more-popover a:active{background:#edf3fa}
 .bb-more-popover .material-symbols-outlined{font-size:21px;color:var(--bb-navy)}
+
+
+/* Bharat Business — Professional polish layer (visual-only) */
+:root{
+  --bb-navy:#09284d;
+  --bb-navy-2:#164675;
+  --bb-saffron:#f28a25;
+  --bb-green:#16834a;
+  --bb-bg:#f4f7fb;
+  --bb-ink:#15263d;
+  --bb-muted:#66758b;
+  --bb-line:#e2e9f2;
+  --bb-radius:20px;
+  --bb-shadow:0 12px 34px rgba(9,40,77,.075);
+}
+html{scroll-padding-top:84px}
+body{
+  background:radial-gradient(ellipse at 50% -180px,#dce9f8 0,transparent 560px),var(--bb-bg)!important;
+  color:var(--bb-ink)!important;
+  letter-spacing:.005em;
+}
+h1,h2,h3,h4{font-family:"Instrument Sans","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.25}
+p{line-height:1.65}
+header,.head,.top{
+  background:linear-gradient(115deg,#061a33 0%,#0b315b 58%,#174a78 100%)!important;
+  box-shadow:0 10px 28px rgba(5,25,49,.16)!important;
+}
+main{padding-top:clamp(14px,2.5vw,28px)!important}
+.panel,.section,.profile,.infoCard,.profileEdit,.welcome,.stats,.stat,
+.card,.chat,.item,.product-card,.service-card,.result-card,article,
+#results>a,#list>a{
+  border:1px solid rgba(218,228,240,.95)!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 24px rgba(9,40,77,.055)!important;
+}
+.panel{padding:clamp(15px,2.2vw,22px)!important}
+a,button{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(242,138,37,.42)!important;outline-offset:2px;
+}
+button,.btn,.google,.add,.logout,input[type=submit],input[type=button]{
+  min-height:46px;
+  border-radius:14px!important;
+  font-weight:750!important;
+  letter-spacing:.01em;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+  min-height:46px;
+  border-radius:14px!important;
+}
+.tag,.badge,.chip{font-weight:700;letter-spacing:.01em}
+.item h3,.product-card h3,.service-card h3{font-weight:750;line-height:1.35}
+.item .actions,.actions,.filterActions{gap:8px}
+.item .actions a,.actions a{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+footer{color:var(--bb-muted)}
+footer a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}
+.bb-ad-wrap{border-radius:16px;overflow:hidden}
+::placeholder{color:#8996a8!important;opacity:1}
+@media(min-width:760px){
+  body>div.min-h-\\[884px\\]{
+    width:min(100% - 40px,1180px)!important;
+    max-width:1180px!important;
+    margin:24px auto!important;
+    min-height:calc(100vh - 48px)!important;
+    border:1px solid var(--bb-line);
+    border-radius:26px;
+    overflow:visible;
+    box-shadow:0 18px 60px rgba(9,40,77,.09);
+  }
+  body>div.min-h-\\[884px\\]>header{border-radius:26px 26px 0 0}
+  body>div.min-h-\\[884px\\]>nav{max-width:1180px!important}
+  body>div.min-h-\\[884px\\]>main{padding-left:clamp(24px,4vw,56px)!important;padding-right:clamp(24px,4vw,56px)!important}
+}
+@media(max-width:520px){
+  .panel,.section,.card,.item,.product-card,.service-card{border-radius:17px!important}
+  button,.btn,.google,.add,.logout{max-width:100%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .card,.item,.product-card,.service-card,.panel{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+  .card:active,.item:active,.product-card:active,.service-card:active{transform:translateY(1px)}
+}
