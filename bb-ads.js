@@ -1,15 +1,17 @@
-/* Bharat Business — AdSense placements. The supplied Coffee cup ad unit is used in all four reserved positions. */
+/* Bharat Business — AdSense fluid ad placements. */
 (function(){
   "use strict";
   const CONFIG = {
     enabled: true,
     network: "adsense",
     publisherId: "ca-pub-7130432454387410",
+    adFormat: "fluid",
+    layoutKey: "-gy+0+1g-ar+gv",
     slots: {
-      "home-after-banner": "",
-      "products-after-search": "",
-      "services-after-search": "",
-      "blog-between-guides": ""
+      "home-after-banner": "2464613165",
+      "products-after-search": "2464613165",
+      "services-after-search": "2464613165",
+      "blog-between-guides": "2464613165"
     }
   };
   const css = document.createElement("style");
@@ -30,7 +32,7 @@
     el.classList.add("bb-ad-wrap");
     el.innerHTML = '<span class="bb-ad-label">विज्ञापन</span><ins class="adsbygoogle" data-ad-client="' +
       CONFIG.publisherId + '" data-ad-slot="' + slotId +
-      '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      '" data-ad-format="' + CONFIG.adFormat + '" data-ad-layout-key="' + CONFIG.layoutKey + '"></ins>';
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
     catch (e) { console.warn("Ad slot unavailable", e); showPlaceholder(el); }
   });
