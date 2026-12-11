@@ -212,7 +212,7 @@ $("businessForm").addEventListener("submit",async event=>{
   await addDoc(collection(db,"businesses"),{
    businessName:$("businessName").value.trim(),
    ownerName:$("ownerName").value.trim(),
-   phone:phone,email:email,ownerUid:user.uid,
+   phone:phone,email:"",ownerUid:user.uid,
    category:$("category").value,
    state:$("state").value.trim(),
    district:$("district").value.trim(),
