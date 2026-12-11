@@ -59,8 +59,6 @@ function whatsappNumber(phone){
 }
 function showService(x){
  const place=[x.city,x.district,x.state].filter(Boolean).join(", ");const seoDesc=[x.description,x.category,place].filter(Boolean).join(" · ").slice(0,300)||("भारत में "+(x.title||"सेवा")+" सेवा प्रदाता की जानकारी और संपर्क विवरण।");if(window.bbSetListingSEO)window.bbSetListingSEO({id:new URLSearchParams(location.search).get("id"),title:[x.title,x.category,place].filter(Boolean).join(" - "),description:seoDesc,image:x.imageData,schema:{"@context":"https://schema.org","@type":"Service","name":x.title||"सेवा","description":seoDesc,"url":location.href,"category":x.category||undefined,"areaServed":place||"India","provider":{"@type":"Person","name":x.ownerName||"सेवा प्रदाता"}}});
- const phone=String(x.phone||"").replace(/[^0-9+]/g,"");
- const wa=whatsappNumber(x.phone);
  const location=[x.address,x.city,x.district,x.state].filter(Boolean).join(", ");
  let html='<span class="tag">रजिस्टर्ड सर्विस</span><h2>'+esc(x.title||"सर्विस")+'</h2>'+(x.imageData?'<img class="servicePhoto" src="'+esc(x.imageData)+'" alt="'+esc(x.title||"सर्विस फोटो")+'">':"");
  html+='<div class="detail"><b>कैटेगरी:</b> '+esc(x.category||"उपलब्ध नहीं")+'</div>';
@@ -70,8 +68,6 @@ function showService(x){
  html+='<div class="detail"><b>कीमत:</b> '+(x.price?'₹'+esc(x.price)+' '+esc(x.unit||""):'कीमत के लिए संपर्क करें')+'</div>';
  html+='<div class="detail"><b>विवरण:</b><br>'+esc(x.description||"विवरण उपलब्ध नहीं")+'</div>';
 
- if(phone)html+='<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>';
- if(wa)html+='<a class="btn whatsapp" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp पर संपर्क करें</a>';
  if(x.ownerUid)html+='<a class="btn" style="background:#0f766e" href="buyer_supplier_chat.html?to='+encodeURIComponent(x.ownerUid)+'&name='+encodeURIComponent(x.ownerName||x.title||'सेवा प्रदाता')+'">सेवा प्रदाता को संदेश भेजें</a>';
  if(x.ownerUid)html+='<a class="btn" style="background:#0f766e" href="seller_profile.html?uid='+encodeURIComponent(x.ownerUid)+'">सेवा प्रदाता की सभी लिस्टिंग</a>';
  html+='<a class="btn" href="all_india_search.html">और सर्विस खोजें</a>';
