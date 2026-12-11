@@ -18,7 +18,8 @@
  ["tailor","टेलर","दर्जी","सिलाई","कपड़े सिलना"],
  ["mason","राजमिस्त्री","चिनाई","निर्माण मजदूर"],
  ["cook","कुक","रसोइया","खाना बनाने वाला","कैटरिंग"],
- ["photographer","फोटोग्राफर","फोटो खींचना","वीडियोग्राफर"],\n ["uttar pradesh","उत्तर प्रदेश","up"],["madhya pradesh","मध्य प्रदेश","mp"],["bihar","बिहार"],["rajasthan","राजस्थान"],["delhi","दिल्ली"],["maharashtra","महाराष्ट्र"],["gujarat","गुजरात"],["haryana","हरियाणा"],["punjab","पंजाब"],["uttarakhand","उत्तराखंड"],["jharkhand","झारखंड"],["chhattisgarh","छत्तीसगढ़"],["west bengal","पश्चिम बंगाल"],["odisha","ओडिशा","उड़ीसा"],["assam","असम"],["himachal pradesh","हिमाचल प्रदेश"],["jammu and kashmir","जम्मू और कश्मीर","जम्मू कश्मीर"],["tamil nadu","तमिलनाडु"],["karnataka","कर्नाटक"],["kerala","केरल"],["telangana","तेलंगाना"],["andhra pradesh","आंध्र प्रदेश"],["goa","गोवा"]
+ ["photographer","फोटोग्राफर","फोटो खींचना","वीडियोग्राफर"],
+ ["uttar pradesh","उत्तर प्रदेश","up"],["madhya pradesh","मध्य प्रदेश","mp"],["bihar","बिहार"],["rajasthan","राजस्थान"],["delhi","दिल्ली"],["maharashtra","महाराष्ट्र"],["gujarat","गुजरात"],["haryana","हरियाणा"],["punjab","पंजाब"],["uttarakhand","उत्तराखंड"],["jharkhand","झारखंड"],["chhattisgarh","छत्तीसगढ़"],["west bengal","पश्चिम बंगाल"],["odisha","ओडिशा","उड़ीसा"],["assam","असम"],["himachal pradesh","हिमाचल प्रदेश"],["jammu and kashmir","जम्मू और कश्मीर","जम्मू कश्मीर"],["tamil nadu","तमिलनाडु"],["karnataka","कर्नाटक"],["kerala","केरल"],["telangana","तेलंगाना"],["andhra pradesh","आंध्र प्रदेश"],["goa","गोवा"]
  ];
  const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase("hi-IN").trim();
  window.bbMatches=function(query,fields){
