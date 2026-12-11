@@ -237,3 +237,71 @@ footer a{font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px
   .card,.item,.product-card,.service-card,.panel{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
   .card:active,.item:active,.product-card:active,.service-card:active{transform:translateY(1px)}
 }
+
+
+/* Compact home hero with an animated discovery poster */
+.bb-home-hero-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(132px,.88fr);
+  gap:12px;
+  align-items:stretch;
+}
+.bb-home-register{
+  min-width:0;
+  min-height:100%;
+  padding:15px!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#082447 0%,#123f70 100%)!important;
+}
+.bb-home-register h1{font-size:clamp(17px,2.2vw,23px)!important;line-height:1.28!important}
+.bb-home-register p{font-size:12px!important;line-height:1.5!important}
+.bb-home-register img{width:54px!important;height:54px!important;border-radius:14px!important}
+.bb-home-register>div:last-child{display:flex;flex-wrap:wrap;gap:6px!important}
+.bb-home-register>div:last-child a{font-size:11px!important;line-height:1.2;padding:8px 9px!important;min-height:36px}
+.bb-motion-poster{
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:188px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:13px 9px 28px;border:1px solid rgba(255,255,255,.55);border-radius:20px;
+  color:#fff!important;text-align:center;text-decoration:none!important;
+  background:linear-gradient(145deg,#f18b2b 0%,#e65c24 48%,#b93625 100%);
+  box-shadow:0 12px 28px rgba(187,72,35,.18);
+}
+.bb-motion-poster:before{
+  content:"";position:absolute;inset:-55% -70%;z-index:-1;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.24) 49%,transparent 56%);
+  transform:translateX(-55%) rotate(12deg);animation:bbPosterShine 5s ease-in-out infinite;
+}
+.bb-poster-kicker{font-size:8px;font-weight:900;letter-spacing:1.5px;opacity:.9}
+.bb-poster-icon{
+  display:grid;place-items:center;width:43px;height:43px;border-radius:15px;
+  color:#fff;background:rgba(255,255,255,.19);font-size:27px;
+  animation:bbPosterFloat 3s ease-in-out infinite;
+}
+.bb-motion-poster strong{font-size:clamp(15px,2vw,20px);line-height:1.25;font-weight:900;text-shadow:0 2px 8px rgba(74,24,12,.2)}
+.bb-poster-sub{font-size:9px;font-weight:750;opacity:.95}
+.bb-poster-strip{
+  position:absolute;bottom:0;left:0;right:0;overflow:hidden;white-space:nowrap;
+  padding:7px 0;background:rgba(87,25,18,.25);font-size:9px;font-weight:800;
+}
+.bb-poster-strip span{display:inline-block;padding-left:100%;animation:bbPosterMarquee 13s linear infinite}
+.bb-poster-orbit{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.25);border-radius:50%;pointer-events:none}
+.bb-orbit-one{width:155px;height:155px;right:-70px;top:-75px;animation:bbPosterSpin 18s linear infinite}
+.bb-orbit-two{width:105px;height:105px;left:-55px;bottom:-40px;animation:bbPosterSpin 14s linear infinite reverse}
+@keyframes bbPosterFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes bbPosterShine{0%,35%{transform:translateX(-65%) rotate(12deg)}75%,100%{transform:translateX(65%) rotate(12deg)}}
+@keyframes bbPosterMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes bbPosterSpin{to{transform:rotate(360deg)}}
+@media(max-width:420px){
+ .bb-home-hero-layout{grid-template-columns:minmax(0,1.08fr) minmax(118px,.92fr);gap:8px}
+ .bb-home-register{padding:11px!important;border-radius:16px!important}
+ .bb-home-register img{width:42px!important;height:42px!important}
+ .bb-home-register h1{font-size:16px!important}
+ .bb-home-register>div:last-child{gap:4px!important}
+ .bb-home-register>div:last-child a{font-size:10px!important;padding:7px 8px!important}
+ .bb-motion-poster{min-height:174px;padding-left:6px;padding-right:6px;border-radius:16px}
+ .bb-poster-icon{width:37px;height:37px;font-size:24px}
+ .bb-motion-poster strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bb-motion-poster:before,.bb-poster-icon,.bb-poster-strip span,.bb-poster-orbit{animation:none!important}
+}
