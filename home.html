@@ -366,15 +366,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chat_bubble</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">संदेश</span>
       </a>
-      <details class="bb-more-menu relative flex justify-center">
-        <summary aria-label="और विकल्प" class="list-none cursor-pointer flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">more_horiz</span>
-          <span class="font-label text-label-sm" data-design-text-token="label-sm">और</span>
-        </summary>
-        <div class="bb-more-popover">
-          <a href="user_profile.html"><span class="material-symbols-outlined" aria-hidden="true">person</span> मेरी प्रोफ़ाइल</a>
-        </div>
-      </details>
+      <a href="user_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">प्रोफ़ाइल</span>
+      </a>
     </nav>
   </div>
 
