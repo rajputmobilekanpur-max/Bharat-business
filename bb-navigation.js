@@ -6,6 +6,8 @@
   if (isHome || document.getElementById("bbBackButton")) return;
 
   function goBack() {
+    var fixedBack = document.body && document.body.getAttribute("data-back-href");
+    if (fixedBack) { window.location.href = fixedBack; return; }
     var ref = document.referrer;
     var sameSite = false;
     try { sameSite = !!ref && new URL(ref).origin === window.location.origin; } catch (e) {}
