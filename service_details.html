@@ -73,6 +73,7 @@ function showService(x){
  if(phone)html+='<a class="btn" href="tel:'+encodeURIComponent(phone)+'">कॉल करें</a>';
  if(wa)html+='<a class="btn whatsapp" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp पर संपर्क करें</a>';
  if(x.ownerUid)html+='<a class="btn" style="background:#0f766e" href="buyer_supplier_chat.html?to='+encodeURIComponent(x.ownerUid)+'&name='+encodeURIComponent(x.ownerName||x.title||'सेवा प्रदाता')+'">सेवा प्रदाता को संदेश भेजें</a>';
+ if(x.ownerUid)html+='<a class="btn" style="background:#0f766e" href="seller_profile.html?uid='+encodeURIComponent(x.ownerUid)+'">सेवा प्रदाता की सभी लिस्टिंग</a>';
  html+='<a class="btn" href="all_india_search.html">और सर्विस खोजें</a>';
  root.innerHTML=html;
 }
