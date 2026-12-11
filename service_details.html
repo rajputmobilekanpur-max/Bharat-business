@@ -68,6 +68,7 @@ function showService(x){
  html+='<div class="detail"><b>कीमत:</b> '+(x.price?'₹'+esc(x.price)+' '+esc(x.unit||""):'कीमत के लिए संपर्क करें')+'</div>';
  html+='<div class="detail"><b>विवरण:</b><br>'+esc(x.description||"विवरण उपलब्ध नहीं")+'</div>';
 
+ if(x.phone){const n=String(x.phone).replace(/\D/g,"");if(n.length===10||n.length===12){const wa=n.length===10?"91"+n:n;html+='<a class="btn" href="tel:'+n+'">Call</a><a class="btn whatsapp" href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp</a>';}}
  if(x.ownerUid)html+='<a class="btn" style="background:#0f766e" href="buyer_supplier_chat.html?to='+encodeURIComponent(x.ownerUid)+'&name='+encodeURIComponent(x.ownerName||x.title||'सेवा प्रदाता')+'">सेवा प्रदाता को संदेश भेजें</a>';
  if(x.ownerUid)html+='<a class="btn" style="background:#0f766e" href="seller_profile.html?uid='+encodeURIComponent(x.ownerUid)+'">सेवा प्रदाता की सभी लिस्टिंग</a>';
  html+='<a class="btn" href="all_india_search.html">और सर्विस खोजें</a>';
