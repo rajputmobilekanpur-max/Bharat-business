@@ -11,7 +11,7 @@
 <meta property="og:title" content="All India Business Search | Bharat Business">
 <meta property="og:description" content="भारत भर के व्यवसाय, उत्पाद और सेवाएँ एक जगह खोजें।">
 <meta property="og:url" content="https://bharat-business.pages.dev/all_india_search.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary"><script src="./bb-seo.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
@@ -130,7 +130,7 @@ async function load(){
   });
   allItems=businesses.concat(catalog);
   status.textContent="कुल "+allItems.length+" स्वीकृत लिस्टिंग उपलब्ध हैं।";
-  results.innerHTML='<div class="empty">अपना सामान, सर्विस, बिजनेस या जिला लिखकर खोजें।</div>';
+  if(window.bbSetCollectionSEO)window.bbSetCollectionSEO(allItems.map(x=>({id:x._id,name:x.businessName||x.title,url:(x._kind==="business"?"business_profile.html":x._kind==="product"?"product_details.html":"service_details.html")+"?id="+encodeURIComponent(x._id)})),"all");runSearch();
  }catch(error){
   console.error("All India Search load error:",error);
   status.textContent="डेटा लोड नहीं हुआ: "+(error.code||error.message);
