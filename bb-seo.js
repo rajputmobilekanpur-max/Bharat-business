@@ -47,7 +47,7 @@
     const list=(items||[]).slice(0,100).map((x,i)=>({
       "@type":"ListItem","position":i+1,
       "name":clean(x.name),
-      "url":x.url||location.origin+location.pathname+"?id="+encodeURIComponent(x.id)
+      "url":x.url?new URL(x.url,location.href).href:location.origin+location.pathname+"?id="+encodeURIComponent(x.id)
     })).filter(x=>x.name&&x.url);
     schema({"@context":"https://schema.org","@type":"CollectionPage",
       "name":document.title,"url":location.href,
