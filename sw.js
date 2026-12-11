@@ -1,4 +1,4 @@
-const CACHE_NAME = "bharat-business-v24";
+const CACHE_NAME = "bharat-business-v25";
 const OFFLINE_URL = "./";
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME)
