@@ -18,8 +18,8 @@
     if(!el){el=document.createElement("script");el.id="bb-dynamic-schema";el.type="application/ld+json";document.head.appendChild(el);}
     el.textContent=JSON.stringify(data).replace(/</g,"\\u003c");
   }
-  function clean(v){return String(v||"").replace(/\\s+/g," ").trim();}
-  function absoluteImage(v){return /^https?:\\/\\//i.test(String(v||""))?String(v):"";}
+  function clean(v){return String(v||"").trim().split(" ").filter(Boolean).join(" ");}
+  function absoluteImage(v){const s=String(v||"");return s.indexOf("https://")===0||s.indexOf("http://")===0?s:"";}
   window.bbSetListingSEO=function(data){
     const title=clean(data.title)||"Bharat Business";
     const description=clean(data.description)||"Bharat Business पर भारत भर के वास्तविक बिजनेस, उत्पाद और सेवाएँ खोजें।";
@@ -47,7 +47,7 @@
     const list=(items||[]).slice(0,100).map((x,i)=>({
       "@type":"ListItem","position":i+1,
       "name":clean(x.name),
-      "url":location.origin+location.pathname+"?id="+encodeURIComponent(x.id)
+      "url":x.url||location.origin+location.pathname+"?id="+encodeURIComponent(x.id)
     })).filter(x=>x.name&&x.url);
     schema({"@context":"https://schema.org","@type":"CollectionPage",
       "name":document.title,"url":location.href,
