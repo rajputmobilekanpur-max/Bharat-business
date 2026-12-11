@@ -22,7 +22,7 @@ service cloud.firestore {
       && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy'])
       && !request.resource.data.keys().hasAny(['email']))
     || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
-      .hasOnly(['status','adminReviewedAt','adminReviewedBy']));
+      .hasOnly(['status','adminReviewedAt','adminReviewedBy','verified','isVerified','verificationStatus','verifiedAt','verifiedBy']));
    allow delete: if owner() || isAdmin();
   }
   match /catalogItems/{id} {
@@ -36,7 +36,7 @@ service cloud.firestore {
       && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status','adminReviewedAt','adminReviewedBy'])
       && !request.resource.data.keys().hasAny(['email']))
     || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
-      .hasOnly(['status','adminReviewedAt','adminReviewedBy']));
+      .hasOnly(['status','adminReviewedAt','adminReviewedBy','verified','isVerified','verificationStatus','verifiedAt','verifiedBy']));
    allow delete: if owner() || isAdmin();
   }
   match /userProfiles/{uid} {
