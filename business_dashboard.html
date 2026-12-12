@@ -71,7 +71,7 @@ auth.onAuthStateChanged(async user=>{
  const profileSnap=await db.collection("userProfiles").doc(user.uid).get().catch(()=>null);
  const savedName=profileSnap&&profileSnap.exists?profileSnap.data().displayName:"";
  $("hello").textContent="नमस्ते, "+(savedName||user.displayName||"उपयोगकर्ता");
- $("emailLine").textContent=user.email||user.phoneNumber||"";
+ $("emailLine").textContent="यहाँ आपकी अपनी लिस्टिंग और ग्राहक संपर्क का रिकॉर्ड दिखेगा।";
  try{
   const results=await Promise.all([
    db.collection("businesses").where("ownerUid","==",user.uid).get(),
