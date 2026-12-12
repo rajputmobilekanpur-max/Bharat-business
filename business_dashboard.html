@@ -79,7 +79,12 @@ auth.onAuthStateChanged(async user=>{
   ]);
   const [viewSnap,leadSnap]=await Promise.all([db.collection("profileViews").where("ownerUid","==",user.uid).get(),db.collection("buyerLeads").where("ownerUid","==",user.uid).get()]);
   $("profileViews").textContent=viewSnap.size;$("buyerLeads").textContent=leadSnap.size;
-  $("leadList").innerHTML=leadSnap.size?leadSnap.docs.slice(0,15).map(d=>{const x=d.data();return '<article class="item"><p>संपर्क: '+esc(x.contactType)+'</p></article>';}).join(""):empty("अभी कोई Buyer Lead नहीं है।");
+  const leadLabels={call:"फोन कॉल",whatsapp:"WhatsApp",chat:"चैट"};
+  const leadRows=leadSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  $("leadList").innerHTML=leadRows.length?leadRows.slice(0,20).map(x=>{
+   const date=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"}):"समय उपलब्ध नहीं";
+   return '<article class="item"><h4>ग्राहक संपर्क: '+esc(leadLabels[x.contactType]||"अन्य")+'</h4><p>तारीख: '+esc(date)+'</p></article>';
+  }).join(""):empty("अभी कोई ग्राहक पूछताछ नहीं आई है।");
   const businesses=results[0].docs.map(d=>({id:d.id,...d.data()}));
   const catalog=results[1].docs.map(d=>({id:d.id,...d.data()}));
   const products=catalog.filter(x=>x.itemType==="product");
@@ -88,8 +93,8 @@ auth.onAuthStateChanged(async user=>{
   $("productCount").textContent=products.length;
   $("serviceCount").textContent=services.length;
   $("totalCount").textContent=businesses.length+catalog.length;
-  $("businessList").innerHTML=businesses.length?businesses.map(b=>'<article class="item"><h4>'+esc(b.businessName||"बिजनेस")+'</h4><p>'+esc([b.category,b.district,b.state].filter(Boolean).join(" • "))+'</p><span class="tag">'+esc(b.status||"स्थिति उपलब्ध नहीं")+'</span><p><a href="business_profile.html?id='+encodeURIComponent(b.id)+'">बिजनेस प्रोफाइल देखें</a></p><p><a class="btn" href="add_free_business_listing.html?edit='+encodeURIComponent(b.id)+'">एडिट करें</a></p><button class="btn" type="button" data-delete-business="'+esc(b.id)+'" style="background:#b42318">डिलीट करें</button></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved बिजनेस लिस्टिंग नहीं मिली।");
-  $("catalogList").innerHTML=catalog.length?catalog.map(x=>'<article class="item"><h4>'+esc(x.title||"लिस्टिंग")+'</h4><p>'+esc(x.itemType==="product"?"प्रोडक्ट":"सर्विस")+' • '+esc(x.category||"")+'</p><p>'+esc([x.city,x.district,x.state].filter(Boolean).join(" • "))+'</p><p>'+esc(x.price?("कीमत: ₹"+x.price+(x.unit?" / "+x.unit:"")):"")+'</p><span class="tag">'+esc(x.status||"स्थिति उपलब्ध नहीं")+'</span><p><a class="btn" href="add_catalog_item.html?edit='+encodeURIComponent(x.id)+'">एडिट करें</a> <button class="btn" type="button" data-delete-catalog="'+esc(x.id)+'" style="background:#b42318">डिलीट करें</button></p></article>').join(""):empty("अभी आपके अकाउंट से कोई Approved प्रोडक्ट या सर्विस नहीं मिली।");
+  $("businessList").innerHTML=businesses.length?businesses.map(b=>'<article class="item"><h4>'+esc(b.businessName||"बिजनेस")+'</h4><p>'+esc([b.category,b.district,b.state].filter(Boolean).join(" • "))+'</p><span class="tag">'+esc(b.status||"स्थिति उपलब्ध नहीं")+'</span><p><a href="business_profile.html?id='+encodeURIComponent(b.id)+'">बिजनेस प्रोफाइल देखें</a></p><p><a class="btn" href="add_free_business_listing.html?edit='+encodeURIComponent(b.id)+'">एडिट करें</a></p><button class="btn" type="button" data-delete-business="'+esc(b.id)+'" style="background:#b42318">डिलीट करें</button></article>').join(""):empty("अभी आपके अकाउंट से कोई बिजनेस लिस्टिंग नहीं मिली।");
+  $("catalogList").innerHTML=catalog.length?catalog.map(x=>'<article class="item"><h4>'+esc(x.title||"लिस्टिंग")+'</h4><p>'+esc(x.itemType==="product"?"प्रोडक्ट":"सर्विस")+' • '+esc(x.category||"")+'</p><p>'+esc([x.city,x.district,x.state].filter(Boolean).join(" • "))+'</p><p>'+esc(x.price?("कीमत: ₹"+x.price+(x.unit?" / "+x.unit:"")):"")+'</p><span class="tag">'+esc(x.status||"स्थिति उपलब्ध नहीं")+'</span><p><a class="btn" href="add_catalog_item.html?edit='+encodeURIComponent(x.id)+'">एडिट करें</a> <button class="btn" type="button" data-delete-catalog="'+esc(x.id)+'" style="background:#b42318">डिलीट करें</button></p></article>').join(""):empty("अभी आपके अकाउंट से कोई प्रोडक्ट या सर्विस लिस्टिंग नहीं मिली।");
  }catch(e){
   showError("डैशबोर्ड डेटा लोड नहीं हुआ: "+(e.message||e));
   $("businessList").innerHTML=empty("डेटा लोड नहीं हो सका।");
