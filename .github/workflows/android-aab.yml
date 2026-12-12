@@ -68,7 +68,7 @@ jobs:
               needle = "    id 'com.android.application'"
               if needle not in s:
                   raise SystemExit("Android application plugin declaration not found")
-              s = s.replace(needle, needle + "\\n" + plugin, 1)
+              s = s.replace(needle, needle + chr(10) + plugin, 1)
               p.write_text(s)
           PY
 
@@ -114,7 +114,7 @@ jobs:
           }
           """
           if "signingConfigs" not in s:
-              s += "\\n" + signing
+              s += chr(10) + signing
               p.write_text(s)
           PY
 
