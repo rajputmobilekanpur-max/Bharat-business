@@ -160,10 +160,10 @@ service cloud.firestore {
     && request.resource.data.service is string
     && request.resource.data.city is string
     && request.resource.data.active == true
-    && !request.resource.data.keys().hasAny(['phone','email']);
+    && request.resource.data.keys().hasOnly(['ownerUid','name','kind','service','state','district','city','about','active','createdAt','updatedAt']);
    allow update: if signedIn() && request.auth.uid == uid
     && request.resource.data.ownerUid == resource.data.ownerUid
-    && !request.resource.data.keys().hasAny(['phone','email']);
+    && request.resource.data.keys().hasOnly(['ownerUid','name','kind','service','state','district','city','about','active','createdAt','updatedAt']);
    allow delete: if signedIn() && request.auth.uid == uid;
   }
   // Booking details are visible only to the customer and the selected provider.
@@ -190,9 +190,7 @@ service cloud.firestore {
      && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['providerPhone'])
          || (request.resource.data.status == 'accepted'
              && request.resource.data.providerPhone is string
-             && request.resource.data.providerPhone.matches('^[0-9]{10}
- }
-})))
+             && request.resource.data.providerPhone.matches('^[0-9]{10}$')))
     )
     || (resource.data.customerUid == request.auth.uid
      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
