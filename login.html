@@ -7,7 +7,6 @@
 <title>Google Login - Bharat Business</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="native-auth.js"></script>
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f3f5f9;margin:0;padding:20px;color:#172033}
@@ -45,40 +44,38 @@ provider.addScope("email");
 provider.setCustomParameters({prompt:"select_account"});
 const btn=document.getElementById("googleBtn");
 const message=document.getElementById("message");
-auth.getRedirectResult().then(result=>{
- if(result.user){location.replace("user_profile.html");}
-}).catch(error=>{message.textContent="लॉगिन नहीं हुआ: "+(error.code||error.message);});
+let redirecting=false;
+function showLoginError(error){
+ const code=error&&error.code?error.code:"unknown";
+ const messages={
+  "auth/popup-blocked":"Google लॉगिन विंडो ब्लॉक हुई। Chrome में Pop-ups की अनुमति दें और दोबारा कोशिश करें।",
+  "auth/popup-closed-by-user":"लॉगिन विंडो बंद हो गई। दोबारा Google अकाउंट चुनें।",
+  "auth/unauthorized-domain":"यह वेबसाइट Firebase Authentication के Authorized domains में जोड़नी होगी।",
+  "auth/operation-not-allowed":"Firebase में Google Sign-in provider चालू नहीं है।",
+  "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।",
+  "auth/account-exists-with-different-credential":"इस ईमेल से पहले किसी दूसरे Login तरीके का उपयोग हुआ है।"
+ };
+ message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+(error&&error.message?error.message:"कृपया दोबारा कोशिश करें।"));
+}
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 auth.onAuthStateChanged(user=>{
- if(user){location.replace("user_profile.html");}
-});
-btn.addEventListener("click",async()=>{
- btn.disabled=true;message.textContent="Google अकाउंट खोला जा रहा है…";
- try{
-  const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-  if(isNative){
-   if(!window.FirebaseAuthentication||!window.FirebaseAuthentication.signInWithGoogle){
-    throw new Error("Native Google Login module उपलब्ध नहीं है।");
-   }
-   const result=await window.FirebaseAuthentication.signInWithGoogle({skipNativeAuth:true});
-   const idToken=result&&result.credential&&result.credential.idToken;
-   if(!idToken) throw new Error("Google ID token नहीं मिला। Firebase में Android SHA-1 जाँचें।");
-   const firebaseCredential=firebase.auth.GoogleAuthProvider.credential(idToken);
-   await auth.signInWithCredential(firebaseCredential);
-  }else{
-   try{
-    await auth.signInWithPopup(provider);
-   }catch(error){
-    if(error.code==="auth/popup-blocked"||error.code==="auth/operation-not-supported-in-this-environment"){
-     await auth.signInWithRedirect(provider);
-     return;
-    }
-    throw error;
-   }
-  }
+ if(user&&!redirecting){
+  redirecting=true;
   message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
   location.replace("user_profile.html");
+ }
+});
+btn.addEventListener("click",async()=>{
+ if(btn.disabled)return;
+ btn.disabled=true;
+ message.textContent="Google अकाउंट खोला जा रहा है…";
+ try{
+  await auth.signInWithPopup(provider);
+  message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
+  redirecting=true;
+  location.replace("user_profile.html");
  }catch(error){
-  message.textContent="Google लॉगिन नहीं हुआ: "+(error.code||error.message);
+  showLoginError(error);
   btn.disabled=false;
  }
 });
