@@ -55,9 +55,18 @@ function showLoginError(error){
   "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।",
   "auth/account-exists-with-different-credential":"इस ईमेल से पहले किसी दूसरे Login तरीके का उपयोग हुआ है।"
  };
- message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+(error&&error.message?error.message:"कृपया दोबारा कोशिश करें।"));
+ const safeMessage=error&&error.message?String(error.message).slice(0,350):"कृपया दोबारा कोशिश करें।";
+ const extra=error&&error.customData&&error.customData.email?" (अकाउंट की जानकारी छिपाई गई है)":"";
+ message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+safeMessage)+extra;
+ console.error("Bharat Business Google Login diagnostic",{
+  code:code,
+  message:safeMessage,
+  online:navigator.onLine,
+  host:location.hostname,
+  customDataKeys:error&&error.customData?Object.keys(error.customData):[]
+ });
 }
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 auth.onAuthStateChanged(user=>{
  if(user&&!redirecting){
   redirecting=true;
@@ -70,7 +79,17 @@ btn.addEventListener("click",async()=>{
  btn.disabled=true;
  message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
-  await auth.signInWithPopup(provider);
+  await persistenceReady;
+  try{
+   await auth.signInWithPopup(provider);
+  }catch(popupError){
+   if(popupError.code==="auth/popup-blocked"||popupError.code==="auth/operation-not-supported-in-this-environment"){
+    message.textContent="Google लॉगिन आगे बढ़ाया जा रहा है…";
+    await auth.signInWithRedirect(provider);
+    return;
+   }
+   throw popupError;
+  }
   message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
   redirecting=true;
   location.replace("user_profile.html");
