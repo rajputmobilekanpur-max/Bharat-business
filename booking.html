@@ -37,7 +37,23 @@ function note(id,t,type){const el=$(id);el.textContent=t;el.className="msg "+(ty
 function setTab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));$("findPanel").classList.toggle("hidden",name!=="find");$("providerPanel").classList.toggle("hidden",name!=="provider");}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 document.querySelectorAll("[data-booktab]").forEach(b=>b.onclick=()=>{bookTab=b.dataset.booktab;document.querySelectorAll("[data-booktab]").forEach(x=>x.classList.toggle("active",x===b));loadBookings();});
-$("loginBtn").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){note("authMsg","लॉगिन नहीं हुआ: "+(e.code||e.message),"error");}};
+const bookingGoogleProvider=new firebase.auth.GoogleAuthProvider();
+bookingGoogleProvider.addScope("email");
+bookingGoogleProvider.setCustomParameters({prompt:"select_account"});
+auth.getRedirectResult().catch(e=>note("authMsg","लॉगिन नहीं हुआ: "+(e.code||e.message),"error"));
+$("loginBtn").onclick=async()=>{
+ const btn=$("loginBtn");
+ if(btn.disabled)return;
+ btn.disabled=true;
+ try{
+  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(isMobile){await auth.signInWithRedirect(bookingGoogleProvider);return;}
+  await auth.signInWithPopup(bookingGoogleProvider);
+ }catch(e){
+  note("authMsg","लॉगिन नहीं हुआ: "+(e.code||e.message),"error");
+  btn.disabled=false;
+ }
+};
 auth.onAuthStateChanged(async u=>{currentUser=u;$("authBox").classList.toggle("hidden",!!u);$("app").classList.toggle("hidden",!u);if(u){await loadOwnProvider();await loadBookings();}});
 async function loadOwnProvider(){try{const s=await db.collection("bookingProviders").doc(currentUser.uid).get();if(s.exists){const p=s.data();$("pName").value=p.name||"";$("pKind").value=p.kind||"service";$("pService").value=p.service||"";$("pState").value=p.state||"";$("pDistrict").value=p.district||"";$("pCity").value=p.city||"";const privateSnap=await db.collection("userProfiles").doc(currentUser.uid).get();$("pPhone").value=privateSnap.exists?(privateSnap.data().phone||""):"";$("pAbout").value=p.about||"";}}catch(e){note("providerMsg","प्रोफाइल लोड नहीं हुई: "+(e.code||e.message),"error");}}
 $("providerForm").onsubmit=async e=>{e.preventDefault();if(!currentUser)return;const phone=$("pPhone").value.trim();if(!/^[0-9]{10}$/.test(phone)){note("providerMsg","10 अंकों का मोबाइल नंबर लिखें।","error");return;}const data={ownerUid:currentUser.uid,name:$("pName").value.trim(),kind:$("pKind").value,service:$("pService").value.trim(),state:$("pState").value.trim(),district:$("pDistrict").value.trim(),city:$("pCity").value.trim(),about:$("pAbout").value.trim(),active:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{$("saveProvider").disabled=true;await db.collection("userProfiles").doc(currentUser.uid).set({phone,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});await db.collection("bookingProviders").doc(currentUser.uid).set({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});note("providerMsg","आपकी प्रोफाइल सेव हो गई। अब ग्राहक आपको खोज सकते हैं।","success");}catch(err){note("providerMsg","सेव नहीं हुआ: "+(err.code||err.message),"error");}finally{$("saveProvider").disabled=false;}};
