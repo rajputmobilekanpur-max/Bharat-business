@@ -30,7 +30,7 @@ button:disabled{opacity:.6}
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
- authDomain:"bharat-business-all.firebaseapp.com",
+ authDomain:"bharat-business.pages.dev",
  projectId:"bharat-business-all",
  storageBucket:"bharat-business-all.firebasestorage.app",
  messagingSenderId:"862534057872",
@@ -58,13 +58,7 @@ function showLoginError(error){
  const safeMessage=error&&error.message?String(error.message).slice(0,350):"कृपया दोबारा कोशिश करें।";
  const extra=error&&error.customData&&error.customData.email?" (अकाउंट की जानकारी छिपाई गई है)":"";
  message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+safeMessage)+extra;
- console.error("Bharat Business Google Login diagnostic",{
-  code:code,
-  message:safeMessage,
-  online:navigator.onLine,
-  host:location.hostname,
-  customDataKeys:error&&error.customData?Object.keys(error.customData):[]
- });
+ console.error("Bharat Business Google Login diagnostic",{code:code,message:safeMessage,online:navigator.onLine,host:location.hostname,customDataKeys:error&&error.customData?Object.keys(error.customData):[]});
 }
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error=>{
  console.warn("Firebase persistence unavailable; continuing with default persistence.",error&&error.code?error.code:"unknown");
@@ -85,15 +79,7 @@ btn.addEventListener("click",async()=>{
  btn.disabled=true;
  message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
-  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(isMobile){
-   await auth.signInWithRedirect(provider);
-   return;
-  }
-  await auth.signInWithPopup(provider);
-  message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
-  redirecting=true;
-  location.replace("user_profile.html");
+  await auth.signInWithRedirect(provider);
  }catch(error){
   showLoginError(error);
   btn.disabled=false;
