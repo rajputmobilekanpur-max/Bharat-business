@@ -30,7 +30,7 @@
 </div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
+const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business.pages.dev",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
 if(!firebase.apps.length)firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);let currentUser=null,bookTab="customer",providersCache=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function note(id,t,type){const el=$(id);el.textContent=t;el.className="msg "+(type||"");el.classList.remove("hidden");}
@@ -47,7 +47,7 @@ $("loginBtn").onclick=async()=>{
  btn.disabled=true;
  note("authMsg","Google अकाउंट खोला जा रहा है…");
  try{
-  await auth.signInWithPopup(bookingGoogleProvider);
+  await auth.signInWithRedirect(bookingGoogleProvider);
  }catch(e){
   note("authMsg","लॉगिन नहीं हुआ: "+(e.code||e.message),"error");
   btn.disabled=false;
