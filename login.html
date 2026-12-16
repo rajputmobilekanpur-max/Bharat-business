@@ -76,21 +76,21 @@ auth.onAuthStateChanged(user=>{
   location.replace("user_profile.html");
  }
 });
+auth.getRedirectResult().catch(error=>{
+ showLoginError(error);
+ btn.disabled=false;
+});
 btn.addEventListener("click",async()=>{
  if(btn.disabled)return;
  btn.disabled=true;
  message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
-  try{
-   await auth.signInWithPopup(provider);
-  }catch(popupError){
-   if(popupError.code==="auth/popup-blocked"||popupError.code==="auth/operation-not-supported-in-this-environment"){
-    message.textContent="Google लॉगिन आगे बढ़ाया जा रहा है…";
-    await auth.signInWithRedirect(provider);
-    return;
-   }
-   throw popupError;
+  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(isMobile){
+   await auth.signInWithRedirect(provider);
+   return;
   }
+  await auth.signInWithPopup(provider);
   message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
   redirecting=true;
   location.replace("user_profile.html");
