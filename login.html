@@ -17,7 +17,7 @@ button{width:100%;padding:14px;margin-top:18px;border:1px solid #bbb;border-radi
 button:disabled{opacity:.6}
 #message{margin-top:16px;overflow-wrap:anywhere;font-size:14px}
 </style>
-  <link rel="stylesheet" href="./brand-premium.css?v=1">
+<link rel="stylesheet" href="./brand-premium.css?v=1">
 </head>
 <body>
 <div class="box">
@@ -30,7 +30,7 @@ button:disabled{opacity:.6}
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
- authDomain:"bharat-business-all.firebaseapp.com",
+ authDomain:"bharat-business.pages.dev",
  projectId:"bharat-business-all",
  storageBucket:"bharat-business-all.firebasestorage.app",
  messagingSenderId:"862534057872",
@@ -48,17 +48,14 @@ let redirecting=false;
 function showLoginError(error){
  const code=error&&error.code?error.code:"unknown";
  const messages={
-  "auth/popup-blocked":"Google लॉगिन विंडो ब्लॉक हुई। Chrome में Pop-ups की अनुमति दें और दोबारा कोशिश करें।",
-  "auth/popup-closed-by-user":"लॉगिन विंडो बंद हो गई। दोबारा Google अकाउंट चुनें।",
   "auth/unauthorized-domain":"यह वेबसाइट Firebase Authentication के Authorized domains में जोड़नी होगी।",
   "auth/operation-not-allowed":"Firebase में Google Sign-in provider चालू नहीं है।",
   "auth/network-request-failed":"इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।",
   "auth/account-exists-with-different-credential":"इस ईमेल से पहले किसी दूसरे Login तरीके का उपयोग हुआ है।"
  };
  const safeMessage=error&&error.message?String(error.message).slice(0,350):"कृपया दोबारा कोशिश करें।";
- const extra=error&&error.customData&&error.customData.email?" (अकाउंट की जानकारी छिपाई गई है)":"";
- message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+safeMessage)+extra;
- console.error("Bharat Business Google Login diagnostic",{code:code,message:safeMessage,online:navigator.onLine,host:location.hostname,customDataKeys:error&&error.customData?Object.keys(error.customData):[]});
+ message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+safeMessage);
+ console.error("Bharat Business Google Login diagnostic",{code:code,message:safeMessage,online:navigator.onLine,host:location.hostname});
 }
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error=>{
  console.warn("Firebase persistence unavailable; continuing with default persistence.",error&&error.code?error.code:"unknown");
@@ -70,7 +67,9 @@ auth.onAuthStateChanged(user=>{
   location.replace("user_profile.html");
  }
 });
-auth.getRedirectResult().catch(error=>{
+auth.getRedirectResult().then(result=>{
+ if(result&&result.user) message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
+}).catch(error=>{
  showLoginError(error);
  btn.disabled=false;
 });
@@ -79,7 +78,7 @@ btn.addEventListener("click",async()=>{
  btn.disabled=true;
  message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
-  await auth.signInWithPopup(provider);
+  await auth.signInWithRedirect(provider);
  }catch(error){
   showLoginError(error);
   btn.disabled=false;
