@@ -6,5 +6,5 @@ export async function onRequest(context) {
   );
 
   const upstreamRequest = new Request(upstreamUrl.toString(), context.request);
-  return fetch(upstreamRequest);
+  return fetch(upstreamRequest, { redirect: "manual" });
 }
