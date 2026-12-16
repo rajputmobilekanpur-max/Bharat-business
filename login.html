@@ -30,7 +30,7 @@ button:disabled{opacity:.6}
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",
- authDomain:"bharat-business.pages.dev",
+ authDomain:"bharat-business-all.firebaseapp.com",
  projectId:"bharat-business-all",
  storageBucket:"bharat-business-all.firebasestorage.app",
  messagingSenderId:"862534057872",
@@ -79,7 +79,7 @@ btn.addEventListener("click",async()=>{
  btn.disabled=true;
  message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
-  await auth.signInWithRedirect(provider);
+  await auth.signInWithPopup(provider);
  }catch(error){
   showLoginError(error);
   btn.disabled=false;
