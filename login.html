@@ -57,7 +57,7 @@ function showLoginError(error){
  message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+safeMessage);
  console.error("Bharat Business Google Login diagnostic",{code:code,message:safeMessage,online:navigator.onLine,host:location.hostname});
 }
-auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error=>{
+const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error=>{
  console.warn("Firebase persistence unavailable; continuing with default persistence.",error&&error.code?error.code:"unknown");
 });
 auth.onAuthStateChanged(user=>{
@@ -78,6 +78,7 @@ btn.addEventListener("click",async()=>{
  btn.disabled=true;
  message.textContent="Google अकाउंट खोला जा रहा है…";
  try{
+  await persistenceReady;
   await auth.signInWithRedirect(provider);
  }catch(error){
   showLoginError(error);
