@@ -54,8 +54,18 @@ function showLoginError(error){
   "auth/account-exists-with-different-credential":"इस ईमेल से पहले किसी दूसरे Login तरीके का उपयोग हुआ है।"
  };
  const safeMessage=error&&error.message?String(error.message).slice(0,350):"कृपया दोबारा कोशिश करें।";
- message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+safeMessage);
- console.error("Bharat Business Google Login diagnostic",{code:code,message:safeMessage,online:navigator.onLine,host:location.hostname});
+ const custom=error&&error.customData?error.customData:{};
+ const tokenError=custom._tokenResponse&&(
+  custom._tokenResponse.error_description||custom._tokenResponse.error
+ );
+ const detail=tokenError?String(tokenError).slice(0,250):safeMessage;
+ message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+detail);
+ console.error("Bharat Business Google Login diagnostic",{
+  name:error&&error.name,code:code,message:safeMessage,
+  customData:custom,tokenError:tokenError||null,
+  online:navigator.onLine,host:location.hostname,
+  authDomain:firebaseConfig.authDomain
+ });
 }
 const persistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(error=>{
  console.warn("Firebase persistence unavailable; continuing with default persistence.",error&&error.code?error.code:"unknown");
