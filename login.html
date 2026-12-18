@@ -81,12 +81,7 @@ auth.onAuthStateChanged(user=>{
   location.replace("user_profile.html");
  }
 });
-auth.getRedirectResult().then(result=>{
- if(result&&result.user) message.textContent="लॉगिन सफल। प्रोफाइल खोली जा रही है…";
-}).catch(error=>{
- showLoginError(error);
- btn.disabled=false;
-});
+// Popup-only sign-in: do not run redirect-result handling on this page.
 btn.addEventListener("click",async()=>{
  if(btn.disabled)return;
  btn.disabled=true;
