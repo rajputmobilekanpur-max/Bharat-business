@@ -58,7 +58,11 @@ function showLoginError(error){
  const tokenError=custom._tokenResponse&&(
   custom._tokenResponse.error_description||custom._tokenResponse.error
  );
- const detail=tokenError?String(tokenError).slice(0,250):safeMessage;
+ const customKeys=Object.keys(custom);
+ const detail=tokenError?String(tokenError).slice(0,250):
+  "name="+(error&&error.name?error.name:"unknown")+
+  "; customData="+(customKeys.length?customKeys.join(","):"none")+
+  "; "+safeMessage;
  message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+detail);
  console.error("Bharat Business Google Login diagnostic",{
   name:error&&error.name,code:code,message:safeMessage,
