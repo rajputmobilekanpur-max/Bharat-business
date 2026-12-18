@@ -62,7 +62,7 @@ function showLoginError(error){
  message.textContent="Google लॉगिन नहीं हुआ: "+(messages[code]||code+" — "+detail);
  console.error("Bharat Business Google Login diagnostic",{
   name:error&&error.name,code:code,message:safeMessage,
-  customData:custom,tokenError:tokenError||null,
+  customDataKeys:Object.keys(custom),tokenError:tokenError||null,
   online:navigator.onLine,host:location.hostname,
   authDomain:firebaseConfig.authDomain
  });
