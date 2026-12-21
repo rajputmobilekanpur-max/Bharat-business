@@ -176,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <script>
-    const cfg={apiKey:"AIzaSyDI5TGTbM-s6yFRPoFBMAL7Q01PJ_joVCg",authDomain:"bharat-business-new.firebaseapp.com",projectId:"bharat-business-new",storageBucket:"bharat-business-new.firebasestorage.app",messagingSenderId:"120515549704",appId:"1:120515549704:web:ecee4956e564be4ed3fd15"};
+    const cfg={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15"};
     if(!firebase.apps.length)firebase.initializeApp(cfg);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
     const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     $("orderLogin").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){$("orderStatus").textContent="लॉगिन नहीं हो पाया। कृपया फिर कोशिश करें।";}};
