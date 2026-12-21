@@ -21,7 +21,13 @@
 </form><div id="message" class="msg" style="display:none"></div><p><a href="business_dashboard.html">← मेरे डैशबोर्ड पर जाएँ</a> | <a href="all_india_search.html">भारत में खोजें</a></p></div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
+const firebaseConfig={apiKey: "AIzaSyDI5TGTbM-s6yFRPoFBMAL7Q01PJ_joVCg",
+  authDomain: "bharat-business-new.firebaseapp.com",
+  projectId: "bharat-business-new",
+  storageBucket: "bharat-business-new.firebasestorage.app",
+  messagingSenderId: "120515549704",
+  appId: "1:120515549704:web:32b8ed189cedb9dcfb0fbd",
+  measurementId: "G-DZFQ0M2BMV"};
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();const $=id=>document.getElementById(id);let user=null;let existingImage="",existingUpiQr="";const editId=new URLSearchParams(location.search).get("edit");let editLoaded=false;
 function message(t){$("message").style.display="block";$("message").textContent=t;}
 function showForm(){ $("listing").style.display="block";$("login").style.display="none"; }
