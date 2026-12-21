@@ -14,7 +14,13 @@
 <header class="head"><a href="home.html">← होम</a><h2 style="margin:12px 0 4px">बिजनेस प्रोफाइल</h2><div>वास्तविक रजिस्टर्ड बिजनेस की जानकारी</div></header>
 <main class="wrap"><div id="content" class="panel"><p class="muted">बिजनेस जानकारी लोड हो रही है…</p></div></main>
 <script>
-const firebaseConfig={apiKey:"AIzaSyCPieRT-I5PXoIM9lJcayYF3br-al8ulQw",authDomain:"bharat-business-all.firebaseapp.com",projectId:"bharat-business-all",storageBucket:"bharat-business-all.firebasestorage.app",messagingSenderId:"862534057872",appId:"1:862534057872:web:ecee4956e564be4ed3fd15",measurementId:"G-Y4S2P5QH3Z"};
+const firebaseConfig={apiKey: "AIzaSyDI5TGTbM-s6yFRPoFBMAL7Q01PJ_joVCg",
+  authDomain: "bharat-business-new.firebaseapp.com",
+  projectId: "bharat-business-new",
+  storageBucket: "bharat-business-new.firebasestorage.app",
+  messagingSenderId: "120515549704",
+  appId: "1:120515549704:web:32b8ed189cedb9dcfb0fbd",
+  measurementId: "G-DZFQ0M2BMV"};
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);const auth=firebase.auth();const db=firebase.firestore();const root=document.getElementById("content");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isVerified=x=>x.verified===true||x.isVerified===true||String(x.verificationStatus||"").toLowerCase()==="verified";
