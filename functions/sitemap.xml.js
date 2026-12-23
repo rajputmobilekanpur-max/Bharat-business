@@ -1,4 +1,4 @@
-const PROJECT_ID = "bharat-business-all";
+const PROJECT_ID = "bharat-business-new";
 const SITE = "https://bharat-business.pages.dev";
 
 function xmlEscape(value) {
@@ -51,6 +51,7 @@ function sitemapEntry(loc, lastmod) {
 
 export async function onRequestGet() {
   const entries = [
+    "/",
     "/home.html",
     "/about.html",
     "/contact.html",
