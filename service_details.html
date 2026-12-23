@@ -59,12 +59,12 @@ function whatsappNumber(phone){
 }
 function showService(x){
  const place=[x.city,x.district,x.state].filter(Boolean).join(", ");const seoDesc=[x.description,x.category,place].filter(Boolean).join(" · ").slice(0,300)||("भारत में "+(x.title||"सेवा")+" सेवा प्रदाता की जानकारी और संपर्क विवरण।");if(window.bbSetListingSEO)window.bbSetListingSEO({id:new URLSearchParams(location.search).get("id"),title:[x.title,x.category,place].filter(Boolean).join(" - "),description:seoDesc,image:x.imageData,schema:{"@context":"https://schema.org","@type":"Service","name":x.title||"सेवा","description":seoDesc,"url":location.href,"category":x.category||undefined,"areaServed":place||"India","provider":{"@type":"Person","name":x.ownerName||"सेवा प्रदाता"}}});
- const location=[x.address,x.city,x.district,x.state].filter(Boolean).join(", ");
+ const servicePlace=[x.address,x.city,x.district,x.state].filter(Boolean).join(", ");
  let html='<span class="tag">रजिस्टर्ड सर्विस</span><h2>'+esc(x.title||"सर्विस")+'</h2>'+(x.imageData?'<img class="servicePhoto" src="'+esc(x.imageData)+'" alt="'+esc(x.title||"सर्विस फोटो")+'">':"");
  html+='<div class="detail"><b>कैटेगरी:</b> '+esc(x.category||"उपलब्ध नहीं")+'</div>';
  html+='<div class="detail"><b>सेवा देने वाले:</b> '+esc(x.ownerName||"उपलब्ध नहीं")+'</div>';
 
- html+='<div class="detail"><b>स्थान:</b> '+esc(location||"उपलब्ध नहीं")+'</div>';
+ html+='<div class="detail"><b>स्थान:</b> '+esc(servicePlace||"उपलब्ध नहीं")+'</div>';
  html+='<div class="detail"><b>कीमत:</b> '+(x.price?'₹'+esc(x.price)+' '+esc(x.unit||""):'कीमत के लिए संपर्क करें')+'</div>';
  html+='<div class="detail"><b>विवरण:</b><br>'+esc(x.description||"विवरण उपलब्ध नहीं")+'</div>';
 
