@@ -133,10 +133,11 @@ service cloud.firestore {
       && request.resource.data.utr.size() <= 40)
      ||
      (resource.data.sellerUid == request.auth.uid
-      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus','paymentConfirmedAt'])
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus','paymentConfirmedAt','updatedAt'])
       && resource.data.paymentStatus == 'submitted'
       && request.resource.data.paymentStatus == 'confirmed'
-      && request.resource.data.paymentConfirmedAt == request.time)
+      && request.resource.data.paymentConfirmedAt == request.time
+      && request.resource.data.updatedAt == request.time)
      ||
      (resource.data.sellerUid == request.auth.uid
       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
