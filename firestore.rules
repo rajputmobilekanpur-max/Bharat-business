@@ -107,7 +107,11 @@ service cloud.firestore {
      ||
      (request.resource.data.type == 'order' && request.resource.data.orderId is string
       && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.buyerUid == request.auth.uid
-      && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.sellerUid == request.resource.data.recipientUid)
+      && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.sellerUid == request.resource.data.recipientUid
+     ||
+     (request.resource.data.type in ['order_update','payment_update'] && request.resource.data.orderId is string
+      && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.sellerUid == request.auth.uid
+      && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.buyerUid == request.resource.data.recipientUid))
     );
    allow update: if signedIn() && resource.data.recipientUid == request.auth.uid
     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
@@ -131,7 +135,14 @@ service cloud.firestore {
      (resource.data.sellerUid == request.auth.uid
       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paymentStatus','paymentConfirmedAt'])
       && resource.data.paymentStatus == 'submitted'
-      && request.resource.data.paymentStatus == 'confirmed'));
+      && request.resource.data.paymentStatus == 'confirmed'
+      && request.resource.data.paymentConfirmedAt == request.time)
+     ||
+     (resource.data.sellerUid == request.auth.uid
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+      && request.resource.data.updatedAt == request.time
+      && ((resource.data.status == 'placed' && request.resource.data.status in ['accepted','rejected'])
+       || (resource.data.status == 'accepted' && request.resource.data.status in ['completed','rejected']))));
    allow delete: if false;
   }
   match /profileViews/{id} {
