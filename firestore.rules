@@ -169,7 +169,7 @@ service cloud.firestore {
     && request.resource.data.ownerUid == uid
     && request.resource.data.name is string
     && request.resource.data.kind in ['ride','service']
-    && request.resource.data.service is string
+    && request.resource.data['service'] is string
     && request.resource.data.city is string
     && request.resource.data.active == true
     && request.resource.data.keys().hasOnly(['ownerUid','name','kind','service','state','district','city','about','active','createdAt','updatedAt']);
@@ -187,7 +187,7 @@ service cloud.firestore {
     && request.resource.data.bookingType in ['ride','service']
     && request.resource.data.status == 'requested'
     && request.resource.data.pickup is string
-    && request.resource.data.service is string
+    && request.resource.data['service'] is string
     && request.resource.data.createdAt == request.time;
    allow read: if signedIn()
     && (resource.data.customerUid == request.auth.uid || resource.data.providerUid == request.auth.uid);
